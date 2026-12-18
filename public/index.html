@@ -251,16 +251,48 @@ b.pc{display:inline}
 .fishpick button[aria-pressed=true]{box-shadow:0 0 0 2px var(--coral) inset}
 .spot .ic{background:linear-gradient(135deg,color-mix(in srgb,var(--teal) 30%,var(--bg3)),var(--bg3))}
 
+/* ===== motion & atmosphere ===== */
+@property --p{syntax:"<number>";inherits:false;initial-value:0}
+.score{transition:--p 1s cubic-bezier(.2,.8,.2,1)}
+.skywrap{position:relative;margin:-14px -14px 12px;border-radius:20px 20px 0 0;overflow:hidden;height:132px}
+.sky{display:block;width:100%;height:100%}
+.skylabel{position:absolute;left:12px;top:10px;background:rgba(0,0,0,.35);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;backdrop-filter:blur(6px)}
+.wv{transform-box:view-box}
+.wv1{animation:wave 11s linear infinite}
+.wv2{animation:wave 7s linear infinite reverse;opacity:.95}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-400px)}}
+.tw{animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.25}}
+.glow{animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.4}}
+.jump{opacity:0;animation:jump 7s ease-in-out infinite 1.5s}
+@keyframes jump{0%{transform:translate(120px,112px) rotate(-50deg);opacity:0}4%{opacity:1}14%{transform:translate(150px,74px) rotate(0)}24%{transform:translate(180px,112px) rotate(50deg);opacity:1}26%,100%{transform:translate(180px,118px) rotate(50deg);opacity:0}}
+main.anim>*{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}
+main.anim>*:nth-child(2){animation-delay:.04s}main.anim>*:nth-child(3){animation-delay:.08s}main.anim>*:nth-child(4){animation-delay:.12s}main.anim>*:nth-child(5){animation-delay:.16s}main.anim>*:nth-child(n+6){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+.tabs a{position:relative}
+.tabs a[aria-current=page]::before{content:"";position:absolute;top:5px;width:46px;height:32px;border-radius:12px;background:color-mix(in srgb,var(--coral) 16%,transparent)}
+.tabs a>*{position:relative}
+/* keep clear of host badges */
+.tabs{bottom:calc(8px + var(--lift,0px) + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(100px + var(--lift,0px) + env(safe-area-inset-bottom))}
+.toast{bottom:calc(100px + var(--lift,0px) + env(safe-area-inset-bottom))}
+.sizeout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}
+input[type=range]{accent-color:var(--coral);background:none;border:0}
+.simp .hero-card .skywrap{margin-bottom:12px}
+@media (max-width:390px){.brand{font-size:19px;gap:6px}.brand svg{width:22px}.net{padding:6px 9px;font-size:12px}.sunbtn{width:38px;height:38px}}
+
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M3 20c4-4 8-4 12 0s8 4 14 0" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round"/><path d="M8 13c3-4 9-5 13-1l4-3v8l-4-3c-4 4-10 3-13-1z" fill="var(--coral)"/></svg><span>Eden Fishing</span></div>
   <button id="netbtn" class="net" type="button" aria-label="Weather status"><i></i><span id="nettxt">Offline</span></button>
-  <button id="viewbtn" class="sunbtn" type="button" aria-label="View options" aria-expanded="false" aria-controls="viewmenu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
+  <button id="viewbtn" class="sunbtn" type="button" aria-label="Mum mode and display options" aria-expanded="false" aria-controls="viewmenu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
 </header>
 <div id="viewmenu" class="viewmenu" hidden>
-  <button type="button" id="simplebtn" class="vrow" role="switch" aria-checked="false"><span><b>Simple view</b><small>Big text and just the essentials, for family</small></span><i class="sw"></i></button>
+  <button type="button" id="simplebtn" class="vrow" role="switch" aria-checked="false"><span><b>Mum mode</b><small>Big text and just the essentials, so family can see where you are</small></span><i class="sw"></i></button>
   <button type="button" id="sunbtn" class="vrow" role="switch" aria-checked="false"><span><b>Sun mode</b><small>Bright screen for reading in full sun</small></span><i class="sw"></i></button>
 </div>
 <div id="sharebar" class="sharebar" hidden></div>
@@ -740,6 +772,16 @@ const BADGES = [
   { id: "king", name: "King of the rocks", how: "Catch a yellowtail kingfish" }
 ];
 
+// ===== Size → weight estimates =====
+// weight (g) ≈ a × length(cm)^3, fitted to typical weights at common sizes for each fish. Rough guide only (±20%).
+// [a, longest length on the slider in cm]. Squid uses mantle (body) length.
+const LW = {
+  salmon: [0.0141, 80], tailor: [0.0109, 80], bream: [0.0185, 50], tarwhine: [0.019, 40], whiting: [0.0093, 45],
+  dusky: [0.0072, 100], bluespot: [0.0068, 60], snapper: [0.0195, 90], mulloway: [0.0102, 150], kingfish: [0.0109, 150],
+  trevally: [0.0148, 70], luderick: [0.0167, 55], drummer: [0.0219, 70], bonito: [0.0144, 80], yakka: [0.0096, 40],
+  slimy: [0.0111, 45], leatherjacket: [0.013, 50], squid: [0.032, 45], flounder: [0.011, 45], morwong: [0.0188, 60]
+};
+
 </script>
 <script>
 // ===== Sun and moon maths (after the SunCalc formulas by V. Agafonkin, BSD licence) =====
@@ -886,7 +928,7 @@ const state = {
   simple: store.get("ef_simple", null), shared: null, name: store.get("ef_name", ""), target: "salmon", menu: false,
   ownerKey: store.get("ef_key", null), liveCatch: store.get("ef_livecatch", true), liveOff: store.get("ef_liveoff", false),
   live: { status: "idle", at: null, claimed: null },
-  curalo: store.get("ef_curalo", "unsure"), planScrolled: false
+  curalo: store.get("ef_curalo", "unsure"), planScrolled: false, sizeFish: "salmon", sizeLen: null
 };
 if (!state.plan) {
   state.plan = {};
@@ -1235,7 +1277,11 @@ function tideChart(ymd) {
   g += `<text x="${padL - 6}" y="${bot + 25}" text-anchor="end" font-size="10" fill="var(--mut)">bite</text>`;
   // now marker
   const now = Date.now();
-  if (now >= s0 && now <= s0 + 24 * HR) { const px = X(now); g += `<line x1="${px}" x2="${px}" y1="${top - 14}" y2="${bot + 32}" stroke="var(--coral)" stroke-width="2"/><text x="${clamp(px, padL + 14, W - padR - 14)}" y="${top - 16}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--coral)">now</text>`; }
+  if (now >= s0 && now <= s0 + 24 * HR) {
+    const px = X(now), tn = tideAt(new Date(now));
+    g += `<line x1="${px}" x2="${px}" y1="${top - 14}" y2="${bot + 32}" stroke="var(--coral)" stroke-width="2"/><text x="${clamp(px, padL + 14, W - padR - 14)}" y="${top - 16}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--coral)">now</text>`;
+    if (tn) g += `<circle cx="${px}" cy="${Y(tn.h)}" r="6" fill="var(--coral)" opacity=".35">${REDUCED ? "" : `<animate attributeName="r" values="6;14;6" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0;.45" dur="2.2s" repeatCount="indefinite"/>`}</circle><circle cx="${px}" cy="${Y(tn.h)}" r="5" fill="var(--coral)" stroke="var(--ink)" stroke-width="1.5"/>`;
+  }
   g += `<g id="scrub"></g>`;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
   svg.innerHTML = g;
@@ -1376,7 +1422,7 @@ function liveCard() {
       <input id="lv_link" readonly hidden value="${esc(link)}" aria-label="App link"></section>`;
   }
   if (state.live.claimed) return `<section class="card"><h3>Plan already live on this link</h3><p class="small mut">A plan is already shared from this app. If it's yours, paste the owner key from that phone.</p><label for="lv_key">Owner key</label><input id="lv_key" autocomplete="off" spellcheck="false"><button class="btn sm" type="button" data-act="usekey" style="margin-top:8px">Use key</button></section>`;
-  return `<section class="card"><h3>Make your plan live</h3><p class="small mut" style="margin:6px 0">Anyone who opens your app link will see your plan, updated automatically as you change it, in the simple view. The link is random, so only family you send it to will find it.</p>
+  return `<section class="card"><h3>Make your plan live</h3><p class="small mut" style="margin:6px 0">Anyone who opens your app link will see your plan, updated automatically as you change it, in Mum mode. The link is random, so only family you send it to will find it.</p>
     <label for="lv_name">Your name</label><input id="lv_name" value="${esc(state.name)}" placeholder="e.g. Clarrie" maxlength="30">
     <label class="check"><input type="checkbox" id="lv_catch" data-live="catch" ${state.liveCatch ? "checked" : ""}>Show my catches too (no photos)</label>
     <button class="btn" type="button" data-act="golive" style="margin-top:8px">Make it live</button></section>`;
@@ -1427,6 +1473,63 @@ function render() {
   else ({ today: rToday, target: rTarget, plan: rPlan, spots: rSpots, log: rLog, guide: rGuide }[state.tab] || rToday)();
 }
 
+// ===================== motion & atmosphere =====================
+const REDUCED = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } })();
+function skyScene(ymd) {
+  const c = ctx(ymd), ev = c.ev, isT = ymd === todayYmd, wins = windows(ymd);
+  const t = isT ? new Date() : (wins[0] ? wins[0].pt : new Date(dayStart(ymd).valueOf() + 18 * HR));
+  const sa = AST.sunAlt(t, PLACE.lat, PLACE.lng), morning = hourOf(t) < 12;
+  let sky, sea;
+  if (sa < -8) { sky = ["#040b17", "#0c2a44"]; sea = ["#0a3a4a", "#072a36"]; }
+  else if (sa < 3) { sky = morning ? ["#27386a", "#ff9e7a"] : ["#2a2152", "#ff7a52"]; sea = ["#1d5a6e", "#123f4f"]; }
+  else if (sa < 14) { sky = morning ? ["#5aa6d8", "#ffd6a6"] : ["#4b7db6", "#ffb37c"]; sea = ["#1e7c8a", "#14606d"]; }
+  else { sky = ["#3a98de", "#c2e8f8"]; sea = ["#1f8f9a", "#167280"]; }
+  const hz = 104, wave = y => { let d = `M0 ${y}`; for (let x = 0; x < 800; x += 50) d += ` q25 -7 50 0`; return d + " V150 H0Z"; };
+  let body = "";
+  const up = ev.sunrise && ev.sunset && t >= ev.sunrise && t <= ev.sunset;
+  if (up) {
+    const f = (t - ev.sunrise) / (ev.sunset - ev.sunrise), x = 40 + f * 320, y = hz - 312 * f * (1 - f);
+    body = `<path d="M40 ${hz} Q200 ${hz - 156} 360 ${hz}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.2" stroke-dasharray="3 5"/><circle cx="${x}" cy="${y}" r="22" fill="#ffd76a" opacity=".22" class="glow"/><circle cx="${x}" cy="${y}" r="11" fill="#ffe28f"/>`;
+  } else {
+    body = [...Array(28)].map((_, i) => `<circle cx="${(i * 97 + 13) % 400}" cy="${(i * 53) % 84 + 6}" r="${i % 3 ? 0.9 : 1.5}" fill="#fff" class="tw" style="animation-delay:${(i % 7) * 0.45}s"/>`).join("")
+      + `<g transform="translate(318 14)">${AST.moonSvg(ev.illum.phase, 34)}</g>`;
+  }
+  const label = isT ? `Now ${fmtT(t)}${up && ev.sunset ? " · sunset " + inText(ev.sunset - t) : !up && ev.sunrise && t < ev.sunrise ? " · sunrise " + inText(ev.sunrise - t) : ""}` : wins[0] ? `Best time ${fmtT(wins[0].start)}` : "";
+  return `<div class="skywrap"><svg class="sky" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
+    <rect width="400" height="150" fill="url(#skyg)"/>${body}
+    <g class="jump"><path d="M-9 0c4-6 12-6 17 0l6-4.5v9L8 0c-5 6-13 6-17 0z" fill="#ff6b4d"/></g>
+    <path class="wv wv1" d="${wave(hz)}" fill="${sea[0]}"/><path class="wv wv2" d="${wave(hz + 12)}" fill="${sea[1]}"/>
+  </svg>${label ? `<span class="skylabel">${esc(label)}</span>` : ""}</div>`;
+}
+function countUp() {
+  const el = document.querySelector(".score[data-score]"); if (!el) return;
+  const to = +el.dataset.score, b = el.querySelector("b");
+  if (REDUCED) { el.style.setProperty("--p", to); b.textContent = to; return; }
+  requestAnimationFrame(() => el.style.setProperty("--p", to));
+  const t0 = performance.now();
+  const step = now => { const k = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function celebrate() {
+  try { if (navigator.vibrate) navigator.vibrate([30, 40, 70]); } catch (e) {}
+  if (REDUCED) return;
+  const cv = document.createElement("canvas"), dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.className = "confetti"; cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; document.body.appendChild(cv);
+  const g = cv.getContext("2d"); g.scale(dpr, dpr);
+  const cols = ["#ff6b4d", "#3cc7b6", "#ffd76a", "#ffffff"], P = [];
+  for (let i = 0; i < 40; i++) P.push({ x: innerWidth / 2 + (Math.random() - 0.5) * 60, y: innerHeight * 0.55, vx: (Math.random() - 0.5) * 9, vy: -6 - Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, s: 0.7 + Math.random() * 0.8, c: cols[i % 4] });
+  const t0 = performance.now();
+  const fish = (p) => { g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.scale(p.s, p.s); g.fillStyle = p.c; g.beginPath(); g.moveTo(-9, 0); g.bezierCurveTo(-5, -6, 4, -6, 8, 0); g.lineTo(14, -4.5); g.lineTo(14, 4.5); g.lineTo(8, 0); g.bezierCurveTo(4, 6, -5, 6, -9, 0); g.fill(); g.restore(); };
+  const tick = now => {
+    const k = (now - t0) / 1800; g.clearRect(0, 0, innerWidth, innerHeight); g.globalAlpha = Math.max(0, 1 - Math.max(0, k - 0.6) / 0.4);
+    for (const p of P) { p.vy += 0.32; p.x += p.vx; p.y += p.vy; p.r += p.vr; fish(p); }
+    if (k < 1) requestAnimationFrame(tick); else cv.remove();
+  };
+  requestAnimationFrame(tick);
+}
+function animateIn() { if (REDUCED) return; main.classList.remove("anim"); void main.offsetWidth; main.classList.add("anim"); clearTimeout(animateIn.h); animateIn.h = setTimeout(() => main.classList.remove("anim"), 700); }
+
 // ===================== render: today =====================
 const inText = ms => { const m = Math.round(ms / MIN); if (m < 1) return "now"; if (m < 60) return `in ${m} min`; const h = Math.floor(m / 60), r = m % 60; return `in ${h} h${r ? " " + r + " min" : ""}`; };
 function upNext(c) {
@@ -1459,9 +1562,9 @@ function rToday() {
   }
   main.innerHTML = `
   <section class="card hero-card">
-    <svg class="waves" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C60 20 110 60 170 40 S280 20 340 40 400 50 400 50 V0 H0Z" fill="var(--teal)"/><path d="M0 60 C70 40 120 80 190 58 S300 40 360 60 400 66 400 66 V0 H0Z" fill="var(--teal)" opacity=".5"/></svg>
+    ${skyScene(ymd)}
     <div class="hero">
-      <div class="score" style="--p:${sc}"><div><b>${sc}</b><small>/100</small></div></div>
+      <div class="score" style="--p:${REDUCED ? sc : 0}" data-score="${sc}"><div><b>${REDUCED ? sc : 0}</b><small>/100</small></div></div>
       <div>
         <div class="mut small">${esc(dayLabel(ymd, { weekday: "long", day: "numeric", month: "long" }))}</div>
         <h2>${WORD[st]} fishing day</h2>
@@ -1494,7 +1597,7 @@ function rToday() {
     <p class="mut small" style="margin:8px 0 0">Major = moon overhead or underfoot (feeding window about 2 hours). Minor = moonrise and moonset (about 1 hour).</p>
   </section>
   ${rConditions(ymd)}`;
-  requestAnimationFrame(() => tideChart(ymd));
+  requestAnimationFrame(() => { tideChart(ymd); countUp(); });
 }
 function rSession(s) {
   const top = s.picks.find(p => p.score > 0), alts = s.picks.filter(p => p !== top && p.score > 0).slice(0, 2);
@@ -1565,7 +1668,7 @@ function shareCard() {
   if (state.shared) return "";
   const host = location.hostname, okHost = /netlify\.app$/.test(host) || host === "localhost" || !/claude/.test(host);
   return `<section class="card"><h3>Share your plan</h3>
-    <p class="small mut" style="margin:6px 0">Send family a link that shows where and when you're fishing, in the simple view. It's a snapshot, so send a new link after you change your plan. Only people you send it to can see it.</p>
+    <p class="small mut" style="margin:6px 0">Send family a link that shows where and when you're fishing, in Mum mode. It's a snapshot, so send a new link after you change your plan. Only people you send it to can see it.</p>
     ${okHost ? "" : `<p class="small" style="color:var(--warn)">Share from the app on your Netlify link: links made here won't open for other people.</p>`}
     <label for="sh_name">Your name</label><input id="sh_name" value="${esc(state.name)}" placeholder="e.g. Clarrie" maxlength="30">
     <label class="check"><input type="checkbox" id="sh_catch" checked>Include my catches (no photos)</label>
@@ -1622,7 +1725,7 @@ function rSimpleToday() {
   const t = ymd === todayYmd ? new Date() : new Date(dayStart(ymd).valueOf() + 12 * HR), w = condAt(t);
   const isT = ymd === todayYmd;
   main.innerHTML = `<div class="simp">
-    <section class="card"><div class="mut">${esc(dayLabel(ymd, { weekday: "long", day: "numeric", month: "long" }))} · Eden</div>
+    <section class="card hero-card">${skyScene(ymd)}<div class="mut">${esc(dayLabel(ymd, { weekday: "long", day: "numeric", month: "long" }))} · Eden</div>
       <h2 style="margin-top:4px">${WORD[st]} fishing day</h2>${fishes(st)}
       <p class="say">${wins[0] ? `The best fishing time is <b>${fmtT(wins[0].start)} to ${fmtT(wins[0].end)}</b>.` : "Travel day."}</p></section>
     ${isT ? simpleNow(who) : ""}
@@ -1931,14 +2034,16 @@ function rLog() {
     <button class="btn" type="submit" style="margin-top:12px;width:100%">Save catch</button>
   </form>` : ""}
   <section class="card"><div class="stats"><div><b>${cs.length}</b>caught</div><div><b>${kept}</b>kept</div><div><b>${species}</b>species</div></div>
+    ${cs.some(c => c.kept && estW(c.fish, c.len)) ? `<p class="small" style="margin:10px 0 0">Kept so far weighs about <b>${fmtW(cs.filter(c => c.kept).reduce((a, c) => a + (estW(c.fish, c.len) || 0), 0)).slice(1)}</b> (from lengths you entered).</p>` : ""}
     ${bestSpot ? `<p class="small" style="margin:10px 0 0">Best spot: <b>${esc(SPOTBY[bestSpot[0]] ? SPOTBY[bestSpot[0]].name : bestSpot[0])}</b> (${bestSpot[1]})${bestBait ? ` · Best bait: <b>${esc(bestBait[0])}</b> (${bestBait[1]})` : ""}</p>` : ""}
   </section>
   ${Object.keys(todayKept).length ? `<section class="card"><h3>Kept today vs bag limit</h3>${Object.entries(todayKept).map(([k, n]) => { const f = FISHBY[k] || FISH.find(x => x.group === k); const bag = f ? f.bag : 20; return `<div class="bagrow"><span>${esc(f && !FISHBY[k] ? k[0].toUpperCase() + k.slice(1) + " (combined)" : f ? f.name : k)}</span><b class="${n >= bag ? "notok" : "ok"}">${n} of ${bag}</b></div>`; }).join("")}</section>` : ""}
+  ${ro ? "" : sizeCard()}
   ${insights(cs)}
   ${badgesCard(cs)}
-  ${Object.keys(pb).length ? `<section class="card"><h3>Personal bests</h3>${Object.values(pb).map(c => `<div class="bagrow"><span>${esc(FISHBY[c.fish] ? FISHBY[c.fish].name : "Other")}</span><b>${c.len} cm</b></div>`).join("")}</section>` : ""}
+  ${Object.keys(pb).length ? `<section class="card"><h3>Personal bests</h3>${Object.values(pb).map(c => `<div class="bagrow"><span>${esc(FISHBY[c.fish] ? FISHBY[c.fish].name : "Other")}</span><b>${c.len} cm${estW(c.fish, c.len) ? " · " + fmtW(estW(c.fish, c.len)) : ""}</b></div>`).join("")}</section>` : ""}
   <section class="card" id="loglist"><h3>All catches</h3>
-    ${cs.length ? cs.map(c => { const f = FISHBY[c.fish], lg = legal(c.fish, c.len); return `<div class="catch"><div class="noimg" data-ph="${c.photo ? c.id : ""}">${f ? fishSvg(f, 56) : ""}</div><div class="sp"><b>${esc(f ? f.name : "Other fish")}</b>${c.len ? ` · ${c.len} cm` : ""}<div class="small mut">${esc(new Date(c.time).toLocaleString("en-AU", { timeZone: TZ, weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }))} · ${esc(SPOTBY[c.spot] ? SPOTBY[c.spot].name : c.spot === "merimbula" ? "Merimbula" : "Elsewhere")}</div><div class="small">${c.kept ? "Kept" : "Released"}${c.bait ? " · " + esc(c.bait) : ""}${lg && !lg.ok && c.kept ? ` · <span class="notok">${esc(lg.msg)}</span>` : ""}</div>${condChips(c)}${c.notes ? `<div class="small mut">${esc(c.notes)}</div>` : ""}</div>${ro ? "" : `<button class="btn ghost sm" type="button" data-delcatch="${c.id}" aria-label="Delete catch">✕</button>`}</div>`; }).join("") : `<p class="empty">No catches yet. Tap “Add catch” when you land your first fish.</p>`}
+    ${cs.length ? cs.map(c => { const f = FISHBY[c.fish], lg = legal(c.fish, c.len); return `<div class="catch"><div class="noimg" data-ph="${c.photo ? c.id : ""}">${f ? fishSvg(f, 56) : ""}</div><div class="sp"><b>${esc(f ? f.name : "Other fish")}</b>${c.len ? ` · ${c.len} cm` : ""}${c.len && estW(c.fish, c.len) ? ` <span class="mut">(${fmtW(estW(c.fish, c.len))})</span>` : ""}<div class="small mut">${esc(new Date(c.time).toLocaleString("en-AU", { timeZone: TZ, weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }))} · ${esc(SPOTBY[c.spot] ? SPOTBY[c.spot].name : c.spot === "merimbula" ? "Merimbula" : "Elsewhere")}</div><div class="small">${c.kept ? "Kept" : "Released"}${c.bait ? " · " + esc(c.bait) : ""}${lg && !lg.ok && c.kept ? ` · <span class="notok">${esc(lg.msg)}</span>` : ""}</div>${condChips(c)}${c.notes ? `<div class="small mut">${esc(c.notes)}</div>` : ""}</div>${ro ? "" : `<button class="btn ghost sm" type="button" data-delcatch="${c.id}" aria-label="Delete catch">✕</button>`}</div>`; }).join("") : `<p class="empty">No catches yet. Tap “Add catch” when you land your first fish.</p>`}
   </section>
   ${ro ? "" : `<details class="card"><summary><b>Back up or move your log</b></summary>
     <p class="small mut">Copy your catches (without photos) to keep them safe or move them between the Netlify app and the backup link.</p>
@@ -1949,6 +2054,18 @@ function rLog() {
   // photos
   main.querySelectorAll("[data-ph]").forEach(async el => { const id = el.dataset.ph; if (!id) return; const v = await PH.get(id); if (v) el.outerHTML = `<img src="${v}" alt="Catch photo">`; });
   if (state.logForm && !ro) checkCatch();
+}
+const estW = (fid, len) => LW[fid] && len ? LW[fid][0] * Math.pow(len, 3) : null;
+const fmtW = g => g == null ? "" : g < 1000 ? "~" + (Math.round(g / 10) * 10) + " g" : "~" + (g / 1000).toFixed(g < 10000 ? 1 : 0) + " kg";
+const rangeW = g => g == null ? "" : `${fmtW(g * 0.8).slice(1)}–${fmtW(g * 1.2).slice(1)}`;
+function sizeCard() {
+  const fid = state.sizeFish || "salmon", f = FISHBY[fid], [a, mx] = LW[fid] || [0.012, 80];
+  const len = clamp(+state.sizeLen || Math.round((f.min || 30) * 1.1), 5, mx), g = estW(fid, len), lg = legal(fid, len);
+  return `<section class="card" id="sizecard"><h3>Size & weight estimator</h3><p class="small mut" style="margin:4px 0 8px">Pick a fish and slide to its length to see roughly what it weighs and whether it's legal.</p>
+    <div class="row"><div class="sp"><label for="sz_fish">Fish</label><select id="sz_fish" data-size="fish">${FISH.filter(x => LW[x.id]).map(x => `<option value="${x.id}" ${x.id === fid ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div><div style="width:96px"><label for="sz_len">${fid === "squid" ? "Body (cm)" : "Length (cm)"}</label><input id="sz_len" data-size="len" type="number" inputmode="decimal" min="5" max="${mx}" step="0.5" value="${len}"></div></div>
+    <input id="sz_range" data-size="len" type="range" min="5" max="${mx}" step="0.5" value="${len}" aria-label="Length slider" style="margin-top:10px;padding:0;min-height:36px">
+    <div class="sizeout"><div>${fishSvg(f, 120)}</div><div><b class="fn" style="font-size:38px;color:var(--coral)">${fmtW(g)}</b><div class="small mut">roughly ${rangeW(g)}</div><div class="${lg && lg.ok ? "ok" : lg ? "notok" : "mut"} small" style="margin-top:4px">${lg ? esc(lg.msg) : ""}</div></div></div>
+    <p class="small mut" style="margin:8px 0 0">No ruler? Your hand span is about 20 cm, your phone about 16 cm, and elbow to fingertip about 45 cm. Measure from the tip of the snout to the end of the tail${fid === "squid" ? " (squid: just the body, not the arms)" : ""}.</p></section>`;
 }
 function todOf(t) {
   const ev = ctx(ymdOf(t)).ev;
@@ -1990,7 +2107,7 @@ function checkCatch() {
   if (!fi) { out.innerHTML = ""; return; }
   const lg = legal(id, len), bag = bagToday(id);
   let h = "";
-  if (lg) h += `<div class="${lg.ok ? "ok" : "notok"}">${esc(lg.msg)}</div>`;
+  if (lg) h += `<div class="${lg.ok ? "ok" : "notok"}">${esc(lg.msg)}${estW(id, len) ? ` · weighs ${fmtW(estW(id, len))}` : ""}</div>`;
   else h += `<div class="mut">${fi.min ? `Minimum ${fi.min} cm` : "No size limit"}${fi.max ? `, maximum ${fi.max} cm` : ""}. Bag ${fi.bag}.</div>`;
   if (bag && k.value === "1") h += `<div class="${bag.n + 1 > bag.bag ? "notok" : "mut"}">This would be ${bag.n + 1} of ${bag.bag} kept today${bag.combined ? " (combined bag)" : ""}${bag.n + 1 > bag.bag ? ": over the bag limit" : ""}.</div>`;
   out.innerHTML = h;
@@ -2011,7 +2128,7 @@ function rGuide() {
   let body = "";
   const sec = state.gsec;
   if (sec === "fish") body = FISH.filter(f => has(f.name, f.id_, f.where, f.how, f.note)).map(f => `<details class="card" id="fish-${f.id}" ${state.openFish === f.id ? "open" : ""}><summary class="fishcard">${fishSvg(f, 110)}<div><b class="fn">${hl(f.name)}</b><div class="lim small">${f.min ? `Min ${f.min} cm` : "No size limit"}${f.max ? ` · max ${f.max} cm` : ""} · bag ${f.bag}</div><div class="small mut">Fun ${"●".repeat(f.fun)}${"○".repeat(5 - f.fun)} · Eating ${"●".repeat(f.eat)}${"○".repeat(5 - f.eat)}</div></div></summary>
-      <p style="margin:8px 0 4px"><b>How to tell:</b> ${hl(f.id_)}</p><p style="margin:4px 0"><b>Where:</b> ${hl(f.where)}</p><p style="margin:4px 0"><b>How to catch:</b> ${hl(f.how)}</p><p class="small" style="margin:4px 0">${hl(f.note)}</p><button class="btn sm" type="button" data-tfish="${f.id}" data-go="target">Best times & spots this trip</button></details>`).join("");
+      <p style="margin:8px 0 4px"><b>How to tell:</b> ${hl(f.id_)}</p><p style="margin:4px 0"><b>Where:</b> ${hl(f.where)}</p><p style="margin:4px 0"><b>How to catch:</b> ${hl(f.how)}</p><p class="small" style="margin:4px 0">${hl(f.note)}</p>${LW[f.id] && f.min ? `<p class="small mut" style="margin:4px 0">A legal ${f.min} cm one weighs ${fmtW(estW(f.id, f.min))}.</p>` : ""}<button class="btn sm" type="button" data-tfish="${f.id}" data-go="target">Best times & spots this trip</button></details>`).join("");
   if (sec === "rigs") body = RIGS.filter(r => has(r.name, r.for, r.steps.join(" "), r.tip)).map(r => `<details class="card" id="rig-${r.id}" ${state.openRig === r.id ? "open" : ""}><summary><b class="fn">${hl(r.name)}</b><div class="small mut">${hl(r.for)} · ${esc(ROD[r.rod])}</div></summary><div class="rigwrap">${rigSvg(r.parts)}<ol class="steps">${r.steps.map(s => `<li>${hl(s)}</li>`).join("")}</ol><p class="small" style="margin:0"><b>Tip:</b> ${hl(r.tip)}</p></div></details>`).join("");
   if (sec === "bait") body = BAITS.filter(b => has(b.name, b.when, b.steps.join(" "), b.rule)).map(b => `<details class="card"><summary class="fishcard">${baitSvg(b, 110)}<div><b class="fn">${hl(b.name)}</b><div class="small mut">${hl(b.when)}</div></div></summary><ol class="steps">${b.steps.map(x => `<li>${hl(x)}</li>`).join("")}</ol><p class="small"><b>Rules:</b> ${hl(b.rule)}</p><button class="btn sm" type="button" data-tfish="${b.id}" data-go="target">Best times this trip</button></details>`).join("");
   if (sec === "knots") body = KNOTS.filter(k => has(k.name, k.use, k.steps.join(" "))).map(k => `<details class="card"><summary><b class="fn">${hl(k.name)}</b><div class="small mut">${hl(k.use)}</div></summary><ol class="steps">${k.steps.map(s => `<li>${hl(s)}</li>`).join("")}</ol><p class="small mut" style="margin:0">Always wet a knot before pulling it tight.</p></details>`).join("");
@@ -2033,12 +2150,12 @@ function rGuide() {
 // ===================== events =====================
 const TABS = ["today", "target", "plan", "spots", "log", "guide"];
 function go(tab) { if (location.hash !== "#" + tab) location.hash = tab; else { state.tab = tab; render(); } }
-window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (TABS.includes(t)) { state.tab = t; if (t === "plan") state.planScrolled = false; window.scrollTo(0, 0); render(); } });
+window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (TABS.includes(t)) { state.tab = t; if (t === "plan") state.planScrolled = false; window.scrollTo(0, 0); render(); animateIn(); } });
 document.addEventListener("click", async e => {
   if (state.menu && !e.target.closest("#viewmenu,#viewbtn")) { state.menu = false; $("#viewmenu").hidden = true; $("#viewbtn").setAttribute("aria-expanded", "false"); }
   const el = e.target.closest("button,a"); if (!el) return;
   const ds = el.dataset;
-  if (ds.day) { state.day = ds.day; render(); return; }
+  if (ds.day) { state.day = ds.day; render(); animateIn(); return; }
   if (ds.fish) { e.preventDefault(); state.target = ds.fish; if (isSimple()) return; go("target"); return; }
   if (ds.tfish) { state.target = ds.tfish; if (ds.go) go("target"); else { render(); } return; }
   if (ds.quick) { const [d, type, title, a, b2] = ds.quick.split("|"), pl = P(d); pl.blocks.push({ id: "q" + Date.now(), type, title, start: a, end: b2 }); savePlan(); const y = window.scrollY; render(); window.scrollTo(0, y); toast(title + " added. Change it by deleting and re-adding with your time."); return; }
@@ -2060,7 +2177,7 @@ document.addEventListener("click", async e => {
   }
   if (el.id === "viewbtn") { state.menu = !state.menu; render(); return; }
   if (el.id === "sunbtn") { state.sun = !state.sun; store.set("ef_sun", state.sun); render(); return; }
-  if (el.id === "simplebtn") { state.simple = !isSimple(); store.set("ef_simple", state.simple); state.menu = false; render(); window.scrollTo(0, 0); toast(state.simple ? "Simple view on" : "Full view on"); return; }
+  if (el.id === "simplebtn") { state.simple = !isSimple(); store.set("ef_simple", state.simple); state.menu = false; render(); window.scrollTo(0, 0); toast(state.simple ? "Mum mode on" : "Mum mode off"); return; }
   if (el.id === "netbtn") { loadWx(true); return; }
   const act = ds.act;
   if (act === "wx") loadWx(true);
@@ -2086,12 +2203,19 @@ document.addEventListener("change", e => {
     else { state.manual[t.dataset.man] = t.value; store.set("ef_manual", state.manual); }
     resetCache(); render(); return;
   }
+  if (t.dataset.size === "fish") { state.sizeFish = t.value; state.sizeLen = null; updSize(null); return; }
   if (t.dataset.live === "catch") { state.liveCatch = t.checked; store.set("ef_livecatch", t.checked); schedulePush(); return; }
   if (t.dataset.live === "name") { state.name = t.value.trim().slice(0, 30); store.set("ef_name", state.name); schedulePush(); return; }
   if (t.dataset.check) { state.check[t.dataset.check] = t.checked; store.set("ef_check", state.check); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
   if (t.closest && t.closest("#catchform")) { draftSave(); checkCatch(); }
 });
+function updSize(from) {
+  const card = document.getElementById("sizecard"); if (!card) return;
+  const y = window.scrollY, active = from && from.id; const tmp = document.createElement("div"); tmp.innerHTML = sizeCard(); card.replaceWith(tmp.firstElementChild);
+  window.scrollTo(0, y); if (active) { const el = document.getElementById(active); if (el && active === "sz_len") { el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch (err) {} } }
+}
 document.addEventListener("input", e => {
+  if (e.target.dataset && e.target.dataset.size === "len") { state.sizeLen = e.target.value; if (e.target.id === "sz_range") updSize(null); else { const r = $("#sz_range"); if (r) r.value = e.target.value; const tmp = document.createElement("div"); tmp.innerHTML = sizeCard(); const out = tmp.querySelector(".sizeout"), cur = document.querySelector("#sizecard .sizeout"); if (out && cur) cur.replaceWith(out); } return; }
   if (e.target.id === "gsearch") { state.gq = e.target.value; const pos = e.target.selectionStart; render(); const s = $("#gsearch"); s.focus(); try { s.setSelectionRange(pos, pos); } catch (err) {} return; }
   if (e.target.closest && e.target.closest("#catchform")) { draftSave(); checkCatch(); }
 });
@@ -2112,12 +2236,14 @@ document.addEventListener("submit", async e => {
     const file = fd.get("photo");
     if (file && file.size) { const data = await compress(file); if (data) { const ok = await PH.put(id, data); c.photo = ok === id; if (!ok) toast("Photo couldn't be saved on this phone"); } }
     c.cond = catchCond(c);
+    if (c.len && estW(c.fish, c.len)) c.wt = Math.round(estW(c.fish, c.len));
     const before = BADGES.filter(b => badgeState(state.catches)[b.id]).length;
     state.catches.push(c); saveCatches(); state.logForm = false; state.draft = null; render();
     const newB = BADGES.filter(b => badgeState(state.catches)[b.id] && !badgeState(state.catches.filter(x => x !== c))[b.id]);
-    if (newB.length && before >= 0) setTimeout(() => toast("Badge unlocked: " + newB.map(b => b.name).join(", ")), 2800);
+    if (newB.length && before >= 0) setTimeout(() => { toast("Badge unlocked: " + newB.map(b => b.name).join(", ")); celebrate(); }, 2800);
     const lg = legal(c.fish, c.len);
     toast(lg && !lg.ok && c.kept ? lg.msg : "Catch saved. Nice one!");
+    if (!(lg && !lg.ok && c.kept)) celebrate();
   }
 });
 window.addEventListener("resize", () => { if (state.tab === "today") tideChart(state.day); });
@@ -2165,6 +2291,24 @@ async function shareNow(btn) {
   try { if (navigator.share) { await navigator.share({ title: (name ? name + "'s" : "My") + " fishing trip", text: "Here's my fishing plan for Eden:", url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
   try { await navigator.clipboard.writeText(url); toast("Link copied: paste it in a message"); } catch (e) { if (box) { box.select(); } toast("Copy the link from the box"); }
 }
+
+// ===================== keep clear of host badges =====================
+function dodgeBadges() {
+  let lift = 0;
+  const kids = [...document.body.children, ...[...document.documentElement.children].filter(x => x !== document.body && x !== document.head)];
+  for (const el of kids) {
+    if (el.id === "tabs" || el.id === "toast" || el.id === "viewmenu" || el.id === "sharebar" || el.id === "days" || el.id === "main" || el.classList.contains("confetti") || el.classList.contains("top") || el.tagName === "SCRIPT") continue;
+    let cs; try { cs = getComputedStyle(el); } catch (e) { continue; }
+    if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") continue;
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0 && r.height < 220 && r.bottom > innerHeight - 160 && r.left > innerWidth * 0.3) lift = Math.max(lift, innerHeight - r.top + 6);
+  }
+  document.documentElement.style.setProperty("--lift", Math.min(lift, 160) + "px");
+}
+try { new MutationObserver(() => dodgeBadges()).observe(document.body, { childList: true }); new MutationObserver(() => dodgeBadges()).observe(document.documentElement, { childList: true }); } catch (e) {}
+[800, 2500, 6000].forEach(ms => setTimeout(dodgeBadges, ms));
+addEventListener("resize", dodgeBadges);
+document.addEventListener("click", () => setTimeout(dodgeBadges, 400));
 
 // keep the view through a page reload in the Claude viewer
 const hot = window.claude && window.claude.hot;
