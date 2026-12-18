@@ -1,0 +1,8 @@
+{
+  "name": "eden-fishing",
+  "private": true,
+  "description": "Eden fishing app with a live shared plan",
+  "dependencies": {
+    "@netlify/blobs": "8.2.0"
+  }
+}
