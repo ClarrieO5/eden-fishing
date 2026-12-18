@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eden Fishing</title>
+<meta name="claude:search" content="A phone fishing planner for Eden and Aslings Beach on the NSW Sapphire Coast. It shows daily tide charts, a bite-time rating, sun and moon feeding times, live wind and swell, and picks the best spot, bait, rig and rod for each session. It also has a day planner, a catch log that checks NSW size and bag limits, rig and knot guides, a fish ID guide and a Merimbula spot guide. Dark ocean colours with a bright sun mode, like a tide app crossed with a fishing logbook.">
+<meta name="theme-color" content="#0b2430">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b2430;--bg2:#103343;--bg3:#164356;--line:#245366;--ink:#eaf5f6;--mut:#9dc2cb;--teal:#3cc7b6;--coral:#ff6b4d;--good:#3cc7b6;--warn:#ffb648;--bad:#ff5a5f;--moonlit:#f4efd9;--moondark:#2a4a58;--night:rgba(0,0,0,.28);--chip:#133b4c;color-scheme:dark}
+body.sun{--bg:#ffffff;--bg2:#f0f5f6;--bg3:#e2ecee;--line:#c9d9dd;--ink:#071419;--mut:#3e5b64;--teal:#067a6e;--coral:#cf3b1b;--good:#067a6e;--warn:#a35f00;--bad:#c4161c;--moonlit:#f2d56b;--moondark:#c8d6da;--night:rgba(7,20,25,.08);--chip:#e6eff1;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:26px}h3{font-size:20px}
+a{color:var(--teal)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font:700 22px/1 "Barlow Condensed",Barlow,system-ui,sans-serif;flex:1;white-space:nowrap;overflow:hidden}
+.net{display:flex;align-items:center;gap:6px;white-space:nowrap;flex:none;border:1px solid var(--line);background:var(--bg2);border-radius:99px;padding:6px 11px;font-size:13px;min-height:36px}
+.net i{width:9px;height:9px;border-radius:50%;background:var(--mut)}
+.net.on i{background:var(--good)}.net.old i{background:var(--warn)}
+.sunbtn{border:1px solid var(--line);background:var(--bg2);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;color:var(--ink)}
+body.sun .sunbtn{background:var(--coral);color:#fff;border-color:var(--coral)}
+
+/* day chips */
+.days{position:sticky;top:57px;z-index:19;display:flex;gap:6px;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.days button{flex:none;border:1px solid var(--line);background:var(--chip);border-radius:12px;padding:5px 10px;min-height:44px;line-height:1.1;text-align:center}
+.days button b{display:block;font:700 17px/1.1 "Barlow Condensed",sans-serif}
+.days button small{font-size:12px;color:var(--mut)}
+.days button.after{opacity:.6}
+.days button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#04201c}
+.days button[aria-pressed=true] small{color:#04201c}
+.days.hide{display:none}
+
+main{max-width:760px;margin:0 auto;padding:14px}
+.loading{color:var(--mut)}
+section{margin-bottom:18px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--bg3);border:1px solid var(--line);margin:2px 4px 2px 0;white-space:nowrap}
+.btn{border:0;background:var(--teal);color:#04201c;font-weight:700;border-radius:12px;padding:10px 16px;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.coral{background:var(--coral);color:#fff}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{border:1px solid var(--line);background:var(--chip);border-radius:99px;padding:7px 14px;min-height:40px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.safe{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.safe.go{background:color-mix(in srgb,var(--good) 20%,transparent);color:var(--good)}
+.safe.caution{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)}
+.safe.no{background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad)}
+.safe.unknown{background:var(--bg3);color:var(--mut)}
+.bar{height:8px;border-radius:9px;background:var(--bg3);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--coral));border-radius:9px}
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+label{display:block;font-size:14px;color:var(--mut);margin:8px 0 4px}
+input,select,textarea{width:100%;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px}
+textarea{min-height:90px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.empty{color:var(--mut);text-align:center;padding:20px 8px}
+
+/* today hero */
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.score{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;text-align:center;background:conic-gradient(var(--coral) calc(var(--p)*1%),var(--bg3) 0);position:relative}
+.score::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--bg2)}
+.score b{position:relative;display:block;font:700 34px/1 "Barlow Condensed",sans-serif}
+.score small{position:relative;display:block;font-size:11px;color:var(--mut)}
+.hero h2{font-size:30px}
+.fishes{display:flex;gap:2px;margin:4px 0}
+.fishes svg{width:26px;height:16px}
+.chart{width:100%;display:block;margin-top:6px}
+.tides{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.tides div{background:var(--bg3);border-radius:10px;padding:6px 4px;text-align:center;line-height:1.15}
+.tides b{display:block;font:700 18px/1.1 "Barlow Condensed",sans-serif}
+.tides .H b{color:var(--teal)}
+.astro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.astro div{line-height:1.2}
+.astro b{display:block;font:700 19px/1.1 "Barlow Condensed",sans-serif}
+.win{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.win:first-of-type{border-top:0}
+.win .t{font:700 20px/1.1 "Barlow Condensed",sans-serif;min-width:118px}
+.sess h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sess h3 span{font:600 15px Barlow,sans-serif;color:var(--mut)}
+.pick{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.pick .nm{font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.kv{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:3px 10px;margin:8px 0;font-size:15px}
+.kv dt{color:var(--mut)}.kv dd{margin:0}
+.alts{font-size:14px;color:var(--mut);margin-top:6px}
+.hours{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;text-align:center}
+.hours div{background:var(--bg3);border-radius:10px;padding:7px 2px;font-size:13px;line-height:1.25}
+.hours b{display:block;font:700 16px/1.1 "Barlow Condensed",sans-serif}
+.arrow{display:inline-block;width:14px;height:14px;vertical-align:-2px}
+
+/* planner */
+.pday h3{display:flex;gap:8px;align-items:center}
+.item{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.item .tm{min-width:92px;font:700 17px/1.2 "Barlow Condensed",sans-serif}
+.item.sug{opacity:.72}
+.item .kind{font-size:12px;text-transform:none;color:var(--mut)}
+.clash{color:var(--warn);font-size:13px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:6px;background:var(--mut)}
+.dot.fish{background:var(--coral)}.dot.meal{background:var(--warn)}.dot.beach{background:var(--teal)}
+
+/* spots */
+.spot summary{display:flex;gap:10px;align-items:center}
+.spot .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--bg3);flex:none}
+.spot .ic svg{width:24px;height:24px;fill:none;stroke:var(--teal);stroke-width:2}
+.spot .nm{font:700 20px/1.1 "Barlow Condensed",sans-serif}
+.spot[open] summary{margin-bottom:8px}
+.play{background:var(--bg3);border-radius:12px;padding:10px;margin:8px 0}
+.play b{display:block}
+
+/* log */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.stats div{background:var(--bg3);border-radius:12px;padding:8px 4px}
+.stats b{display:block;font:700 28px/1 "Barlow Condensed",sans-serif;color:var(--coral)}
+.catch{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.catch img,.catch .noimg{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;background:var(--bg3);display:grid;place-items:center}
+.ok{color:var(--good);font-weight:700}.notok{color:var(--bad);font-weight:700}
+.bagrow{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:15px}
+
+/* guide */
+.fishcard{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:start}
+.fishcard svg{width:110px;height:56px}
+.lim{font-weight:700;color:var(--coral)}
+.rigwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.rigsvg{width:100%;max-width:340px;display:block}
+ol.steps{padding-left:22px;margin:8px 0}ol.steps li{margin:4px 0}
+ul.tight{padding-left:20px;margin:6px 0}ul.tight li{margin:4px 0}
+table.lim-t{width:100%;border-collapse:collapse;font-size:15px}
+table.lim-t th,table.lim-t td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.check{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);margin:0;color:var(--ink);font-size:16px}
+.check input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--teal)}
+.hl{background:color-mix(in srgb,var(--coral) 30%,transparent);border-radius:3px}
+
+/* bottom tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg2);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:600;min-height:58px}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current=page]{color:var(--coral)}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:420px){.hours{grid-template-columns:repeat(3,minmax(0,1fr))}.win .t{min-width:100px;font-size:18px}.fishcard{grid-template-columns:84px minmax(0,1fr)}.fishcard svg{width:84px;height:44px}}
+.fn{font:700 20px/1.1 "Barlow Condensed",Barlow,system-ui,sans-serif}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M3 20c4-4 8-4 12 0s8 4 14 0" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round"/><path d="M8 13c3-4 9-5 13-1l4-3v8l-4-3c-4 4-10 3-13-1z" fill="var(--coral)"/></svg><span>Eden Fishing</span></div>
+  <button id="netbtn" class="net" type="button" aria-label="Weather status"><i></i><span id="nettxt">Offline</span></button>
+  <button id="sunbtn" class="sunbtn" type="button" aria-label="Sun mode" title="Sun mode"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button>
+</header>
+<nav class="days scroll" id="days" aria-label="Trip days"></nav>
+<main id="main"><p class="loading">Loading your fishing planner…</p></main>
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <a href="#today" data-tab="today"><svg viewBox="0 0 24 24"><path d="M2 15c3-3 6-3 9 0s6 3 11 0M2 20c3-3 6-3 9 0s6 3 11 0"/><circle cx="12" cy="7" r="3.2"/></svg><span>Today</span></a>
+  <a href="#plan" data-tab="plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Plan</span></a>
+  <a href="#spots" data-tab="spots"><svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Spots</span></a>
+  <a href="#log" data-tab="log"><svg viewBox="0 0 24 24"><path d="M3 12c3-5 10-6 14-1l4-3v8l-4-3c-4 5-11 4-14-1z"/><circle cx="7.5" cy="11" r="1"/></svg><span>Catches</span></a>
+  <a href="#guide" data-tab="guide"><svg viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4zM20 4h-6a3 3 0 0 0-1 .2M20 4v13.5h-6.5A2.5 2.5 0 0 0 11 20"/></svg><span>Guide</span></a>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+// ===== Data for the Eden + Merimbula fishing app =====
+// Tide predictions: Bureau of Meteorology, Eden (Twofold Bay), times in AEDT (UTC+11), heights in metres above chart datum.
+const PLACE = { name: "Aslings Beach, Eden", lat: -37.063, lng: 149.912 };
+const TRIP = { start: "2026-12-18", end: "2026-12-27", arrive: "17:00", leave: "12:00" };
+
+const TIDES_RAW = [
+  ["2026-12-17T21:13", "L", 0.53, true], // estimate only, used to draw the early hours of the 18th
+  ["2026-12-18T03:49", "H", 1.41], ["2026-12-18T09:38", "L", 0.82], ["2026-12-18T15:28", "H", 1.36], ["2026-12-18T21:59", "L", 0.54],
+  ["2026-12-19T04:38", "H", 1.51], ["2026-12-19T10:52", "L", 0.75], ["2026-12-19T16:38", "H", 1.31], ["2026-12-19T22:45", "L", 0.56],
+  ["2026-12-20T05:27", "H", 1.62], ["2026-12-20T12:02", "L", 0.63], ["2026-12-20T17:48", "H", 1.29], ["2026-12-20T23:34", "L", 0.57],
+  ["2026-12-21T06:15", "H", 1.74], ["2026-12-21T13:05", "L", 0.50], ["2026-12-21T18:56", "H", 1.30],
+  ["2026-12-22T00:26", "L", 0.58], ["2026-12-22T07:06", "H", 1.87], ["2026-12-22T14:02", "L", 0.36], ["2026-12-22T19:58", "H", 1.31],
+  ["2026-12-23T01:18", "L", 0.59], ["2026-12-23T07:58", "H", 1.98], ["2026-12-23T14:58", "L", 0.24], ["2026-12-23T20:57", "H", 1.34],
+  ["2026-12-24T02:13", "L", 0.59], ["2026-12-24T08:51", "H", 2.06], ["2026-12-24T15:51", "L", 0.16], ["2026-12-24T21:54", "H", 1.36],
+  ["2026-12-25T03:09", "L", 0.58], ["2026-12-25T09:44", "H", 2.10], ["2026-12-25T16:44", "L", 0.12], ["2026-12-25T22:49", "H", 1.37],
+  ["2026-12-26T04:06", "L", 0.58], ["2026-12-26T10:37", "H", 2.09], ["2026-12-26T17:35", "L", 0.14], ["2026-12-26T23:44", "H", 1.38],
+  ["2026-12-27T05:04", "L", 0.60], ["2026-12-27T11:30", "H", 2.02], ["2026-12-27T18:27", "L", 0.19],
+  ["2026-12-28T00:38", "H", 1.39], ["2026-12-28T06:02", "L", 0.62], ["2026-12-28T12:22", "H", 1.89], ["2026-12-28T19:16", "L", 0.27],
+  ["2026-12-29T01:31", "H", 1.41], ["2026-12-29T07:03", "L", 0.66], ["2026-12-29T13:15", "H", 1.72], ["2026-12-29T20:03", "L", 0.36],
+  ["2026-12-30T02:25", "H", 1.44], ["2026-12-30T08:09", "L", 0.71], ["2026-12-30T14:09", "H", 1.54], ["2026-12-30T20:49", "L", 0.46],
+  ["2026-12-31T03:18", "H", 1.48], ["2026-12-31T09:19", "L", 0.74], ["2026-12-31T15:08", "H", 1.37], ["2026-12-31T21:33", "L", 0.55]
+];
+
+// ===== Fish (NSW limits from NSW DPIRD saltwater bag and size limits page) =====
+// shape: torpedo | deep | slender | flat | squid | long
+const FISH = [
+  { id: "salmon", name: "Australian salmon", min: null, max: null, bag: 5, group: null, shape: "torpedo", col: ["#5d7f86", "#c9d6d6"], pat: "spots",
+    id_: "Torpedo-shaped, green-grey back with small bronze spots, silver sides, dark-edged tail.",
+    where: "Beach gutters, headlands, wharves. Schools push in at first and last light.",
+    how: "Metal slugs 30–60 g wound fast, or a whole pilchard on ganged 3/0–4/0 hooks.",
+    eat: 2, fun: 5, note: "Bleed straight away (cut through the gills) and ice it. Best eaten fresh, smoked or in fish cakes." },
+  { id: "tailor", name: "Tailor", min: 30, max: null, bag: 10, group: null, shape: "torpedo", col: ["#4f7f8e", "#d7e3e3"], pat: "none",
+    id_: "Blue-green back, silver sides, big jaw full of sharp teeth, yellowish fins.",
+    where: "Surf gutters and headlands, mostly at dawn, dusk and after dark.",
+    how: "Ganged pilchards, or metals and poppers through feeding schools. Teeth cut light leaders, so use 30 lb or more.",
+    eat: 3, fun: 4, note: "Eat it fresh the same day. It doesn't freeze well." },
+  { id: "bream", name: "Yellowfin bream", min: 25, max: null, bag: 10, group: "bream", shape: "deep", col: ["#8a8f7a", "#dfe2d2"], pat: "none", fins: "#e6c84a",
+    id_: "Deep silver body with yellow lower fins (anal and pelvic fins).",
+    where: "Beach gutters near rocks, estuaries, wharves and around weed or oysters.",
+    how: "Pipi, beach worm, prawn, nipper or mullet strip on a #4–1 hook. Light leader, let it take the bait.",
+    eat: 4, fun: 4, note: "Bag is 10 combined with tarwhine (20 in possession)." },
+  { id: "tarwhine", name: "Tarwhine", min: 20, max: null, bag: 10, group: "bream", shape: "deep", col: ["#9a9566", "#e5e1c4"], pat: "stripes",
+    id_: "Like a bream but with thin gold stripes along the body and a blunter nose.",
+    where: "Surf gutters, rocks and wharves, often mixed with bream.",
+    how: "Same as bream: pipis, worms, prawns on small hooks.",
+    eat: 4, fun: 3, note: "Counts toward the combined bream bag of 10." },
+  { id: "whiting", name: "Sand whiting", min: 27, max: null, bag: 20, group: null, shape: "slender", col: ["#c2b48c", "#efe7cf"], pat: "none",
+    id_: "Long, slim and sandy-silver with a pointed snout and a dark spot at the base of the pectoral fin.",
+    where: "Gutters and shallow banks on surf beaches, estuary sand flats on the run-in tide.",
+    how: "Beach worms, pipis or nippers on #4–#6 long-shank hooks. Slowly drag the bait back.",
+    eat: 5, fun: 3, note: "One of the best eating fish around. Keep baits small." },
+  { id: "dusky", name: "Dusky flathead", min: 36, max: 70, bag: 5, group: null, shape: "flat", col: ["#7a6a52", "#d9cdb4"], pat: "mottle",
+    id_: "Flat body and wide flat head, mottled brown. Dark spot near the top of the tail.",
+    where: "Estuaries: sand flats, drop-offs and weed edges in Lake Curalo and the Kiah River.",
+    how: "Soft plastics hopped along the bottom, or prawn, pilchard or poddy mullet on a running sinker rig.",
+    eat: 5, fun: 3, note: "Slot limit: 36–70 cm, bag 5. Any over 70 cm must go back (big ones are breeding females). Careful of the spikes on the gill covers." },
+  { id: "bluespot", name: "Bluespotted (sand) flathead", min: 33, max: null, bag: 10, group: null, shape: "flat", col: ["#9b8b6a", "#e8dcc2"], pat: "spots",
+    id_: "Sandy flathead with small blue spots on the back.",
+    where: "Sandy bottom in Twofold Bay, off the beaches and around wharves.",
+    how: "Pilchard pieces, squid strips or soft plastics on the bottom.",
+    eat: 5, fun: 2, note: "Min 33 cm, bag 10." },
+  { id: "snapper", name: "Snapper", min: 30, max: null, bag: 10, group: null, shape: "deep", col: ["#c9707a", "#f2d0cf"], pat: "bluedots",
+    id_: "Pink-red body with bright blue dots. Big ones get a hump on the head.",
+    where: "Wharves, rocks and reef edges, best at dawn, dusk and night in a berley trail.",
+    how: "Unweighted pilchard, squid strip or yakka fillet floated down a berley trail.",
+    eat: 5, fun: 4, note: "Min 30 cm, bag 10." },
+  { id: "mulloway", name: "Mulloway (jewfish)", min: 70, max: null, bag: 1, group: null, shape: "long", col: ["#8b8a7c", "#dcdad0"], pat: "none",
+    id_: "Big silver-bronze fish with a large mouth and a long, square-ish tail.",
+    where: "Surf gutters and river mouths at night, especially around the top of the tide.",
+    how: "Fresh squid, beach worms or a salmon slab on 6/0–8/0 snelled hooks. Hold on.",
+    eat: 4, fun: 5, note: "Min 70 cm, bag 1. Most beach ones are small 'soapies', so release them." },
+  { id: "kingfish", name: "Yellowtail kingfish", min: 65, max: null, bag: 5, group: null, shape: "torpedo", col: ["#4f6f8f", "#e6ecef"], pat: "yband", fins: "#f2c230",
+    id_: "Olive-blue back, white belly, yellow stripe down the side and a bright yellow tail.",
+    where: "Deep rock ledges (Boyds Tower area), sometimes the wharf. Rare from land, a real trophy.",
+    how: "Live yakka or slimy mackerel, or fast metals and stickbaits. Heavy leader: they run for the rocks.",
+    eat: 4, fun: 5, note: "Min 65 cm, bag 5." },
+  { id: "trevally", name: "Silver trevally", min: 30, max: null, bag: 10, group: "trevally", shape: "deep", col: ["#9fb0b3", "#e8eef0"], pat: "yband",
+    id_: "Silver, compressed body with a yellow stripe and a forked tail.",
+    where: "Wharves, estuary channels and the bay, usually in schools.",
+    how: "Berley, then prawn, pilchard pieces or small soft plastics.",
+    eat: 3, fun: 4, note: "Combined trevally bag 10 (20 in possession)." },
+  { id: "luderick", name: "Luderick (blackfish)", min: 27, max: null, bag: 10, group: null, shape: "deep", col: ["#4e5a4c", "#a9b2a2"], pat: "bars",
+    id_: "Dark olive-grey with thin dark vertical bars and a small mouth.",
+    where: "Rock edges and estuary rock walls with weed.",
+    how: "Green weed or cabbage on a #8–#10 hook under a float.",
+    eat: 3, fun: 4, note: "Min 27 cm, bag 10 (20 in possession)." },
+  { id: "drummer", name: "Rock blackfish (drummer)", min: 30, max: null, bag: 10, group: null, shape: "deep", col: ["#2b3033", "#5b6266"], pat: "none",
+    id_: "Black, thick and powerful with a small mouth.",
+    where: "White water right against the rocks at North Head and other headlands.",
+    how: "Cunjevoi, cabbage, bread or peeled prawn on a strong 1/0–2/0 hook with a small running sinker.",
+    eat: 3, fun: 5, note: "Min 30 cm, bag 10. Very strong, so don't give it line or it'll bury you in the rocks." },
+  { id: "bonito", name: "Bonito", min: null, max: null, bag: 10, group: null, shape: "torpedo", col: ["#365a7a", "#dfe6ec"], pat: "stripes",
+    id_: "Tuna-shaped with dark diagonal stripes on the back.",
+    where: "Fast-moving schools off rocks, the wharf and in the bay.",
+    how: "Metal slugs and slices wound as fast as you can.",
+    eat: 3, fun: 5, note: "No size limit, bag 10. Good raw when fresh and bled." },
+  { id: "yakka", name: "Yellowtail scad (yakka)", min: null, max: null, bag: 50, group: null, shape: "torpedo", col: ["#6f8b8f", "#dde6e4"], pat: "yband",
+    id_: "Small silver baitfish with a yellow tail and a row of hard scutes near the tail.",
+    where: "Under Snug Cove wharf, especially with bread berley.",
+    how: "Bait jig (sabiki) or tiny hooks with bread or prawn bits.",
+    eat: 1, fun: 2, note: "Baitfish bag 50. The best live bait for snapper, kingfish and big flathead." },
+  { id: "slimy", name: "Slimy mackerel", min: null, max: null, bag: 50, group: null, shape: "torpedo", col: ["#3f6b5a", "#e3ebe3"], pat: "wavy",
+    id_: "Green back with wavy dark lines, silver belly.",
+    where: "Wharves and bay, schools near the surface.",
+    how: "Bait jig or small hooks with berley.",
+    eat: 1, fun: 2, note: "Baitfish bag 50. Top live or strip bait." },
+  { id: "leatherjacket", name: "Leatherjacket", min: null, max: null, bag: 20, group: null, shape: "deep", col: ["#8f8a6a", "#d9d5bc"], pat: "none",
+    id_: "Leathery skin, a spike on top of the head and a tiny mouth with sharp teeth.",
+    where: "Wharf pylons, weed and rocks.",
+    how: "Small long-shank #8–#10 hooks with prawn or squid. They bite through line, so carry spare hooks.",
+    eat: 4, fun: 2, note: "No size limit, bag 20. Skin it and it's great eating." },
+  { id: "squid", name: "Squid (southern calamari)", min: null, max: null, bag: 20, group: null, shape: "squid", col: ["#d8b8c4", "#f2e6ea"], pat: "none",
+    id_: "Long body with fins running most of its length and ten arms.",
+    where: "Weed beds and wharf lights at Snug Cove, Quarantine Bay and Merimbula wharf. Best at dawn, dusk and night.",
+    how: "Size 2.5–3.0 squid jig: cast, count it down, two sharp lifts, pause. They grab on the pause.",
+    eat: 5, fun: 3, note: "Squid and cuttlefish bag 20 combined. Squid is also top bait for snapper and mulloway." },
+  { id: "flounder", name: "Flounder", min: 25, max: null, bag: 20, group: null, shape: "flat", col: ["#8f7e63", "#e4d8c0"], pat: "spots",
+    id_: "Very flat oval fish with both eyes on one side.",
+    where: "Sand flats in estuaries and the bay.",
+    how: "Small worm or prawn baits dragged slowly on the bottom.",
+    eat: 4, fun: 1, note: "Min 25 cm, bag 20 combined with sole." },
+  { id: "morwong", name: "Red morwong", min: 30, max: null, bag: 5, group: null, shape: "deep", col: ["#b4563f", "#efc9b8"], pat: "none",
+    id_: "Red-orange with thick lips and long lower fins.",
+    where: "Rocks and reef edges.",
+    how: "Prawn, squid or crab on the bottom near rocks.",
+    eat: 3, fun: 3, note: "Min 30 cm, bag 5." }
+];
+const BAIT_RULES = [
+  ["Pipis", "Bait only, no size limit. Don't take them further than 50 m from the high-tide mark. Bag 50 combined with cockles and mussels (no more than 20 cockles)."],
+  ["Beach worms", "No size limit, bag 20 (whole or part)."],
+  ["Saltwater nippers", "No size limit, bag 100."],
+  ["Octopus", "Bag 10, but you can't take them from ocean rock platforms in NSW."],
+  ["Anything not listed", "General daily bag of 20 for any fish or invertebrate not in the tables. If you're not sure what something is, let it go."]
+];
+
+// ===== Rigs =====
+// parts drawn top to bottom: [kind, label]  kinds: line, leader, swivel, ball, bomb, star, hook, gang, loop, float, jig, metal, plastic, snap, split, snell
+const RIGS = [
+  { id: "paternoster", name: "Beach paternoster (2 droppers)", rod: "surf", for: "Whiting, bream, tarwhine, salmon, flathead off the beach",
+    parts: [["line", "20 lb braid"], ["leader", "30 lb leader (your 1.5 m)"], ["swivel", "Swivel"], ["loop", "Dropper loop 1 + 15 cm snood"], ["hook", "#2–1/0 long-shank"], ["loop", "Dropper loop 2 (30 cm lower)"], ["hook", "#2–1/0 long-shank"], ["star", "Star sinker 2–4 oz"]],
+    steps: ["Tie a swivel to your leader with a uni knot.", "Off the swivel, run 70 cm of 30 lb line. Tie two dropper loops about 30 cm apart.", "Cut each loop on one side to make a 15 cm snood and tie on a hook (snell or uni).", "Tie a loop at the bottom for the sinker. Use a star sinker: it grips the sand in the surf.", "Pipis or beach worms for whiting and bream. A pilchard half for salmon."],
+    tip: "If the sinker rolls in towards you, go heavier or use a star sinker." },
+  { id: "ganged", name: "Ganged pilchard rig", rod: "surf", for: "Salmon and tailor (and the odd mulloway)",
+    parts: [["line", "20 lb braid"], ["leader", "30 lb leader"], ["ball", "Size 3–4 ball sinker (running)"], ["swivel", "Swivel"], ["leader", "40 cm of 30 lb"], ["gang", "3–4 linked 3/0–4/0 gang hooks"]],
+    steps: ["Thread a ball sinker onto the leader, then tie on a swivel.", "Tie 40 cm of 30 lb to the swivel and finish with a 3–4 hook gang.", "Push the first hook through the pilchard's eye, then the others along its side so it sits straight.", "Cast, let it settle, then slowly wind back or just keep tight. It also works with the gang on a paternoster dropper."],
+    tip: "A straight pilchard doesn't spin and catches more. In big surf put the gang on a paternoster with a star sinker." },
+  { id: "running", name: "Running sinker rig", rod: "light", for: "Bream, flathead, whiting, trevally in Lake Curalo, Kiah River and calm bays",
+    parts: [["line", "Mainline"], ["ball", "Size 0–2 ball sinker (running)"], ["swivel", "Swivel"], ["leader", "60–80 cm of 8–12 lb fluoro"], ["hook", "#4–1 baitholder"]],
+    steps: ["Thread a small ball sinker onto your mainline.", "Tie on a swivel. The sinker slides above it.", "Add 60–80 cm of light leader and a baitholder hook.", "The fish can take the bait without feeling the weight. Let bream run a second before you lift."],
+    tip: "Use the lightest sinker that still reaches the bottom. Clear, calm water means a lighter leader." },
+  { id: "floater", name: "Unweighted / float-down bait", rod: "light", for: "Snapper, trevally, tailor and salmon at the wharf",
+    parts: [["line", "Mainline"], ["swivel", "Swivel"], ["leader", "1.5 m of 15–20 lb"], ["split", "Optional small split shot"], ["snell", "2/0–4/0 hook (or two snelled)"]],
+    steps: ["Tie 1.5 m of leader to a swivel and a 2/0–4/0 hook. No sinker, or one tiny split shot.", "Bait with half a pilchard, squid strip or a yakka fillet.", "Berley with bread and pilchard bits, then let the bait drift down naturally with the berley.", "Leave the bail arm open with a finger on the line. When it runs, close it and wind."],
+    tip: "Little and often with the berley. The bait should sink at the same speed as the berley." },
+  { id: "sabiki", name: "Bait jig (sabiki)", rod: "light", for: "Yakkas and slimy mackerel for live bait",
+    parts: [["line", "Mainline"], ["swivel", "Swivel"], ["jig", "Bait jig: 6 tiny hooks with flashers"], ["ball", "Small sinker on the bottom"]],
+    steps: ["Clip the bait jig onto your line and a small sinker on the bottom.", "Throw a handful of bread berley next to the wharf.", "Drop the jig into the school and jiggle it gently.", "Keep live yakkas in a bucket of fresh seawater and change the water often."],
+    tip: "Small bits of prawn on each hook speed it up. A yakka is the best live bait for snapper, kingfish and big flathead." },
+  { id: "squidjig", name: "Squid jig", rod: "light", for: "Squid (calamari)",
+    parts: [["line", "Braid"], ["leader", "1–1.5 m of 12–15 lb fluoro"], ["snap", "Snap clip"], ["metal", "Size 2.5–3.0 squid jig"]],
+    steps: ["Tie a 1–1.5 m leader to your braid and clip on the jig.", "Cast near weed or the edge of the wharf lights and count it down close to the weed.", "Do two sharp lifts of the rod, then let it sink and pause.", "Squid grab it on the pause. Wind steadily with no jerking once one's on."],
+    tip: "Natural or orange colours by day, pink or glow at night. Point the squid away from you when you lift it out: they squirt ink." },
+  { id: "metal", name: "Metal slug (spinning)", rod: "surf", for: "Salmon, tailor, bonito, kingfish",
+    parts: [["line", "20 lb braid"], ["leader", "30 lb leader"], ["snap", "Strong snap (or tie direct)"], ["metal", "30–60 g metal slug"]],
+    steps: ["Tie the slug straight to your leader, or use a strong snap to swap sizes fast.", "Cast as far as you can, ideally past where the waves break or into a feeding school.", "Let it sink for 2–3 seconds, then wind fast. Salmon love a fast lure.", "If you see birds diving, go there now: fish are under them."],
+    tip: "Chrome or silver at first light, gold or pink when it's overcast. Walk the beach and fish each gutter." },
+  { id: "plastic", name: "Soft plastic for flathead", rod: "light", for: "Dusky flathead, bream, trevally in the estuary",
+    parts: [["line", "Braid"], ["leader", "1.5 m of 10–14 lb fluoro"], ["jig", "1/8–1/4 oz jighead"], ["plastic", "3 inch paddle-tail plastic"]],
+    steps: ["Thread the plastic onto the jighead so it sits straight.", "Cast across drop-offs, sand flats and weed edges.", "Let it hit the bottom, then two lifts of the rod and let it fall again. Most bites come on the drop.", "Flathead sit still waiting to ambush, so cover lots of ground."],
+    tip: "The lightest jighead that still touches the bottom. A sand-coloured plastic in clear water." },
+  { id: "mulloway", name: "Night mulloway rig", rod: "surf", for: "Mulloway, big tailor, gummy shark at night",
+    parts: [["line", "20 lb braid"], ["leader", "Heavier leader (40 lb+ if you have it)"], ["swivel", "Swivel"], ["loop", "Dropper with sinker"], ["star", "4–6 oz star sinker"], ["snell", "Two snelled 6/0–8/0 hooks"]],
+    steps: ["Put a star sinker on a short dropper so the bait swings just above the bottom.", "Snell two 6/0–8/0 hooks for a whole squid, a fish fillet or a bunch of beach worms.", "Cast into the deepest gutter and set the drag firm but not locked.", "Sit the rod in a sand spike, watch the tip, and hold on."],
+    tip: "Fresh bait beats frozen every time. Fish the two hours either side of a night high tide." },
+  { id: "drummer", name: "Rock drummer / luderick rig", rod: "surf", for: "Drummer (bait) and luderick (float)",
+    parts: [["line", "20 lb braid"], ["leader", "20–30 lb leader"], ["ball", "Small ball sinker running to the hook"], ["hook", "1/0–2/0 short-shank (drummer)"]],
+    steps: ["Drummer: small ball sinker running right down to a strong 1/0–2/0 hook.", "Bait with bread, peeled prawn, cunjevoi or green cabbage weed.", "Fish the white water right up against the rocks. Bites are fast, so lift hard and don't give line.", "Luderick: swap to a float with a #8–#10 hook and green weed set 1–2 m deep."],
+    tip: "Only fish the rocks in small swell, with a lifejacket and a friend." }
+];
+
+// ===== Knots =====
+const KNOTS = [
+  { id: "uni", name: "Uni knot", use: "Hooks, swivels and jigs, with braid or mono",
+    steps: ["Pass the line through the eye and double back so the tag lies beside the main line.", "Make a loop with the tag over both lines.", "Wrap the tag through the loop and around both lines 5–6 times (8 for braid).", "Wet it, pull the tag to snug it, then slide the knot down to the eye."] },
+  { id: "dbluni", name: "Double uni (braid to leader)", use: "Joining your 20 lb braid to the 30 lb leader. Easy in the dark.",
+    steps: ["Overlap the braid and leader by about 20 cm.", "With the leader, tie a uni knot around the braid with 5 turns.", "With the braid, tie a uni knot around the leader with 8–10 turns.", "Wet, pull each knot tight, then pull the two main lines so the knots slide together. Trim the tags."] },
+  { id: "fg", name: "FG knot (strongest braid to leader)", use: "Slim and strong, it casts through the guides cleanly. Best for metals and big fish.",
+    steps: ["Hold the braid tight (bite it or wrap it on something) and lay the leader across it.", "Weave the braid around the leader, alternating over and under, for 20 wraps (10 each side).", "Pinch the wraps and tie 2 half hitches around the leader to hold them.", "Wet and pull everything very tight, trim the leader tag, then finish with 3–4 half hitches with the braid around both lines."] },
+  { id: "clinch", name: "Improved clinch", use: "Mono or fluoro leader to hooks and swivels",
+    steps: ["Thread the line through the eye and twist the tag around the main line 5–6 times.", "Pass the tag through the small loop next to the eye.", "Then pass it back through the big loop you just made.", "Wet it, pull it tight and trim. Don't use it with braid because it slips."] },
+  { id: "dropper", name: "Dropper loop", use: "Making the droppers on a paternoster",
+    steps: ["Make a loop in the line about 10 cm wide.", "Twist one side of the loop around the other 6–8 times.", "Push the middle of the loop down through the centre twist.", "Hold the loop and pull both ends so it pops out sideways. Wet and tighten."] },
+  { id: "snell", name: "Snell knot", use: "Snelled hooks for mulloway, snapper and ganged baits",
+    steps: ["Thread the line through the hook eye from the front and lay it along the shank.", "Leave a big loop and wrap it around the shank and line 7–8 times, working towards the eye.", "Hold the wraps and pull the main line until the loop closes.", "The line now comes out the front of the eye, which sets the hook better."] },
+  { id: "palomar", name: "Palomar knot", use: "Braid to jigs, swivels and snaps. Very strong and simple.",
+    steps: ["Double 15 cm of line and push the loop through the eye.", "Tie a loose overhand knot with the doubled line.", "Pass the hook or jig through the loop.", "Wet and pull both lines to tighten, then trim."] }
+];
+
+// ===== Eden spots =====
+// type: beach | estuary | wharf | rocks. sheltered: calm water safety rules. bad: wind directions that blow onshore/rough.
+const SPOTS = [
+  { id: "aslings", area: "eden", name: "Aslings Beach", type: "beach", access: "walk", time: "Right on your doorstep", maps: "Aslings Beach, Eden NSW",
+    bad: ["E", "NE", "SE"], swellMax: 2.2, base: 1.0, fish: ["salmon", "tailor", "bream", "whiting", "mulloway", "tarwhine"],
+    about: "Eden's main surf beach, running north from town to Lake Curalo. Local reports rate it for salmon in the late evening, and the gutters hold whiting and bream on a rising tide.",
+    best: "Last light into dark on a rising tide; first light too. The north end fires when Lake Curalo is open and flowing out.",
+    how: "Walk it at low tide in daylight and note the gutters: darker, calmer water between sand banks. Fish them as the tide rises. Bream like the south end where sand meets rock.",
+    safety: "Rips are common here. Don't wade past your knees, especially at night.",
+    plays: [
+      { when: ["dusk", "dawn"], tide: "rising", title: "Salmon & tailor at the change of light", fish: ["salmon", "tailor"], rod: "surf", rig: "ganged", bait: "Whole pilchard on 3/0–4/0 gangs, or a 40–60 g metal slug", tip: "Cast to the back of the deepest gutter. If birds are diving out wide, switch to the metal and go hard." },
+      { when: ["day", "dawn", "dusk"], tide: "any", title: "Whiting & bream in the gutters", fish: ["whiting", "bream", "tarwhine"], rod: "surf", rig: "paternoster", bait: "Pipis or beach worms on #2–1/0 long-shanks", tip: "Small baits. Cast just past the shore break into the gutter and slowly drag it back." },
+      { when: ["night"], tide: "high", title: "Night mulloway on the top of the tide", fish: ["mulloway", "tailor"], rod: "surf", rig: "mulloway", bait: "Fresh squid, beach worms or a salmon slab", tip: "Fish the deepest gutter two hours either side of high tide. Sand spike, firm drag, headlamp on red." }
+    ] },
+  { id: "curalo", area: "eden", name: "Lake Curalo", type: "estuary", access: "walk", time: "Short walk (north end of Aslings)", maps: "Lake Curalo, Eden NSW",
+    bad: [], swellMax: 9, base: 0.9, sheltered: true, fish: ["dusky", "bream", "whiting", "flounder", "trevally"],
+    about: "The lagoon behind Aslings Beach. It opens to the sea now and then (an intermittently closing estuary), with a 6 km flat boardwalk all the way around.",
+    best: "If the entrance is open: the run-out tide at the mouth. If closed: early morning and evening on the flats and drop-offs.",
+    how: "Walk the boardwalk and look for drop-offs from shallow sand into deeper water and weed edges. Flathead sit on the edge waiting. Pump nippers on the sand flats for bait.",
+    safety: "Easy and safe. Watch for stingrays when wading: shuffle your feet.",
+    plays: [
+      { when: ["dawn", "day", "dusk"], tide: "falling", title: "Flathead on soft plastics", fish: ["dusky", "flounder"], rod: "light", rig: "plastic", bait: "3 inch paddle-tail on a 1/8 oz jighead", tip: "Cast up onto the shallows and hop it back off the edge. Cover ground: walk 20 m between casts." },
+      { when: ["dawn", "day", "dusk"], tide: "rising", title: "Bream & whiting on bait", fish: ["bream", "whiting"], rod: "light", rig: "running", bait: "Nippers, prawns or worms on a #4 baitholder", tip: "Fish the edges of weed beds. Let bream run a second before lifting." }
+    ] },
+  { id: "snugcove", area: "eden", name: "Snug Cove & Eden Wharf", type: "wharf", access: "near", time: "About 30 min walk or 5 min drive", maps: "Snug Cove Wharf, Eden NSW",
+    bad: ["E"], swellMax: 9, base: 0.95, sheltered: true, fish: ["yakka", "slimy", "trevally", "snapper", "squid", "salmon", "bonito", "leatherjacket", "kingfish"],
+    about: "Eden's working harbour with three wharves. Fishbrain logs show trevally, snapper and yakkas as the most common catches here. Calm in almost any swell, so it's the bad-weather backup.",
+    best: "Dawn and dusk for snapper, trevally and pelagics. Night under the lights for squid. Any tide works; a rising tide brings bait in.",
+    how: "Start with bread berley and a bait jig to catch yakkas, then use them live or as fillets. The local visitor guide says small hooks get the yakkas, slimies and trevally.",
+    safety: "It's a working port: stay clear of boats tying up and commercial work. The Navy Wharf is only open when shipping allows.",
+    plays: [
+      { when: ["dawn", "dusk", "day"], tide: "any", title: "Berley up for trevally & snapper", fish: ["trevally", "snapper", "yakka"], rod: "light", rig: "floater", bait: "Yakka fillet, half pilchard or squid strip", tip: "Catch yakkas first on the bait jig, then float a fillet down the berley trail." },
+      { when: ["night", "dusk"], tide: "any", title: "Squid under the wharf lights", fish: ["squid"], rod: "light", rig: "squidjig", bait: "Size 2.5–3.0 squid jig", tip: "Fish the edge of the light where it meets the dark. Pink or glow jigs at night." },
+      { when: ["dawn", "dusk"], tide: "rising", title: "Salmon & bonito busting up", fish: ["salmon", "bonito"], rod: "surf", rig: "metal", bait: "20–40 g metal slug", tip: "Watch for surface splashes and birds. Cast past them and wind fast." }
+    ] },
+  { id: "cocora", area: "eden", name: "Cocora Beach", type: "beach", access: "near", time: "About 40 min walk or 7 min drive", maps: "Cocora Beach, Eden NSW",
+    bad: ["E", "NE"], swellMax: 3.5, base: 0.8, sheltered: true, fish: ["whiting", "bluespot", "salmon", "bream", "trevally"],
+    about: "A calm beach inside Twofold Bay, south of the wharf. Much gentler than Aslings, so it's the go-to beach when the surf is too big.",
+    best: "Rising tide at dawn or dusk.",
+    how: "Light gear works here. Fish the edges of the weed and the deeper water at the ends.",
+    safety: "Calm and family friendly.",
+    plays: [
+      { when: ["dawn", "dusk", "day"], tide: "rising", title: "Whiting & flathead on light gear", fish: ["whiting", "bluespot", "bream"], rod: "light", rig: "running", bait: "Beach worms, pipis or nippers; a soft plastic for flathead", tip: "Keep the bait moving slowly along the sand. Whiting follow moving baits." }
+    ] },
+  { id: "quarantine", area: "eden", name: "Quarantine Bay", type: "wharf", access: "drive", time: "About 10 min drive south", maps: "Quarantine Bay boat ramp, Eden NSW",
+    bad: ["NE", "E"], swellMax: 9, base: 0.75, sheltered: true, fish: ["squid", "bluespot", "whiting", "trevally", "salmon", "leatherjacket"],
+    about: "A sheltered part of Twofold Bay with a big boat ramp, floating jetty and breakwall.",
+    best: "Dawn and dusk on a rising tide; squid over the weed.",
+    how: "Fish off the breakwall or the jetty (when it's not busy with boats). Squid jigs over the weed; baits on the sand for flathead.",
+    safety: "Keep well clear of boats launching and retrieving.",
+    plays: [
+      { when: ["dawn", "dusk", "day"], tide: "any", title: "Squid over the weed", fish: ["squid"], rod: "light", rig: "squidjig", bait: "Size 2.5–3.0 squid jig", tip: "Cast over the weed beds and work the jig slowly." },
+      { when: ["day", "dawn"], tide: "rising", title: "Flathead & whiting on the sand", fish: ["bluespot", "whiting"], rod: "light", rig: "running", bait: "Pilchard piece, prawn or soft plastic", tip: "Fish where the sand meets the weed edge." }
+    ] },
+  { id: "kiah", area: "eden", name: "Kiah (Towamba) River mouth", type: "estuary", access: "drive", time: "About 15 min drive (via Boydtown)", maps: "Kiah Inlet, Boydtown NSW",
+    bad: [], swellMax: 9, base: 0.85, sheltered: true, fish: ["bream", "dusky", "luderick", "whiting", "trevally"],
+    about: "The Towamba River enters Twofold Bay here. Local fishing reports mention good dusky flathead and bream in the Kiah River, and live nippers catch luderick and whiting at the mouth.",
+    best: "Run-in (rising) tide at the mouth for whiting and bream; flats for flathead.",
+    how: "Pump nippers on the sand flats at low tide, then fish them on the run-in. Soft plastics along the channel edges for flathead.",
+    safety: "Sandy entrance with currents, so don't wade into the channel.",
+    plays: [
+      { when: ["dawn", "day", "dusk"], tide: "rising", title: "Whiting & bream on live nippers", fish: ["whiting", "bream", "luderick"], rod: "light", rig: "running", bait: "Live nippers on a #4 long-shank", tip: "Pump nippers at low tide, then fish the first of the run-in at the mouth." },
+      { when: ["dawn", "dusk", "day"], tide: "falling", title: "Flathead along the channel", fish: ["dusky"], rod: "light", rig: "plastic", bait: "3 inch paddle-tail plastic", tip: "Work the edges where the channel drops off." }
+    ] },
+  { id: "northhead", area: "eden", name: "North Head & Eagles Claw (rocks)", type: "rocks", access: "walk", time: "Walk north past Lake Curalo; check the route on Maps", maps: "North Head, Eden NSW",
+    bad: ["E", "NE", "SE", "S"], swellMax: 1.2, base: 0.8, fish: ["drummer", "luderick", "leatherjacket", "salmon", "tailor"],
+    about: "Rock platforms at the north end of Aslings Beach. The Eden visitor guide lists drummer, luderick, leatherjacket, salmon and tailor here.",
+    best: "Calm days only, early on a rising tide.",
+    how: "Drummer in the white water right against the rocks; salmon and tailor on metals or ganged pilchards cast wide.",
+    safety: "Rock fishing is the most dangerous kind of fishing. Lifejacket, non-slip shoes, never alone, and watch the waves for 15 minutes before you go down. If in doubt, don't.",
+    plays: [
+      { when: ["dawn", "day"], tide: "rising", title: "Drummer in the wash", fish: ["drummer", "luderick"], rod: "surf", rig: "drummer", bait: "Bread, peeled prawn or cabbage weed", tip: "Berley with bread and fish the foam right at your feet. Lift hard and don't give line." },
+      { when: ["dawn", "dusk"], tide: "any", title: "Salmon & tailor off the ledge", fish: ["salmon", "tailor"], rod: "surf", rig: "metal", bait: "40–60 g metal or ganged pilchard", tip: "Cast wide, wind fast. Have a plan to land fish safely without going down to the water." }
+    ] },
+  { id: "longbeach", area: "eden", name: "Long Beach (Beowa National Park)", type: "beach", access: "drive", time: "Short drive north; check the road on Maps", maps: "Long Beach, Beowa National Park NSW",
+    bad: ["E", "NE", "SE"], swellMax: 2.2, base: 0.7, fish: ["salmon", "tailor", "whiting", "bream"],
+    about: "A quieter national park beach north of Eden. The Eden visitor guide lists salmon and tailor here.",
+    best: "Dawn and dusk on a rising tide.",
+    how: "Same as Aslings: find the gutters and fish metals or ganged pilchards at the change of light.",
+    safety: "Unpatrolled, so be careful of rips.",
+    plays: [
+      { when: ["dawn", "dusk"], tide: "rising", title: "Salmon & tailor in the gutters", fish: ["salmon", "tailor"], rod: "surf", rig: "metal", bait: "40–60 g metal or ganged pilchard", tip: "Walk and cast each gutter until you find them." }
+    ] },
+  { id: "boydstower", area: "eden", name: "Boyds Tower & Red Point ledges", type: "rocks", access: "far", time: "About 40 min drive (part unsealed), $8 park fee per car", maps: "Boyds Tower, Beowa National Park NSW",
+    bad: ["E", "NE", "SE", "S"], swellMax: 1.2, base: 0.6, fish: ["kingfish", "salmon", "tailor", "bonito", "drummer", "trevally"],
+    about: "The headland guarding the south of Twofold Bay. Boating writers call it prime kingfish country. For experienced rock anglers only.",
+    best: "Calm, clear days at dawn. Summer is when the kingfish and bonito turn up.",
+    how: "Cast fast metals and stickbaits, or float a live yakka (catch them at Snug Cove first). Heavy leader.",
+    safety: "Serious rock fishing: lifejacket, a friend, calm swell only. Further south, Green Cape (Pulpit and City rocks) is even more exposed.",
+    plays: [
+      { when: ["dawn"], tide: "any", title: "Trophy kingfish & bonito", fish: ["kingfish", "bonito", "salmon"], rod: "surf", rig: "metal", bait: "Fast 40–80 g metal, or a live yakka", tip: "Big fish run for the rocks, so lock the drag up and pull hard." }
+    ] }
+];
+
+// ===== Merimbula guide (reference only) =====
+const MERI = [
+  { name: "Merimbula Wharf (Long Point)", type: "wharf", maps: "Merimbula Wharf, Merimbula NSW", fish: ["yakka", "slimy", "trevally", "salmon", "squid", "snapper", "kingfish"],
+    about: "A deep-water wharf at the mouth of the bay. Calm in most weather.", how: "Berley and bait jigs for yakkas, then floated baits for trevally and snapper. Squid jigs at dawn and dusk. Metals when salmon show." },
+  { name: "Merimbula Lake channel & Spencer Park", type: "estuary", maps: "Spencer Park, Merimbula NSW", fish: ["bream", "dusky", "whiting", "trevally", "luderick"],
+    about: "Local reports describe good trevally, bream, whiting and dusky flathead in the Merimbula Lake channel.", how: "Fish the run-in tide. Running sinker rig with prawns or nippers; soft plastics on the drop-offs." },
+  { name: "Top Lake", type: "estuary", maps: "Top Lake, Merimbula NSW", fish: ["dusky", "bream"],
+    about: "The upper lake, where reports mention some large dusky flathead.", how: "Soft plastics on the flats and weed edges, early morning." },
+  { name: "Bar Beach & Main Beach", type: "beach", maps: "Bar Beach, Merimbula NSW", fish: ["whiting", "salmon", "bream"],
+    about: "Beaches at the lake entrance.", how: "Paternoster with pipis or worms for whiting; metals for salmon at the change of light." },
+  { name: "Short Point & Middle Beach", type: "beach", maps: "Short Point Beach, Merimbula NSW", fish: ["salmon", "tailor", "whiting", "bream"],
+    about: "Visit NSW names Short Point Beach and Middle Beach among Merimbula's good fishing spots.", how: "Find a gutter, then ganged pilchards at dusk." },
+  { name: "Tura Beach (near Bournda Island)", type: "beach", maps: "Tura Beach, NSW", fish: ["salmon", "tailor"],
+    about: "Fishing reports name it for salmon and tailor in the evenings.", how: "Metals and ganged pilchards from late afternoon into dark." },
+  { name: "Pambula River mouth", type: "estuary", maps: "Pambula River mouth, NSW", fish: ["salmon", "tailor", "trevally", "bream", "kingfish"],
+    about: "The entrance channel gets salmon, tailor, trevally and the odd small kingfish.", how: "Metals and pilchards in the channel on the run-out; bait for bream and trevally." },
+  { name: "Haycock Point", type: "rocks", maps: "Haycock Point, NSW", fish: ["salmon", "tailor", "mulloway", "bream", "luderick", "snapper"],
+    about: "A rock fishing spot that's safest on its north side, surrounded by reef.", how: "Metals for salmon and tailor; floated baits for snapper; cabbage for luderick. Calm days only." }
+];
+
+// ===== Catch-more tips =====
+const TIPS = [
+  { t: "Read the beach", b: ["Gutters are the deeper channels between sand banks. They look darker or greener, with fewer breaking waves. Fish feed there.", "Rips are where water flows back out: choppy, foamy, sandy-coloured water. Fish the edges of a rip, never stand in one.", "Check the beach at low tide in daylight. You'll see the gutters and holes clearly. Then fish them as the tide rises."] },
+  { t: "Timing is everything", b: ["First and last light are the best times almost every day. Be fishing before the sun comes up.", "Surf beaches: the two hours either side of high tide, especially a rising tide at dusk.", "Estuaries: moving water. The run-in brings clean water and food; the run-out at a lake mouth flushes bait out.", "Overcast days keep fish biting longer. Bright, calm, sunny middays are the slowest."] },
+  { t: "Use the moon", b: ["Full moon on Thursday 24 December means big tides: highs over 2 m and lows near 0.1 m from the 24th to the 26th. Lots of water moving equals hungry fish.", "Around the full moon, fish often feed at night, so night sessions get better and middays slower.", "Moon overhead or underfoot (major times in the app) and moonrise or moonset (minor times) are the solunar feeding windows."] },
+  { t: "Bait: fresh beats frozen", b: ["Pipis: twist your feet in the wet sand where waves wash up; you'll feel them. Bait only, and stay within 50 m of the high-tide mark.", "Beach worms: drag a smelly fish frame in a stocking along the wash. Worms poke their heads up; grab them with your fingers or worm pliers. Bag 20.", "Nippers: use a yabby pump on the estuary sand flats at low tide (Lake Curalo, Kiah). Bag 100.", "Yakkas: catch them on a bait jig at Snug Cove wharf. Live yakka is the best bait in Eden for snapper, kings and big flathead."] },
+  { t: "Berley brings them in", b: ["Mix bread, chopped pilchard and a splash of tuna oil.", "Little and often: a handful every few minutes keeps fish around without filling them up.", "Wharf: berley right beside the pylons. Rocks: berley the wash. It doesn't work in big surf."] },
+  { t: "Hook more of your bites", b: ["Hooks too big are the number one reason for missed whiting and bream. Use #4–#1.", "Keep your line tight on the beach with the rod held high, so you feel bites through the waves.", "Circle hooks: don't strike, just wind steadily and they hook themselves.", "Flathead and bream often grab and swim: give a second, then lift firmly."] },
+  { t: "Lure tips", b: ["Match the size of the baitfish around. On the beach a 40 g metal casts well past the break.", "Salmon and bonito want it fast, flathead want it slow on the bottom, squid want it with pauses.", "Birds diving = fish feeding. Get there quickly and cast just past the action."] },
+  { t: "Keep your catch at its best", b: ["Measure it straight away (the catch log checks size for you).", "Bleed salmon, tailor and bonito: a cut through the gills, then into water for a minute.", "Into an ice slurry (ice + seawater) as soon as possible. Keep fish out of the sun.", "Releasing: wet hands, support its belly, get it back fast."] },
+  { t: "Cooking ideas", b: ["Whiting, bream and flathead: fillets in a light batter or crumbed, with lemon.", "Salmon (bled): skin-on on the BBQ, or flaked into fish cakes. Remove the dark bloodline.", "Tailor: on the BBQ the same day it's caught.", "Squid: salt and pepper calamari, cooked hot and fast."] }
+];
+
+const SAFETY = [
+  "Rock fishing: wear a lifejacket and non-slip shoes, never fish alone, and watch the sea for 15 minutes first. Never turn your back on the waves.",
+  "Thunderstorms: get off the beach and rocks. Graphite rods conduct lightning.",
+  "Rips: if caught, stay calm, float, raise an arm and swim sideways out of it. Don't wade deep at night.",
+  "Sun: December UV is extreme. Hat, sunglasses, long sleeves, sunscreen, and plenty of water.",
+  "Bluebottles: don't touch them, even dead on the sand. Pick off any tentacles, rinse with seawater (not fresh), then soak in hot water that's hot but not scalding for 20 minutes.",
+  "Flathead spikes and fish fins: hold fish with a cloth or fish grips.",
+  "Stingrays: shuffle your feet when wading in the estuary.",
+  "Tell someone where you're going and when you'll be back. Keep your phone charged. Emergency: 000."
+];
+
+const CHECKLIST = [
+  "NSW fishing licence (if 18+) on your phone", "10'6\" surf rod + Nasci 5000 (20 lb braid, 30 lb leader)", "7ft Sienna + 4000 reel", "Spare leader: 10–12 lb, 30 lb, 40 lb+",
+  "Star sinkers 2–4 oz", "Ball sinkers size 0–4", "Swivels and snaps", "Long-shank hooks #4–1/0", "Ganged hooks 3/0–4/0", "Snelled or 6/0–8/0 hooks (mulloway)",
+  "Metal slugs 20–60 g", "Soft plastics 3\" + jigheads 1/8–1/4 oz", "Squid jigs 2.5–3.0", "Bait jig (sabiki)", "Bait: pilchards, squid, prawns",
+  "Bread + tuna oil for berley", "Pliers, knife and bait board", "Measuring tape / brag mat", "Rag or fish grips", "Headlamp with red light",
+  "Sand spike (rod holder)", "Bucket + esky with ice", "Hat, sunscreen, water", "Lifejacket + non-slip shoes (rocks only)", "Phone charged"
+];
+
+const SHOPS = [
+  { name: "Pickles Fishing & Outdoors (Eden)", note: "Eden's bait and tackle shop, named in the Eden visitor guide.", maps: "Pickles Fishing & Outdoors, Eden NSW" },
+  { name: "Tackle World Merimbula", note: "45 Market Street, Merimbula. Opens early on weekdays (from 5 am).", maps: "Tackle World Merimbula, 45 Market Street, Merimbula NSW" }
+];
+
+</script>
+<script>
+// ===== Sun and moon maths (after the SunCalc formulas by V. Agafonkin, BSD licence) =====
+const AST = (() => {
+  const PI = Math.PI, sin = Math.sin, cos = Math.cos, tan = Math.tan, asin = Math.asin, atan = Math.atan2, acos = Math.acos, rad = PI / 180;
+  const dayMs = 864e5, J1970 = 2440588, J2000 = 2451545;
+  const toDays = d => d.valueOf() / dayMs - 0.5 + J1970 - J2000;
+  const e = rad * 23.4397;
+  const ra = (l, b) => atan(sin(l) * cos(e) - tan(b) * sin(e), cos(l));
+  const dec = (l, b) => asin(sin(b) * cos(e) + cos(b) * sin(e) * sin(l));
+  const alt = (H, phi, d) => asin(sin(phi) * sin(d) + cos(phi) * cos(d) * cos(H));
+  const sid = (d, lw) => rad * (280.16 + 360.9856235 * d) - lw;
+  const refr = h => { if (h < 0) h = 0; return 0.0002967 / tan(h + 0.00312536 / (h + 0.08901179)); };
+  function sunC(d) {
+    const M = rad * (357.5291 + 0.98560028 * d);
+    const C = rad * (1.9148 * sin(M) + 0.02 * sin(2 * M) + 0.0003 * sin(3 * M));
+    const L = M + C + rad * 102.9372 + PI;
+    return { dec: dec(L, 0), ra: ra(L, 0) };
+  }
+  function moonC(d) {
+    const L = rad * (218.316 + 13.176396 * d), M = rad * (134.963 + 13.064993 * d), F = rad * (93.272 + 13.229350 * d);
+    const l = L + rad * 6.289 * sin(M), b = rad * 5.128 * sin(F), dt = 385001 - 20905 * cos(M);
+    return { ra: ra(l, b), dec: dec(l, b), dist: dt };
+  }
+  function sunAlt(date, lat, lng) {
+    const lw = rad * -lng, phi = rad * lat, d = toDays(date), c = sunC(d);
+    return alt(sid(d, lw) - c.ra, phi, c.dec) / rad;
+  }
+  function moonAlt(date, lat, lng) {
+    const lw = rad * -lng, phi = rad * lat, d = toDays(date), c = moonC(d);
+    const h = alt(sid(d, lw) - c.ra, phi, c.dec);
+    return (h + refr(h)) / rad;
+  }
+  function moonIllum(date) {
+    const d = toDays(date), s = sunC(d), m = moonC(d), sdist = 149598000;
+    const phi = acos(sin(s.dec) * sin(m.dec) + cos(s.dec) * cos(m.dec) * cos(s.ra - m.ra));
+    const inc = atan(sdist * sin(phi), m.dist - sdist * cos(phi));
+    const angle = atan(cos(s.dec) * sin(s.ra - m.ra), sin(s.dec) * cos(m.dec) - cos(s.dec) * sin(m.dec) * cos(s.ra - m.ra));
+    return { fraction: (1 + cos(inc)) / 2, phase: 0.5 + 0.5 * inc * (angle < 0 ? -1 : 1) / PI };
+  }
+  // Events for a 24 h local day starting at `start` (a Date at local midnight)
+  function dayEvents(start, lat, lng) {
+    const step = 2 * 60000, n = 24 * 30;
+    const t0 = start.valueOf();
+    const sa = [], ma = [];
+    for (let i = 0; i <= n; i++) {
+      const t = new Date(t0 + i * step);
+      sa.push(sunAlt(t, lat, lng));
+      ma.push(moonAlt(t, lat, lng));
+    }
+    const cross = (arr, h0) => {
+      const up = [], down = [];
+      for (let i = 1; i <= n; i++) {
+        const a = arr[i - 1] - h0, b = arr[i] - h0;
+        if (a < 0 && b >= 0) up.push(new Date(t0 + (i - 1 + a / (a - b)) * step));
+        if (a >= 0 && b < 0) down.push(new Date(t0 + (i - 1 + a / (a - b)) * step));
+      }
+      return { up, down };
+    };
+    const s = cross(sa, -0.833), sc = cross(sa, -6), m = cross(ma, 0.133);
+    let transit = null, under = null;
+    for (let i = 1; i < n; i++) {
+      if (ma[i] >= ma[i - 1] && ma[i] > ma[i + 1]) transit = new Date(t0 + i * step);
+      if (ma[i] <= ma[i - 1] && ma[i] < ma[i + 1]) under = new Date(t0 + i * step);
+    }
+    return {
+      sunrise: s.up[0] || null, sunset: s.down[0] || null,
+      dawn: sc.up[0] || null, dusk: sc.down[0] || null,
+      moonrise: m.up[0] || null, moonset: m.down[0] || null,
+      transit, under, illum: moonIllum(new Date(t0 + 12 * 3600e3))
+    };
+  }
+  function phaseName(p) {
+    const n = [[0.03, "New moon"], [0.22, "Waxing crescent"], [0.28, "First quarter"], [0.47, "Waxing gibbous"], [0.53, "Full moon"], [0.72, "Waning gibbous"], [0.78, "Last quarter"], [0.97, "Waning crescent"], [1.01, "New moon"]];
+    for (const [lim, name] of n) if (p < lim) return name;
+    return "New moon";
+  }
+  // Moon drawing for the southern hemisphere (a waxing moon is lit on the left)
+  function moonSvg(p, size) {
+    const r = size / 2 - 1, c = size / 2;
+    const f = cos(2 * PI * p), rx = Math.abs(f) * r;
+    const litLeft = p < 0.5, crescent = f > 0;
+    const outer = litLeft ? 0 : 1;
+    let term;
+    if (litLeft) term = crescent ? 1 : 0; else term = crescent ? 0 : 1;
+    const lit = `M${c} ${c - r} A${r} ${r} 0 0 ${outer} ${c} ${c + r} A${rx.toFixed(2)} ${r} 0 0 ${term} ${c} ${c - r}Z`;
+    return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="var(--moondark)"/><path d="${lit}" fill="var(--moonlit)"/></svg>`;
+  }
+  return { sunAlt, moonAlt, moonIllum, dayEvents, phaseName, moonSvg };
+})();
+
+</script>
+<script>
+{
+// ===================== helpers =====================
+const TZ = "Australia/Sydney";
+const $ = s => document.querySelector(s);
+const main = $("#main");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtT = d => d ? d.toLocaleTimeString("en-AU", { timeZone: TZ, hour: "numeric", minute: "2-digit" }).replace(/\s/g, "").toLowerCase() : "–";
+const ymdOf = d => d.toLocaleDateString("en-CA", { timeZone: TZ });
+const dayStart = ymd => new Date(ymd + "T00:00:00+11:00");
+const addDays = (ymd, n) => ymdOf(new Date(dayStart(ymd).valueOf() + n * 864e5 + 3 * 3600e3));
+const dayLabel = (ymd, o) => dayStart(ymd).toLocaleDateString("en-AU", Object.assign({ timeZone: TZ, weekday: "short", day: "numeric", month: "short" }, o || {}));
+const hm = (ymd, s) => new Date(ymd + "T" + s + ":00+11:00");
+const hourOf = d => { const p = d.toLocaleTimeString("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false }).split(":"); return (+p[0] % 24) + +p[1] / 60; };
+const hhmm = d => d.toLocaleTimeString("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false });
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const gauss = (x, s) => Math.exp(-(x * x) / (2 * s * s));
+const MIN = 6e4, HR = 3.6e6;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+};
+const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 2600); };
+const mapsUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+const dirTxt = deg => deg == null ? "" : COMPASS[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
+const arrow = deg => `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 L12 13 L8 10 L4 13 Z" fill="currentColor" transform="rotate(${(deg + 180) % 360} 8 8)"/></svg>`;
+
+// ===================== data prep =====================
+const TIDES = TIDES_RAW.map(([s, type, h, est]) => ({ t: new Date(s + ":00+11:00"), type, h, est: !!est }));
+const FISHBY = Object.fromEntries(FISH.map(f => [f.id, f]));
+const RIGBY = Object.fromEntries(RIGS.map(r => [r.id, r]));
+const SPOTBY = Object.fromEntries(SPOTS.map(s => [s.id, s]));
+const DAYS = []; for (let d = TRIP.start; d <= "2026-12-31"; d = addDays(d, 1)) DAYS.push(d);
+const ROD = { surf: "10'6\" surf rod + Nasci 5000", light: "7ft Sienna + 4000 reel" };
+
+// ===================== state =====================
+const todayYmd = ymdOf(new Date());
+const state = {
+  tab: "today",
+  day: DAYS.includes(todayYmd) ? todayYmd : (todayYmd < TRIP.start ? TRIP.start : TRIP.end),
+  sun: store.get("ef_sun", false),
+  wx: store.get("ef_wx", null),
+  manual: store.get("ef_manual", { swell: "", wind: "", dir: "" }),
+  useManual: store.get("ef_usemanual", false),
+  plan: store.get("ef_plan", null),
+  catches: store.get("ef_catches", []),
+  check: store.get("ef_check", {}),
+  area: "eden", spotFilter: "all", walkOnly: false,
+  gsec: "fish", gq: "", openRig: null, openFish: null,
+  logForm: false, draft: null
+};
+if (!state.plan) {
+  state.plan = {};
+  state.plan[TRIP.start] = { blocks: [{ id: "arr", type: "travel", title: "Arrive in Eden", start: TRIP.arrive, end: "17:30" }], added: {} };
+  state.plan[TRIP.end] = { blocks: [{ id: "dep", type: "travel", title: "Leave Eden", start: TRIP.leave, end: "12:30" }], added: {} };
+  store.set("ef_plan", state.plan);
+}
+const P = ymd => (state.plan[ymd] = state.plan[ymd] || { blocks: [], added: {} });
+const savePlan = () => store.set("ef_plan", state.plan);
+
+// ===================== tides =====================
+function wxTide(t) {
+  const H = state.wx && state.wx.hours; if (!H) return null;
+  const k = Math.floor(t.valueOf() / HR) * HR, a = H[k], b = H[k + HR];
+  if (!a || !b || a.sl == null || b.sl == null) return null;
+  const x = (t.valueOf() - k) / HR, h = a.sl + (b.sl - a.sl) * x + 0.95;
+  return { h, rate: b.sl - a.sl, rising: b.sl > a.sl, approx: true };
+}
+function tideAt(t) {
+  const ms = t.valueOf();
+  for (let i = 0; i < TIDES.length - 1; i++) {
+    const a = TIDES[i], b = TIDES[i + 1];
+    if (ms >= a.t && ms < b.t) {
+      const T = b.t - a.t, x = (ms - a.t) / T;
+      return { h: a.h + (b.h - a.h) * (1 - Math.cos(Math.PI * x)) / 2, rate: (b.h - a.h) * Math.PI / (2 * T) * Math.sin(Math.PI * x) * HR, rising: b.h > a.h, prev: a, next: b };
+    }
+  }
+  return wxTide(t);
+}
+function tideExt(ymd) {
+  const list = TIDES.filter(x => !x.est && ymdOf(x.t) === ymd);
+  if (list.length) return list;
+  // fallback: turning points of the forecast sea level
+  const out = [], s = dayStart(ymd).valueOf();
+  let prev = null, cur = null;
+  for (let i = -1; i <= 25; i++) {
+    const tt = new Date(s + i * HR), w = wxTide(tt); if (!w) continue;
+    if (prev && cur) {
+      if (cur.h > prev.h && cur.h >= w.h && i - 1 >= 0 && i - 1 < 24) out.push({ t: new Date(s + (i - 1) * HR), type: "H", h: cur.h, approx: true });
+      if (cur.h < prev.h && cur.h <= w.h && i - 1 >= 0 && i - 1 < 24) out.push({ t: new Date(s + (i - 1) * HR), type: "L", h: cur.h, approx: true });
+    }
+    prev = cur; cur = w;
+  }
+  return out;
+}
+const HIGHS = TIDES.filter(x => x.type === "H" && !x.est), allHighs = () => HIGHS;
+function hrsToHigh(t) { // signed hours from the nearest high (negative = before it)
+  let best = null;
+  for (const h of allHighs()) { const d = (t - h.t) / HR; if (best == null || Math.abs(d) < Math.abs(best)) best = d; }
+  return best != null && Math.abs(best) < 7 ? best : null;
+}
+
+// ===================== weather =====================
+const WXF = "https://api.open-meteo.com/v1/forecast?latitude=-37.06&longitude=149.91&hourly=temperature_2m,precipitation_probability,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,cloud_cover,weather_code&timezone=Australia%2FSydney&forecast_days=10";
+const WXM = "https://marine-api.open-meteo.com/v1/marine?latitude=-37.07&longitude=149.95&hourly=wave_height,wave_period,swell_wave_height,swell_wave_direction,swell_wave_period,sea_surface_temperature,sea_level_height_msl&timezone=Australia%2FSydney&forecast_days=7";
+let wxBusy = false;
+async function loadWx(force) {
+  if (wxBusy) return;
+  const age = Date.now() - (state.wx ? state.wx.at : 0);
+  if (!force && age < 45 * MIN) return;
+  if (!navigator.onLine) { netStatus(); return; }
+  wxBusy = true; netStatus("Updating…");
+  const get = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  const [fa, ma] = await Promise.allSettled([get(WXF), get(WXM)]);
+  wxBusy = false;
+  if (fa.status !== "fulfilled" && ma.status !== "fulfilled") { netStatus(); if (force) toast("Couldn't reach the weather service"); return; }
+  const hours = {};
+  const put = (j, map) => {
+    if (!j || !j.hourly) return;
+    j.hourly.time.forEach((s, i) => {
+      const k = new Date(s + ":00+11:00").valueOf(), o = hours[k] = hours[k] || {};
+      for (const [src, dst] of map) { const v = j.hourly[src]; if (v && v[i] != null) o[dst] = v[i]; }
+    });
+  };
+  if (fa.status === "fulfilled") put(fa.value, [["temperature_2m", "temp"], ["precipitation_probability", "rain"], ["wind_speed_10m", "wind"], ["wind_direction_10m", "dir"], ["wind_gusts_10m", "gust"], ["pressure_msl", "pres"], ["cloud_cover", "cloud"], ["weather_code", "code"]]);
+  if (ma.status === "fulfilled") put(ma.value, [["wave_height", "wave"], ["wave_period", "period"], ["swell_wave_height", "swell"], ["swell_wave_direction", "sdir"], ["swell_wave_period", "speriod"], ["sea_surface_temperature", "sst"], ["sea_level_height_msl", "sl"]]);
+  state.wx = { at: Date.now(), hours, partial: fa.status !== "fulfilled" || ma.status !== "fulfilled" };
+  store.set("ef_wx", state.wx);
+  resetCache(); netStatus(); render();
+  if (force) toast("Weather updated");
+}
+const MAN = { swell: { flat: 0.3, small: 0.8, medium: 1.4, big: 2.4, huge: 3.6 }, wind: { light: 8, moderate: 20, strong: 32, gale: 46 } };
+function condAt(t) {
+  const H = state.wx && state.wx.hours;
+  const k = Math.floor(t.valueOf() / HR) * HR;
+  const live = H && H[k];
+  if (live && !state.useManual && (live.wind != null || live.wave != null)) {
+    const back = H[k - 3 * HR];
+    return Object.assign({ src: "live", presTrend: back && back.pres != null && live.pres != null ? live.pres - back.pres : null }, live);
+  }
+  const m = state.manual;
+  if (m.swell || m.wind) {
+    const deg = m.dir ? COMPASS.indexOf(m.dir) * 45 : null;
+    return { src: "manual", wave: m.swell ? MAN.swell[m.swell] : null, wind: m.wind ? MAN.wind[m.wind] : null, gust: m.wind ? MAN.wind[m.wind] * 1.35 : null, dir: deg };
+  }
+  return null;
+}
+function safety(sp, w) {
+  if (!w && sp.sheltered) return { lvl: "go", txt: "Sheltered", why: "Calm water in most weather." };
+  if (!w) return { lvl: "unknown", txt: "Check the swell", why: "No wind or swell info for this time. Look at the water before you go, or set your own conditions on the Today tab." };
+  if (w.code >= 95) return { lvl: "no", txt: "Storms", why: "Thunderstorms forecast. Get off the beach and rocks: graphite rods conduct lightning." };
+  const wave = w.wave != null ? w.wave : w.swell, wind = w.wind || 0, gust = w.gust || wind;
+  const onshore = w.dir != null && sp.bad.includes(dirTxt(w.dir));
+  const wv = wave != null ? wave.toFixed(1) + " m" : "?";
+  if (sp.type === "rocks") {
+    if (wave == null) return { lvl: "caution", txt: "Check swell", why: "Swell unknown: watch the rocks for 15 minutes before going down." };
+    if (wave > 1.5 || gust > 45) return { lvl: "no", txt: "Too rough", why: `Waves around ${wv}. Rocks are not safe today.` };
+    if (wave > 1.0 || (onshore && wind > 20)) return { lvl: "caution", txt: "Take care", why: `Waves around ${wv}${onshore ? ", onshore wind" : ""}. Experienced only, lifejacket on, watch for bigger sets.` };
+    return { lvl: "go", txt: "Calm enough", why: `Waves around ${wv}. Still wear a lifejacket and never fish alone.` };
+  }
+  if (sp.sheltered) {
+    if (gust > 55) return { lvl: "no", txt: "Too windy", why: `Gusts around ${Math.round(gust)} km/h.` };
+    if (wind > 35) return { lvl: "caution", txt: "Windy", why: `Wind around ${Math.round(wind)} km/h. Hard to fish but safe.` };
+    return { lvl: "go", txt: "Good to go", why: "Sheltered water." };
+  }
+  if (wave != null && wave > 3 || wind > 45) return { lvl: "no", txt: "Too rough", why: `Waves around ${wv}, wind ${Math.round(wind)} km/h. Try the wharf or Cocora Beach instead.` };
+  if (wave != null && wave > sp.swellMax || (onshore && wind > 25)) return { lvl: "caution", txt: "Rough", why: `Waves around ${wv}${onshore ? " with onshore wind" : ""}. Fishable with heavier sinkers; stay out of the water.` };
+  return { lvl: "go", txt: "Good to go", why: `Waves around ${wv}.` };
+}
+
+// ===================== day context & scoring =====================
+let CTX = {}, SER = {};
+const resetCache = () => { CTX = {}; SER = {}; };
+function ctx(ymd) {
+  if (CTX[ymd]) return CTX[ymd];
+  const ev = AST.dayEvents(dayStart(ymd), PLACE.lat, PLACE.lng), sol = [];
+  if (ev.transit) sol.push({ t: ev.transit, kind: "major", label: "Moon overhead" });
+  if (ev.under) sol.push({ t: ev.under, kind: "major", label: "Moon underfoot" });
+  if (ev.moonrise) sol.push({ t: ev.moonrise, kind: "minor", label: "Moonrise" });
+  if (ev.moonset) sol.push({ t: ev.moonset, kind: "minor", label: "Moonset" });
+  return (CTX[ymd] = { ymd, ev, sol, ext: tideExt(ymd) });
+}
+const KINDS = ["beach", "estuary", "wharf", "rocks"];
+function bite(t, kind, c) {
+  const ev = c.ev, td = tideAt(t);
+  let tide = 0.45;
+  if (td) {
+    const mv = Math.min(1, Math.abs(td.rate) / 0.32), r = td.rising, nh = hrsToHigh(t);
+    if (kind === "beach") tide = 0.35 * mv + (r ? 0.33 : 0.12) + 0.32 * (nh != null ? gauss(nh + 0.5, 1.6) : 0);
+    else if (kind === "estuary") tide = 0.72 * mv + (r ? 0.2 : 0.12);
+    else if (kind === "wharf") tide = 0.42 + 0.33 * mv + (r ? 0.18 : 0.06);
+    else tide = 0.33 + 0.45 * mv + (r ? 0.17 : 0.05);
+  }
+  const m = x => x ? (t - x) / MIN : 1e9;
+  const dawn = gauss(m(ev.sunrise) - 10, 55), dusk = gauss(m(ev.sunset) + 10, 62);
+  const sa = AST.sunAlt(t, PLACE.lat, PLACE.lng);
+  const base = sa < -6 ? (kind === "wharf" ? 0.45 : kind === "beach" ? 0.38 : 0.24) : sa > 40 ? 0.16 : 0.3;
+  const light = Math.max(base, dawn, dusk);
+  let sol = 0; for (const s of c.sol) { const d = (t - s.t) / MIN; sol = Math.max(sol, s.kind === "major" ? gauss(d, 45) : 0.6 * gauss(d, 25)); }
+  const p = ev.illum.phase, dp = Math.min(Math.abs(p), Math.abs(p - 0.5), Math.abs(p - 1)), moon = Math.max(0, 1 - dp * 4);
+  let s = 0.36 * tide + 0.36 * light + 0.16 * sol + 0.12 * moon, mult = 1;
+  const w = condAt(t);
+  if (w) {
+    if (w.code >= 95) mult *= 0.3;
+    const wind = w.wind || 0; if (wind > 35) mult *= 0.6; else if (wind > 25) mult *= 0.82;
+    const wv = w.wave != null ? w.wave : w.swell;
+    if (wv != null && kind === "beach") mult *= wv < 0.4 ? 0.82 : wv <= 1.8 ? 1.05 : wv <= 2.5 ? 0.8 : 0.45;
+    if (wv != null && kind === "rocks") mult *= wv > 1.5 ? 0.3 : wv > 1.0 ? 0.7 : wv >= 0.4 ? 1.05 : 0.9;
+    if (w.presTrend != null && w.presTrend < -0.8 && w.presTrend > -4) mult *= 1.05;
+    if (w.cloud != null && w.cloud > 70 && sa > 10) mult *= 1.06;
+  }
+  return Math.round(clamp(s * mult * 1.02, 0, 1) * 100);
+}
+function series(ymd) {
+  if (SER[ymd]) return SER[ymd];
+  const c = ctx(ymd), s0 = dayStart(ymd).valueOf(), pts = [];
+  for (let i = 0; i <= 96; i++) {
+    const t = new Date(s0 + i * 15 * MIN), k = {};
+    for (const kind of KINDS) k[kind] = bite(t, kind, c);
+    pts.push({ t, k, all: Math.max(k.beach, k.estuary, k.wharf, k.rocks * 0.85) });
+  }
+  return (SER[ymd] = pts);
+}
+function inTrip(ymd, t) {
+  if (ymd === TRIP.start && t < hm(ymd, TRIP.arrive)) return false;
+  if (ymd === TRIP.end && t > hm(ymd, TRIP.leave)) return false;
+  return true;
+}
+function dayScore(ymd) {
+  const v = series(ymd).filter(p => { const h = hourOf(p.t); return h >= 4 && h <= 23 && inTrip(ymd, p.t); }).map(p => p.all).sort((a, b) => b - a).slice(0, 8);
+  return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : 0;
+}
+const stars = sc => sc >= 80 ? 5 : sc >= 72 ? 4 : sc >= 64 ? 3 : sc >= 56 ? 2 : 1;
+const WORD = ["", "Slow", "Fair", "Good", "Very good", "Excellent"];
+function windows(ymd) {
+  const c = ctx(ymd), pts = series(ymd).filter(p => { const h = hourOf(p.t); return h >= 4 && h <= 23.9 && inTrip(ymd, p.t); });
+  if (!pts.length) return [];
+  const mx = Math.max(...pts.map(p => p.all)), th = Math.max(45, mx - 10), out = [];
+  let cur = null;
+  for (const p of pts) {
+    if (p.all >= th) { if (!cur) cur = { start: p.t, end: p.t, peak: p.all, pt: p.t }; cur.end = p.t; if (p.all > cur.peak) { cur.peak = p.all; cur.pt = p.t; } }
+    else if (cur) { out.push(cur); cur = null; }
+  }
+  if (cur) out.push(cur);
+  out.forEach(w => {
+    w.end = new Date(w.end.valueOf() + 15 * MIN);
+    const why = [], ev = c.ev, td = tideAt(w.pt), nh = hrsToHigh(w.pt);
+    if (ev.sunrise && Math.abs(w.pt - ev.sunrise) < 100 * MIN) why.push("first light");
+    if (ev.sunset && Math.abs(w.pt - ev.sunset) < 110 * MIN) why.push("last light");
+    if (td) why.push(nh != null && Math.abs(nh) < 1.2 ? "high tide" : td.rising ? "rising tide" : "falling tide");
+    for (const s of c.sol) if (Math.abs(w.pt - s.t) < (s.kind === "major" ? 75 : 40) * MIN) why.push(s.label.toLowerCase());
+    w.why = why;
+  });
+  return out.sort((a, b) => b.peak - a.peak).slice(0, 3).sort((a, b) => a.start - b.start);
+}
+function sessions(ymd) {
+  const c = ctx(ymd), ev = c.ev, out = [];
+  const mk = (key, label, start, end, when) => ({ key, label, start, end, when, mid: new Date((start.valueOf() + end.valueOf()) / 2) });
+  if (ev.sunrise) out.push(mk("dawn", "Dawn session", new Date(ev.sunrise - 50 * MIN), new Date(+ev.sunrise + 90 * MIN), "dawn"));
+  const highs = TIDES.filter(x => x.type === "H" && !x.est);
+  const dh = highs.find(h => ymdOf(h.t) === ymd && hourOf(h.t) >= 9.5 && hourOf(h.t) <= 17);
+  if (dh) out.push(mk("day", "High-tide session", new Date(dh.t - 2 * HR), new Date(+dh.t + HR), "day"));
+  if (ev.sunset) out.push(mk("dusk", "Dusk session", new Date(ev.sunset - 100 * MIN), new Date(+ev.sunset + 50 * MIN), "dusk"));
+  if (ev.sunset) {
+    const nh = highs.find(h => h.t > +ev.sunset + 80 * MIN && h.t < dayStart(addDays(ymd, 1)).valueOf() + 1.5 * HR);
+    if (nh) out.push(mk("night", "Night session", new Date(nh.t - 2 * HR), new Date(+nh.t + HR), "night"));
+  }
+  return out.filter(s => {
+    if (ymd === TRIP.start && s.end < hm(ymd, "18:00")) return false;
+    if (ymd === TRIP.end && s.start > hm(ymd, "10:30")) return false;
+    if (ymd === TRIP.start && s.start < hm(ymd, "17:30")) s.start = hm(ymd, "17:30");
+    if (ymd === TRIP.end && s.end > hm(ymd, "11:30")) s.end = hm(ymd, "11:30");
+    s.mid = new Date((s.start.valueOf() + s.end.valueOf()) / 2);
+    return true;
+  }).map(s => Object.assign(s, { picks: picks(s, c) }));
+}
+function picks(sess, c) {
+  const t = sess.mid, w = condAt(t), td = tideAt(t), nh = hrsToHigh(t);
+  const tstate = td ? (td.rising ? "rising" : "falling") : "any", nearHigh = nh != null && Math.abs(nh) < 1.6;
+  const res = [];
+  for (const sp of SPOTS) {
+    const saf = safety(sp, w);
+    let best = null;
+    for (const p of sp.plays) {
+      if (!p.when.includes(sess.when)) continue;
+      const m = p.tide === "any" ? 0.9 : (p.tide === tstate || (p.tide === "high" && nearHigh) || (p.tide === "rising" && nearHigh && td && td.rising)) ? 1 : 0.66;
+      if (!best || m > best.m) best = { p, m };
+    }
+    if (!best) continue;
+    const k = bite(t, sp.type, c) / 100;
+    const acc = { walk: 1, near: 0.93, drive: 0.86, far: 0.6 }[sp.access] || 0.8;
+    const sf = saf.lvl === "no" ? 0 : saf.lvl === "caution" ? 0.6 : (saf.lvl === "unknown" && sp.type === "rocks") ? 0.5 : 1;
+    res.push({ sp, play: best.p, saf, score: Math.round(100 * k * best.m * sp.base * acc * sf), tstate: nearHigh ? "high" : tstate });
+  }
+  return res.sort((a, b) => b.score - a.score);
+}
+
+// ===================== drawing =====================
+const FISHSHAPE = {
+  torpedo: ["M10 30C25 12 70 10 95 28L95 32C70 50 25 48 10 30Z", "M93 30L113 13L106 30L113 47Z"],
+  deep: ["M9 30C16 5 70 3 92 26L92 34C70 57 16 55 9 30Z", "M90 30L112 12L105 30L112 48Z"],
+  slender: ["M5 30C20 20 76 19 98 28L98 32C76 41 20 40 5 30Z", "M96 30L113 19L108 30L113 41Z"],
+  long: ["M7 30C20 14 70 13 95 26L95 34C70 47 20 46 7 30Z", "M93 24L112 17L112 43L93 36Z"],
+  flat: ["M4 33C8 22 40 21 98 29L98 33C40 41 8 42 4 33Z", "M96 31L113 23L113 39Z"],
+  squid: ["M28 30C44 19 92 22 110 30C92 38 44 41 28 30Z", "M86 30L113 17L105 30L113 43Z"]
+};
+let fid = 0;
+function fishSvg(f, w) {
+  const id = "f" + (fid++), [body, tail] = FISHSHAPE[f.shape] || FISHSHAPE.torpedo, [c1, c2] = f.col;
+  const pat = {
+    spots: [...Array(14)].map((_, i) => `<circle cx="${20 + (i * 37) % 70}" cy="${19 + (i * 13) % 14}" r="1.6" fill="rgba(60,40,10,.55)"/>`).join(""),
+    bluedots: [...Array(16)].map((_, i) => `<circle cx="${18 + (i * 29) % 72}" cy="${16 + (i * 17) % 26}" r="1.5" fill="#5fb7ff"/>`).join(""),
+    bars: [...Array(9)].map((_, i) => `<rect x="${22 + i * 8}" y="8" width="2.4" height="44" fill="rgba(0,0,0,.35)"/>`).join(""),
+    stripes: [...Array(5)].map((_, i) => `<rect x="10" y="${20 + i * 5}" width="90" height="1.4" fill="rgba(${f.shape === "torpedo" ? "20,30,60,.55" : "190,150,40,.8"})"/>`).join(""),
+    yband: `<rect x="10" y="27" width="90" height="4" fill="#f2c230"/>`,
+    mottle: [...Array(12)].map((_, i) => `<ellipse cx="${14 + (i * 31) % 80}" cy="${28 + (i * 7) % 8}" rx="4" ry="2" fill="rgba(60,40,20,.4)"/>`).join(""),
+    wavy: [...Array(6)].map((_, i) => `<path d="M${30 + i * 10} 14q4 6 0 12" stroke="rgba(0,30,20,.6)" fill="none" stroke-width="1.4"/>`).join(""),
+    none: ""
+  }[f.pat] || "";
+  const eye = f.shape === "squid" ? "" : `<circle cx="${f.shape === "flat" ? 16 : 20}" cy="${f.shape === "flat" ? 29 : 27}" r="2.8" fill="#fff"/><circle cx="${f.shape === "flat" ? 16 : 20}" cy="${f.shape === "flat" ? 29 : 27}" r="1.5" fill="#111"/>`;
+  const arms = f.shape === "squid" ? `<path d="M28 27L4 22M28 29L3 28M28 31L3 33M28 33L5 38M28 30L8 30" stroke="${c1}" stroke-width="2" stroke-linecap="round"/>` : "";
+  const fin = f.fins ? `<path d="M55 44L62 54L70 45Z" fill="${f.fins}"/><path d="M40 45L44 53L50 46Z" fill="${f.fins}"/>` : "";
+  return `<svg viewBox="0 0 116 60" width="${w}" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c2}"/></linearGradient><clipPath id="c${id}"><path d="${body}"/></clipPath></defs>${arms}<path d="${tail}" fill="${f.fins || c1}"/>${fin}<path d="${body}" fill="url(#g${id})"/><g clip-path="url(#c${id})">${pat}</g>${eye}</svg>`;
+}
+const FISHICON = (on) => `<svg viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8C6 2 15 1 19 7L24 3V13L19 9C15 15 6 14 2 8Z" fill="${on ? "var(--coral)" : "none"}" stroke="${on ? "var(--coral)" : "var(--line)"}" stroke-width="1.6"/></svg>`;
+const fishes = n => `<div class="fishes" role="img" aria-label="${n} out of 5">${[1, 2, 3, 4, 5].map(i => FISHICON(i <= n)).join("")}</div>`;
+
+function rigSvg(parts) {
+  const rowH = 36, W = 330, x = 34, H = parts.length * rowH + 8;
+  let g = "";
+  parts.forEach(([k, label], i) => {
+    const y = 4 + i * rowH, cy = y + rowH / 2, last = i === parts.length - 1;
+    const col = k === "line" ? "var(--mut)" : "var(--teal)";
+    if (!last || k === "line" || k === "leader") g += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + rowH}" stroke="${k === "line" ? "var(--mut)" : "var(--teal)"}" stroke-width="2" ${k === "line" ? 'stroke-dasharray="5 4"' : ""}/>`;
+    else g += `<line x1="${x}" y1="${y}" x2="${x}" y2="${cy}" stroke="var(--teal)" stroke-width="2"/>`;
+    let s = "";
+    switch (k) {
+      case "swivel": s = `<ellipse cx="${x}" cy="${cy - 5}" rx="4" ry="5" fill="var(--bg2)" stroke="var(--ink)" stroke-width="2"/><ellipse cx="${x}" cy="${cy + 5}" rx="4" ry="5" fill="var(--bg2)" stroke="var(--ink)" stroke-width="2"/>`; break;
+      case "ball": s = `<circle cx="${x}" cy="${cy}" r="7" fill="#8d99a0"/>`; break;
+      case "split": s = `<circle cx="${x}" cy="${cy}" r="4" fill="#8d99a0"/>`; break;
+      case "star": s = `<path d="M${x} ${cy - 11}L${x + 4} ${cy - 3}L${x + 12} ${cy}L${x + 4} ${cy + 3}L${x} ${cy + 12}L${x - 4} ${cy + 3}L${x - 12} ${cy}L${x - 4} ${cy - 3}Z" fill="#8d99a0"/>`; break;
+      case "hook": case "snell": if (k === "hook" && i > 0 && parts[i - 1][0] === "loop") { s = `<path d="M${x} ${cy - 16}h14v20a5 5 0 0 1-10 0v-2" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`; break; } s = `<path d="M${x} ${cy - 12}V${cy + 6}a6 6 0 0 1-12 0v-3" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>${k === "snell" ? `<path d="M${x - 3} ${cy - 8}h6M${x - 3} ${cy - 5}h6M${x - 3} ${cy - 2}h6" stroke="var(--teal)" stroke-width="1.5"/>` : ""}`; break;
+      case "gang": s = [0, 1, 2].map(j => `<path d="M${x + j * 3} ${cy - 13 + j * 8}v5a3.5 3.5 0 0 1-7 0" fill="none" stroke="var(--ink)" stroke-width="2"/>`).join(""); break;
+      case "loop": s = `<path d="M${x} ${cy - 4}C${x + 12} ${cy - 10} ${x + 14} ${cy + 2} ${x} ${cy + 2}" fill="none" stroke="var(--teal)" stroke-width="2"/><path d="M${x + 13} ${cy - 3}v10a4 4 0 0 1-8 0" fill="none" stroke="var(--ink)" stroke-width="2"/>`; break;
+      case "float": s = `<ellipse cx="${x}" cy="${cy}" rx="6" ry="13" fill="var(--coral)"/>`; break;
+      case "jig": s = `<circle cx="${x}" cy="${cy - 4}" r="6" fill="var(--coral)"/><path d="M${x} ${cy}v8a5 5 0 0 1-10 0" fill="none" stroke="var(--ink)" stroke-width="2"/>`; break;
+      case "metal": s = `<path d="M${x} ${cy - 13}C${x + 7} ${cy - 6} ${x + 7} ${cy + 6} ${x} ${cy + 13}C${x - 5} ${cy + 6} ${x - 5} ${cy - 6} ${x} ${cy - 13}Z" fill="#cfd8dc" stroke="var(--ink)" stroke-width="1"/>`; break;
+      case "plastic": s = `<path d="M${x - 3} ${cy - 12}h6v16l5 7h-16l5-7z" fill="#d8b46a"/>`; break;
+      case "snap": s = `<path d="M${x} ${cy - 9}v14a3 3 0 0 0 6 0v-10" fill="none" stroke="var(--ink)" stroke-width="2"/>`; break;
+      case "leader": s = ""; break;
+      default: s = "";
+    }
+    g += s + `<text x="${x + 26}" y="${cy + 5}" fill="${col === "var(--mut)" ? "var(--mut)" : "var(--ink)"}" font-size="14" font-family="Barlow,system-ui,sans-serif">${esc(label)}</text>`;
+  });
+  return `<svg class="rigsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Rig diagram">${g}</svg>`;
+}
+
+function tideChart(ymd) {
+  const svg = document.getElementById("tchart"); if (!svg) return;
+  const W = Math.max(300, svg.clientWidth || 340), H = 210, padL = 30, padR = 8, top = 22, bot = 150, s0 = dayStart(ymd).valueOf();
+  const X = t => padL + (t - s0) / (24 * HR) * (W - padL - padR);
+  const Y = h => bot - (h / 2.3) * (bot - top);
+  const c = ctx(ymd), ev = c.ev, ser = series(ymd);
+  let g = "";
+  // night shading
+  if (ev.sunrise) g += `<rect x="${padL}" y="${top - 14}" width="${X(ev.sunrise) - padL}" height="${bot - top + 14}" fill="var(--night)"/>`;
+  if (ev.sunset) g += `<rect x="${X(ev.sunset)}" y="${top - 14}" width="${W - padR - X(ev.sunset)}" height="${bot - top + 14}" fill="var(--night)"/>`;
+  // solunar bands
+  for (const s of c.sol) {
+    const half = s.kind === "major" ? HR : 30 * MIN, a = Math.max(s0, s.t - half), b = Math.min(s0 + 24 * HR, +s.t + half);
+    if (b > a) g += `<rect x="${X(a)}" y="${top - 14}" width="${X(b) - X(a)}" height="8" rx="3" fill="${s.kind === "major" ? "var(--teal)" : "color-mix(in srgb,var(--teal) 45%,transparent)"}"/>`;
+  }
+  // grid
+  for (const h of [0, 1, 2]) g += `<line x1="${padL}" x2="${W - padR}" y1="${Y(h)}" y2="${Y(h)}" stroke="var(--line)" stroke-width="1"/><text x="${padL - 6}" y="${Y(h) + 4}" text-anchor="end" font-size="11" fill="var(--mut)">${h}m</text>`;
+  for (const hh of [0, 6, 12, 18, 24]) g += `<text x="${X(s0 + hh * HR)}" y="${H - 4}" text-anchor="${hh === 0 ? "start" : hh === 24 ? "end" : "middle"}" font-size="11" fill="var(--mut)">${hh === 0 || hh === 24 ? "12am" : hh === 12 ? "12pm" : hh < 12 ? hh + "am" : hh - 12 + "pm"}</text>`;
+  // tide curve
+  let d = "", fillD = "", any = false;
+  for (let i = 0; i <= 96; i++) {
+    const t = s0 + i * 15 * MIN, td = tideAt(new Date(t)); if (!td) continue;
+    const px = X(t).toFixed(1), py = Y(td.h).toFixed(1);
+    d += (any ? "L" : "M") + px + " " + py; fillD += (any ? "L" : "M" + px + " " + bot + "L") + px + " " + py; any = true;
+  }
+  if (any) g += `<path d="${fillD}L${X(s0 + 24 * HR).toFixed(1)} ${bot}Z" fill="color-mix(in srgb,var(--teal) 18%,transparent)"/><path d="${d}" fill="none" stroke="var(--teal)" stroke-width="2.5"/>`;
+  // H/L labels
+  for (const e of c.ext) {
+    const px = X(e.t), py = Y(e.h);
+    g += `<circle cx="${px}" cy="${py}" r="3.5" fill="var(--ink)"/><text x="${clamp(px, padL + 22, W - padR - 22)}" y="${e.type === "H" ? py - 8 : py + 16}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${fmtT(e.t)}</text>`;
+  }
+  // bite strip
+  const bw = (W - padL - padR) / 96;
+  ser.forEach((p, i) => { if (i === 96) return; const v = p.all / 100; g += `<rect x="${(X(p.t) ).toFixed(1)}" y="${bot + 10}" width="${(bw + 0.4).toFixed(1)}" height="22" fill="var(--coral)" opacity="${clamp((v - 0.3) * 1.6, 0.05, 1).toFixed(2)}"/>`; });
+  g += `<text x="${padL - 6}" y="${bot + 25}" text-anchor="end" font-size="10" fill="var(--mut)">bite</text>`;
+  // now marker
+  const now = Date.now();
+  if (now >= s0 && now <= s0 + 24 * HR) { const px = X(now); g += `<line x1="${px}" x2="${px}" y1="${top - 14}" y2="${bot + 32}" stroke="var(--coral)" stroke-width="2"/><text x="${clamp(px, padL + 14, W - padR - 14)}" y="${top - 16}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--coral)">now</text>`; }
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  svg.innerHTML = g;
+}
+
+// ===================== render: shell =====================
+function netStatus(txt) {
+  const b = $("#netbtn"), t = $("#nettxt");
+  b.className = "net";
+  if (txt) { t.textContent = txt; return; }
+  const age = state.wx ? Date.now() - state.wx.at : null;
+  if (age != null && age < 3 * HR) { b.classList.add("on"); t.textContent = "Weather " + fmtT(new Date(state.wx.at)); }
+  else if (age != null) { b.classList.add("old"); t.textContent = navigator.onLine ? "Tap to update" : "Saved weather"; }
+  else t.textContent = navigator.onLine ? "Get weather" : "Offline";
+}
+function renderDays() {
+  const nav = $("#days");
+  nav.classList.toggle("hide", !(state.tab === "today"));
+  nav.innerHTML = DAYS.map(d => {
+    const after = d > TRIP.end;
+    return `<button type="button" data-day="${d}" aria-pressed="${d === state.day}" class="${after ? "after" : ""}"><b>${dayLabel(d, { weekday: "short", day: undefined, month: undefined })} ${dayStart(d).toLocaleDateString("en-AU", { timeZone: TZ, day: "numeric" })}</b><small>${d === todayYmd ? "Today" : after ? "After trip" : dayStart(d).toLocaleDateString("en-AU", { timeZone: TZ, month: "short" })}</small></button>`;
+  }).join("");
+  const sel = nav.querySelector("[aria-pressed=true]"); if (sel) sel.scrollIntoView({ inline: "center", block: "nearest" });
+}
+function render() {
+  document.body.classList.toggle("sun", state.sun);
+  document.querySelector('meta[name="theme-color"]').content = state.sun ? "#ffffff" : "#0b2430";
+  document.querySelectorAll("#tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.tab === state.tab ? "page" : "false"));
+  renderDays();
+  ({ today: rToday, plan: rPlan, spots: rSpots, log: rLog, guide: rGuide }[state.tab] || rToday)();
+}
+
+// ===================== render: today =====================
+function rToday() {
+  const ymd = state.day, c = ctx(ymd), ev = c.ev, sc = dayScore(ymd), st = stars(sc), wins = windows(ymd), sess = sessions(ymd);
+  const notes = [];
+  if (ymd === TRIP.start) notes.push("Arrival day: you get in at 5pm, so tonight's dusk session is your first shot.");
+  if (ymd === TRIP.end) notes.push("Last day: you leave at 12pm, so make the dawn session count.");
+  if (ymd > TRIP.end) notes.push("This day is after your trip.");
+  if (ymd === "2026-12-24") notes.push("Full moon tonight: the biggest tides of your trip run from today to the 26th.");
+  const approx = c.ext.some(e => e.approx);
+  const isToday = ymd === todayYmd;
+  let nowHtml = "";
+  if (isToday) {
+    const n = new Date(), td = tideAt(n), b = Math.max(...KINDS.map(k => bite(n, k, c)));
+    const nx = TIDES.find(x => x.t > n && !x.est);
+    nowHtml = `<div class="card"><div class="row"><div class="sp"><h3>Right now</h3><div class="mut small">${td ? `Tide ${td.rising ? "rising" : "falling"}, about ${td.h.toFixed(1)} m` : "No tide data"}${nx ? ` · next ${nx.type === "H" ? "high" : "low"} ${fmtT(nx.t)}` : ""}</div></div><div style="text-align:right"><b class="fn" style="font-size:30px">${b}</b><div class="mut small">bite score</div></div></div></div>`;
+  }
+  main.innerHTML = `
+  <section class="card">
+    <div class="hero">
+      <div class="score" style="--p:${sc}"><div><b>${sc}</b><small>/100</small></div></div>
+      <div>
+        <div class="mut small">${esc(dayLabel(ymd, { weekday: "long", day: "numeric", month: "long" }))}</div>
+        <h2>${WORD[st]} fishing day</h2>
+        ${fishes(st)}
+        <div class="small">${wins[0] ? `Best: <b>${fmtT(wins[0].start)}–${fmtT(wins[0].end)}</b> (${esc(wins[0].why.join(", "))})` : ""}</div>
+      </div>
+    </div>
+    ${notes.map(n => `<p class="small" style="margin:10px 0 0;color:var(--coral);font-weight:600">${esc(n)}</p>`).join("")}
+    <svg id="tchart" class="chart" role="img" aria-label="Tide chart with bite times"></svg>
+    <div class="mut small">Shaded = night. Teal bars on top = moon feeding times. Orange strip = bite score through the day.${approx ? " Tides here are estimated from the forecast model." : ""}</div>
+    <div class="tides">${c.ext.map(e => `<div class="${e.type}"><span class="small mut">${e.type === "H" ? "High" : "Low"}</span><b>${fmtT(e.t)}</b><span class="small">${e.h.toFixed(2)} m</span></div>`).join("") || `<div class="mut small" style="grid-column:1/-1">No tide data for this day. Open the app with signal to load forecast tides.</div>`}</div>
+  </section>
+  ${nowHtml}
+  <section class="card">
+    <h3 style="margin-bottom:8px">Best times today</h3>
+    ${wins.length ? wins.map(w => `<div class="win"><div class="t">${fmtT(w.start)}–${fmtT(w.end)}</div><div class="sp small">${esc(w.why.join(" · "))}<div class="bar" style="margin-top:5px"><i style="width:${w.peak}%"></i></div></div></div>`).join("") : `<p class="mut">You're travelling for most of this day.</p>`}
+  </section>
+  ${sess.map(rSession).join("")}
+  <section class="card">
+    <h3 style="margin-bottom:8px">Sun & moon</h3>
+    <div class="astro">
+      <div><span class="mut small">Sunrise</span><b>${fmtT(ev.sunrise)}</b></div>
+      <div><span class="mut small">Sunset</span><b>${fmtT(ev.sunset)}</b></div>
+      <div class="row" style="gap:6px">${AST.moonSvg(ev.illum.phase, 34)}<div><span class="mut small">${esc(AST.phaseName(ev.illum.phase))}</span><b>${Math.round(ev.illum.fraction * 100)}%</b></div></div>
+      <div><span class="mut small">Moonrise</span><b>${fmtT(ev.moonrise)}</b></div>
+      <div><span class="mut small">Moonset</span><b>${fmtT(ev.moonset)}</b></div>
+      <div><span class="mut small">Major times</span><b>${[ev.transit, ev.under].filter(Boolean).sort((a, b) => a - b).map(fmtT).join(", ") || "–"}</b></div>
+    </div>
+    <p class="mut small" style="margin:8px 0 0">Major = moon overhead or underfoot (feeding window about 2 hours). Minor = moonrise and moonset (about 1 hour).</p>
+  </section>
+  ${rConditions(ymd)}`;
+  requestAnimationFrame(() => tideChart(ymd));
+}
+function rSession(s) {
+  const top = s.picks.find(p => p.score > 0), alts = s.picks.filter(p => p !== top && p.score > 0).slice(0, 2);
+  const added = P(state.day).added[s.key];
+  if (!top) return `<section class="card sess"><h3>${esc(s.label)} <span>${fmtT(s.start)}–${fmtT(s.end)}</span></h3><p class="mut">Conditions look too rough everywhere for this session. Check again closer to the time.</p></section>`;
+  const pl = top.play, rig = RIGBY[pl.rig];
+  return `<section class="card sess">
+    <h3>${esc(s.label)} <span>${fmtT(s.start)}–${fmtT(s.end)}</span></h3>
+    <div class="bar" style="margin-top:8px"><i style="width:${top.score}%"></i></div>
+    <div class="pick">
+      <div class="row"><span class="nm sp">${esc(top.sp.name)}</span><span class="safe ${top.saf.lvl}" title="${esc(top.saf.why)}">${esc(top.saf.txt)}</span></div>
+      <div class="mut small">${esc(top.sp.time)} · tide ${esc(top.tstate)}</div>
+      <p style="margin:8px 0 0;font-weight:700">${esc(pl.title)}</p>
+      <dl class="kv">
+        <dt>Target</dt><dd>${pl.fish.map(f => `<a href="#guide" data-fish="${f}">${esc(FISHBY[f].name)}</a>`).join(", ")}</dd>
+        <dt>Rod</dt><dd>${esc(ROD[pl.rod])}</dd>
+        <dt>Rig</dt><dd><a href="#guide" data-rig="${pl.rig}">${esc(rig.name)}</a></dd>
+        <dt>Bait</dt><dd>${esc(pl.bait)}</dd>
+      </dl>
+      <p class="small" style="margin:0">${esc(pl.tip)}</p>
+      ${top.saf.lvl !== "go" ? `<p class="small" style="margin:6px 0 0;color:var(--warn)">${esc(top.saf.why)}</p>` : ""}
+      ${alts.length ? `<div class="alts">Also good: ${alts.map(a => `${esc(a.sp.name)} <span class="safe ${a.saf.lvl}">${esc(a.saf.txt)}</span>`).join(" · ")}</div>` : ""}
+      <div class="row" style="margin-top:10px"><button class="btn sm ${added ? "ghost" : ""}" type="button" data-addsess="${s.key}" data-spot="${top.sp.id}">${added ? "In your plan ✓" : "Add to plan"}</button></div>
+    </div>
+  </section>`;
+}
+function rConditions(ymd) {
+  const s0 = dayStart(ymd).valueOf(), hrs = [6, 9, 12, 15, 18, 21];
+  const live = state.wx && state.wx.hours && hrs.some(h => state.wx.hours[s0 + h * HR]);
+  const m = state.manual;
+  const opt = (name, list, val) => `<select id="m_${name}" data-man="${name}"><option value="">Not set</option>${list.map(([v, l]) => `<option value="${v}" ${val === v ? "selected" : ""}>${l}</option>`).join("")}</select>`;
+  return `<section class="card">
+    <div class="row"><h3 class="sp">Wind & swell</h3><button class="btn ghost sm" type="button" data-act="wx">Update</button></div>
+    ${live && !state.useManual ? `<div class="hours" style="margin-top:10px">${hrs.map(h => { const w = state.wx.hours[s0 + h * HR]; if (!w) return `<div><span class="mut">${h > 12 ? h - 12 + "pm" : h + (h === 12 ? "pm" : "am")}</span><b>–</b></div>`; return `<div><span class="mut">${h > 12 ? h - 12 + "pm" : h + (h === 12 ? "pm" : "am")}</span><b>${w.wind != null ? arrow(w.dir) + " " + Math.round(w.wind) : "–"}</b>${dirTxt(w.dir)} km/h<br><b>${w.wave != null ? w.wave.toFixed(1) + " m" : "–"}</b>waves${w.rain != null ? `<br>${w.rain}% rain` : ""}</div>`; }).join("")}</div>
+      <p class="mut small" style="margin:8px 0 0">Live forecast from Open-Meteo, saved for offline use. ${state.wx.hours[s0 + 12 * HR] && state.wx.hours[s0 + 12 * HR].sst != null ? `Sea temperature about ${state.wx.hours[s0 + 12 * HR].sst.toFixed(0)}°C.` : ""}</p>`
+      : `<p class="mut small" style="margin:8px 0">${state.useManual ? "Using your own conditions." : "No live forecast for this day yet (needs signal, or it's more than a week away)."} Set what you can see so the spot picks and safety calls match the conditions.</p>`}
+    <details ${!live || state.useManual ? "open" : ""} style="margin-top:8px"><summary class="small" style="color:var(--teal);font-weight:600">Set conditions myself</summary>
+      <div class="grid2">
+        <div><label for="m_swell">Waves</label>${opt("swell", [["flat", "Flat (under 0.5 m)"], ["small", "Small (0.5–1 m)"], ["medium", "Medium (1–1.8 m)"], ["big", "Big (1.8–3 m)"], ["huge", "Huge (3 m+)"]], m.swell)}</div>
+        <div><label for="m_wind">Wind</label>${opt("wind", [["light", "Light"], ["moderate", "Moderate"], ["strong", "Strong"], ["gale", "Very strong"]], m.wind)}</div>
+        <div><label for="m_dir">Wind from</label>${opt("dir", COMPASS.map(c => [c, c]), m.dir)}</div>
+        <div><label for="m_use">Use these</label><select id="m_use" data-man="use"><option value="auto" ${!state.useManual ? "selected" : ""}>When no live data</option><option value="always" ${state.useManual ? "selected" : ""}>Always</option></select></div>
+      </div>
+    </details>
+  </section>`;
+}
+
+// ===================== render: plan =====================
+const KIND = { fish: "Fishing", meal: "Meal", beach: "Beach", travel: "Travel", other: "Other" };
+function rPlan() {
+  const days = DAYS.filter(d => d <= TRIP.end);
+  main.innerHTML = `<h2 style="margin-bottom:4px">Trip planner</h2><p class="mut" style="margin-top:0">Suggested fishing sessions are faded until you add them. Add meals and beach time and the planner flags clashes.</p>` +
+    days.map(d => {
+      const ss = sessions(d), pl = P(d), sc = dayScore(d);
+      const items = [];
+      for (const s of ss) {
+        const top = s.picks.find(p => p.score > 0);
+        items.push({ sug: !pl.added[s.key], key: s.key, type: "fish", title: s.label + (top ? ` · ${top.sp.name}` : ""), start: s.start, end: s.end, spot: pl.added[s.key] && pl.added[s.key].spot });
+      }
+      for (const b of pl.blocks) items.push({ id: b.id, type: b.type, title: b.title, start: hm(d, b.start), end: hm(d, b.end || b.start) });
+      items.sort((a, b) => a.start - b.start);
+      const blocks = items.filter(i => !i.key);
+      items.forEach(i => { if (i.key && !i.sug) i.clash = blocks.filter(b => b.start < i.end && b.end > i.start && b.type !== "fish").map(b => b.title); });
+      return `<section class="card pday" id="d-${d}">
+        <h3><span class="sp">${esc(dayLabel(d, { weekday: "long", day: "numeric", month: "short" }))}</span>${fishes(stars(sc))}</h3>
+        ${items.map(i => `<div class="item ${i.sug ? "sug" : ""}"><span class="dot ${i.type}"></span><div class="tm">${fmtT(i.start)}${i.end > i.start ? `<br><span class="mut small">to ${fmtT(i.end)}</span>` : ""}</div><div class="sp"><div>${esc(i.title)}${i.spot && SPOTBY[i.spot] && !i.title.includes(SPOTBY[i.spot].name) ? ` · ${esc(SPOTBY[i.spot].name)}` : ""}</div><div class="kind">${i.sug ? "Suggested" : KIND[i.type] || "Other"}</div>${i.clash && i.clash.length ? `<div class="clash">Clashes with ${esc(i.clash.join(", "))}</div>` : ""}</div>${i.key ? `<button class="btn sm ${i.sug ? "" : "ghost"}" type="button" data-plantoggle="${d}|${i.key}">${i.sug ? "Add" : "Remove"}</button>` : `<button class="btn ghost sm" type="button" data-delblock="${d}|${i.id}" aria-label="Delete ${esc(i.title)}">✕</button>`}</div>`).join("")}
+        <details style="margin-top:8px"><summary class="small" style="color:var(--teal);font-weight:600">+ Add a meal, beach time or anything else</summary>
+          <form data-addblock="${d}" style="margin-top:6px">
+            <div class="grid2">
+              <div><label for="bt-${d}">Type</label><select id="bt-${d}" name="type"><option value="meal">Meal</option><option value="beach">Beach</option><option value="fish">Fishing</option><option value="travel">Travel</option><option value="other">Other</option></select></div>
+              <div><label for="bn-${d}">What</label><input id="bn-${d}" name="title" placeholder="e.g. Dinner in town" required></div>
+              <div><label for="bs-${d}">From</label><input id="bs-${d}" name="start" type="time" value="18:30" required></div>
+              <div><label for="be-${d}">To</label><input id="be-${d}" name="end" type="time" value="19:30"></div>
+            </div>
+            <button class="btn sm" style="margin-top:10px" type="submit">Add</button>
+          </form>
+        </details>
+      </section>`;
+    }).join("");
+}
+
+// ===================== render: spots =====================
+const TYPEICON = {
+  beach: '<svg viewBox="0 0 24 24"><path d="M2 17c3-2 6-2 9 0s6 2 11 0M2 21c3-2 6-2 9 0s6 2 11 0M14 4l-2 9M9 7c3-3 7-3 10 0"/></svg>',
+  estuary: '<svg viewBox="0 0 24 24"><path d="M3 6c4 0 5 4 9 4s5-4 9-4M3 13c4 0 5 4 9 4s5-4 9-4"/></svg>',
+  wharf: '<svg viewBox="0 0 24 24"><path d="M2 10h20M5 10v11M12 10v11M19 10v11M2 18c3-1.5 6-1.5 9 0s6 1.5 11 0"/></svg>',
+  rocks: '<svg viewBox="0 0 24 24"><path d="M2 20l5-9 4 5 3-6 8 10zM2 20h20"/></svg>'
+};
+const TYPENAME = { beach: "Beach", estuary: "Estuary", wharf: "Wharf / harbour", rocks: "Rocks" };
+function rSpots() {
+  const f = state.spotFilter;
+  const seg = `<div class="seg"><button type="button" data-area="eden" aria-pressed="${state.area === "eden"}">Eden</button><button type="button" data-area="meri" aria-pressed="${state.area === "meri"}">Merimbula guide</button></div>`;
+  if (state.area === "meri") {
+    main.innerHTML = seg + `<p class="mut" style="margin-top:0">Spot and fish guide for Merimbula, about a 30 minute drive north of Eden. Tackle World Merimbula is at 45 Market Street.</p>` +
+      MERI.map(s => `<details class="card spot"><summary><span class="ic">${TYPEICON[s.type]}</span><span class="sp"><span class="nm">${esc(s.name)}</span><br><span class="mut small">${TYPENAME[s.type]}</span></span></summary>
+        <p style="margin:0 0 6px">${esc(s.about)}</p><p style="margin:0 0 6px"><b>How:</b> ${esc(s.how)}</p>
+        <div>${s.fish.map(id => `<a class="tag" href="#guide" data-fish="${id}">${esc(FISHBY[id].name)}</a>`).join("")}</div>
+        ${s.type === "rocks" ? `<p class="small" style="color:var(--warn)">Rock fishing: lifejacket, never alone, calm days only.</p>` : ""}
+        <p style="margin:8px 0 0"><a href="${mapsUrl(s.maps)}" target="_blank" rel="noopener">Open in Maps</a></p></details>`).join("");
+    return;
+  }
+  const now = new Date(), t = state.day === todayYmd ? now : new Date(dayStart(state.day).valueOf() + 18 * HR);
+  const w = condAt(t), c = ctx(state.day);
+  const list = SPOTS.filter(s => (f === "all" || s.type === f) && (!state.walkOnly || s.access === "walk" || s.access === "near"));
+  main.innerHTML = seg + `<div class="seg">${["all", "beach", "estuary", "wharf", "rocks"].map(x => `<button type="button" data-sf="${x}" aria-pressed="${f === x}">${x === "all" ? "All" : TYPENAME[x].split(" /")[0]}</button>`).join("")}<button type="button" data-walk="1" aria-pressed="${state.walkOnly}">Walkable</button></div>
+    <p class="mut small" style="margin-top:0">Safety badges use the conditions for ${state.day === todayYmd ? "right now" : "6pm on " + esc(dayLabel(state.day))}.</p>` +
+    list.map(s => {
+      const saf = safety(s, w), sc = bite(t, s.type, c);
+      return `<details class="card spot" id="s-${s.id}"><summary><span class="ic">${TYPEICON[s.type]}</span><span class="sp"><span class="nm">${esc(s.name)}</span><br><span class="mut small">${TYPENAME[s.type]} · ${esc(s.time)}</span></span><span class="safe ${saf.lvl}">${esc(saf.txt)}</span></summary>
+        <p style="margin:0 0 6px">${esc(s.about)}</p>
+        <p style="margin:0 0 6px"><b>Best time:</b> ${esc(s.best)}</p>
+        <p style="margin:0 0 6px"><b>How to fish it:</b> ${esc(s.how)}</p>
+        <div style="margin:6px 0">${s.fish.map(id => `<a class="tag" href="#guide" data-fish="${id}">${esc(FISHBY[id].name)}</a>`).join("")}</div>
+        ${s.plays.map(p => `<div class="play"><b>${esc(p.title)}</b><span class="small mut">${p.when.map(x => ({ dawn: "Dawn", dusk: "Dusk", day: "Daytime", night: "Night" }[x])).join(", ")} · ${p.tide === "any" ? "any tide" : p.tide + " tide"}</span><dl class="kv"><dt>Rod</dt><dd>${esc(ROD[p.rod])}</dd><dt>Rig</dt><dd><a href="#guide" data-rig="${p.rig}">${esc(RIGBY[p.rig].name)}</a></dd><dt>Bait</dt><dd>${esc(p.bait)}</dd></dl><span class="small">${esc(p.tip)}</span></div>`).join("")}
+        <p class="small" style="margin:6px 0;color:${s.type === "rocks" ? "var(--warn)" : "var(--mut)"}"><b>Safety:</b> ${esc(s.safety)} ${saf.lvl !== "go" ? esc(saf.why) : ""}</p>
+        <div class="row"><span class="mut small sp">Bite score at that time: ${sc}/100</span><a class="btn ghost sm" href="${mapsUrl(s.maps)}" target="_blank" rel="noopener">Open in Maps</a></div>
+      </details>`;
+    }).join("") + `<section class="card"><h3>Bait & tackle</h3>${SHOPS.map(s => `<p style="margin:8px 0 0"><b>${esc(s.name)}</b><br><span class="small">${esc(s.note)}</span> <a class="small" href="${mapsUrl(s.maps)}" target="_blank" rel="noopener">Maps</a></p>`).join("")}</section>`;
+}
+
+// ===================== catch log =====================
+const PH = {
+  db: null,
+  open() { return new Promise(res => { try { const r = indexedDB.open("edenfish", 1); r.onupgradeneeded = () => r.result.createObjectStore("p"); r.onsuccess = () => { PH.db = r.result; res(PH.db); }; r.onerror = () => res(null); } catch (e) { res(null); } }); },
+  async tx(mode, fn) { const db = PH.db || await PH.open(); if (!db) return null; return new Promise(res => { try { const t = db.transaction("p", mode), st = t.objectStore("p"), rq = fn(st); t.oncomplete = () => res(rq ? rq.result : null); t.onerror = () => res(null); } catch (e) { res(null); } }); },
+  put(id, v) { return PH.tx("readwrite", s => s.put(v, id)); },
+  get(id) { return PH.tx("readonly", s => s.get(id)); },
+  del(id) { return PH.tx("readwrite", s => s.delete(id)); }
+};
+const saveCatches = () => { if (!store.set("ef_catches", state.catches)) toast("Couldn't save: phone storage is full"); };
+function legal(id, len) {
+  const f = FISHBY[id]; if (!f || !len) return null;
+  if (f.min && len < f.min) return { ok: false, msg: `Under the ${f.min} cm minimum: put it back` };
+  if (f.max && len > f.max) return { ok: false, msg: `Over the ${f.max} cm maximum: put it back` };
+  return { ok: true, msg: f.min ? `Legal size (min ${f.min} cm${f.max ? ", max " + f.max + " cm" : ""})` : "No size limit" };
+}
+function bagToday(id, excludeId) {
+  const f = FISHBY[id]; if (!f) return null;
+  const ids = f.group ? FISH.filter(x => x.group === f.group).map(x => x.id) : [id];
+  const n = state.catches.filter(c => c.kept && ids.includes(c.fish) && ymdOf(new Date(c.time)) === todayYmd && c.id !== excludeId).length;
+  return { n, bag: f.bag, combined: ids.length > 1 };
+}
+function rLog() {
+  const cs = state.catches.slice().sort((a, b) => b.time - a.time);
+  const kept = cs.filter(c => c.kept).length, species = new Set(cs.map(c => c.fish)).size;
+  const pb = {}; cs.forEach(c => { if (c.len && (!pb[c.fish] || c.len > pb[c.fish].len)) pb[c.fish] = c; });
+  const by = (key) => { const m = {}; cs.forEach(c => { const k = c[key]; if (k) m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1])[0]; };
+  const bestSpot = by("spot"), bestBait = by("bait");
+  const todayKept = {}; cs.filter(c => c.kept && ymdOf(new Date(c.time)) === todayYmd).forEach(c => { const f = FISHBY[c.fish]; const key = f && f.group ? f.group : c.fish; todayKept[key] = (todayKept[key] || 0) + 1; });
+  const d = state.draft || {};
+  const nowLocal = hhmm(new Date()), nowDate = todayYmd;
+  main.innerHTML = `
+  <div class="row" style="margin-bottom:10px"><h2 class="sp">Catch log</h2><button class="btn coral" type="button" data-act="newcatch">${state.logForm ? "Close" : "+ Add catch"}</button></div>
+  ${state.logForm ? `<form class="card" id="catchform">
+    <div class="grid2">
+      <div style="grid-column:1/-1"><label for="c_fish">Fish</label><select id="c_fish" name="fish" required><option value="">Choose…</option>${FISH.map(f => `<option value="${f.id}" ${d.fish === f.id ? "selected" : ""}>${esc(f.name)}</option>`).join("")}<option value="other" ${d.fish === "other" ? "selected" : ""}>Other</option></select></div>
+      <div><label for="c_len">Length (cm)</label><input id="c_len" name="len" type="number" inputmode="decimal" min="1" max="250" step="0.5" value="${esc(d.len || "")}"></div>
+      <div><label for="c_kept">Kept or released</label><select id="c_kept" name="kept"><option value="1" ${d.kept !== "0" ? "selected" : ""}>Kept</option><option value="0" ${d.kept === "0" ? "selected" : ""}>Released</option></select></div>
+      <div style="grid-column:1/-1" id="c_check" class="small"></div>
+      <div><label for="c_date">Date</label><input id="c_date" name="date" type="date" value="${esc(d.date || nowDate)}"></div>
+      <div><label for="c_time">Time</label><input id="c_time" name="time" type="time" value="${esc(d.time || nowLocal)}"></div>
+      <div style="grid-column:1/-1"><label for="c_spot">Spot</label><select id="c_spot" name="spot">${SPOTS.map(s => `<option value="${s.id}" ${d.spot === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}<option value="merimbula" ${d.spot === "merimbula" ? "selected" : ""}>Merimbula</option><option value="other" ${d.spot === "other" ? "selected" : ""}>Somewhere else</option></select></div>
+      <div style="grid-column:1/-1"><label for="c_bait">Bait or lure</label><input id="c_bait" name="bait" list="baits" value="${esc(d.bait || "")}" placeholder="e.g. Pipi, metal slug"><datalist id="baits">${["Pipi", "Beach worm", "Pilchard", "Squid strip", "Prawn", "Nipper", "Yakka (live)", "Bread", "Metal slug", "Soft plastic", "Squid jig", "Popper"].map(b => `<option value="${b}">`).join("")}</datalist></div>
+      <div style="grid-column:1/-1"><label for="c_notes">Notes</label><input id="c_notes" name="notes" value="${esc(d.notes || "")}" placeholder="Tide, weather, who caught it…"></div>
+      <div style="grid-column:1/-1"><label for="c_photo">Photo</label><input id="c_photo" name="photo" type="file" accept="image/*"></div>
+    </div>
+    <button class="btn" type="submit" style="margin-top:12px;width:100%">Save catch</button>
+  </form>` : ""}
+  <section class="card"><div class="stats"><div><b>${cs.length}</b>caught</div><div><b>${kept}</b>kept</div><div><b>${species}</b>species</div></div>
+    ${bestSpot ? `<p class="small" style="margin:10px 0 0">Best spot: <b>${esc(SPOTBY[bestSpot[0]] ? SPOTBY[bestSpot[0]].name : bestSpot[0])}</b> (${bestSpot[1]})${bestBait ? ` · Best bait: <b>${esc(bestBait[0])}</b> (${bestBait[1]})` : ""}</p>` : ""}
+  </section>
+  ${Object.keys(todayKept).length ? `<section class="card"><h3>Kept today vs bag limit</h3>${Object.entries(todayKept).map(([k, n]) => { const f = FISHBY[k] || FISH.find(x => x.group === k); const bag = f ? f.bag : 20; return `<div class="bagrow"><span>${esc(f && !FISHBY[k] ? k[0].toUpperCase() + k.slice(1) + " (combined)" : f ? f.name : k)}</span><b class="${n >= bag ? "notok" : "ok"}">${n} of ${bag}</b></div>`; }).join("")}</section>` : ""}
+  ${Object.keys(pb).length ? `<section class="card"><h3>Personal bests</h3>${Object.values(pb).map(c => `<div class="bagrow"><span>${esc(FISHBY[c.fish] ? FISHBY[c.fish].name : "Other")}</span><b>${c.len} cm</b></div>`).join("")}</section>` : ""}
+  <section class="card" id="loglist"><h3>All catches</h3>
+    ${cs.length ? cs.map(c => { const f = FISHBY[c.fish], lg = legal(c.fish, c.len); return `<div class="catch"><div class="noimg" data-ph="${c.photo ? c.id : ""}">${f ? fishSvg(f, 56) : ""}</div><div class="sp"><b>${esc(f ? f.name : "Other fish")}</b>${c.len ? ` · ${c.len} cm` : ""}<div class="small mut">${esc(new Date(c.time).toLocaleString("en-AU", { timeZone: TZ, weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }))} · ${esc(SPOTBY[c.spot] ? SPOTBY[c.spot].name : c.spot === "merimbula" ? "Merimbula" : "Elsewhere")}</div><div class="small">${c.kept ? "Kept" : "Released"}${c.bait ? " · " + esc(c.bait) : ""}${lg && !lg.ok && c.kept ? ` · <span class="notok">${esc(lg.msg)}</span>` : ""}</div>${c.notes ? `<div class="small mut">${esc(c.notes)}</div>` : ""}</div><button class="btn ghost sm" type="button" data-delcatch="${c.id}" aria-label="Delete catch">✕</button></div>`; }).join("") : `<p class="empty">No catches yet. Tap “Add catch” when you land your first fish.</p>`}
+  </section>
+  <details class="card"><summary><b>Back up or move your log</b></summary>
+    <p class="small mut">Copy your catches (without photos) to keep them safe or move them between the Netlify app and the backup link.</p>
+    <div class="row"><button class="btn sm" type="button" data-act="copylog">Copy log</button></div>
+    <label for="importbox">Paste a copied log to add it</label><textarea id="importbox" placeholder='[{"fish":"salmon",…}]'></textarea>
+    <button class="btn ghost sm" type="button" data-act="importlog" style="margin-top:8px">Add pasted catches</button>
+  </details>`;
+  // photos
+  main.querySelectorAll("[data-ph]").forEach(async el => { const id = el.dataset.ph; if (!id) return; const v = await PH.get(id); if (v) el.outerHTML = `<img src="${v}" alt="Catch photo">`; });
+  if (state.logForm) checkCatch();
+}
+function checkCatch() {
+  const f = $("#c_fish"), l = $("#c_len"), k = $("#c_kept"), out = $("#c_check"); if (!f || !out) return;
+  const id = f.value, len = parseFloat(l.value), fi = FISHBY[id];
+  if (!fi) { out.innerHTML = ""; return; }
+  const lg = legal(id, len), bag = bagToday(id);
+  let h = "";
+  if (lg) h += `<div class="${lg.ok ? "ok" : "notok"}">${esc(lg.msg)}</div>`;
+  else h += `<div class="mut">${fi.min ? `Minimum ${fi.min} cm` : "No size limit"}${fi.max ? `, maximum ${fi.max} cm` : ""}. Bag ${fi.bag}.</div>`;
+  if (bag && k.value === "1") h += `<div class="${bag.n + 1 > bag.bag ? "notok" : "mut"}">This would be ${bag.n + 1} of ${bag.bag} kept today${bag.combined ? " (combined bag)" : ""}${bag.n + 1 > bag.bag ? ": over the bag limit" : ""}.</div>`;
+  out.innerHTML = h;
+}
+function compress(file) {
+  return new Promise(res => {
+    const r = new FileReader();
+    r.onload = () => { const img = new Image(); img.onload = () => { const s = Math.min(1, 1000 / Math.max(img.width, img.height)); const cv = document.createElement("canvas"); cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s); cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); res(cv.toDataURL("image/jpeg", 0.72)); }; img.onerror = () => res(null); img.src = r.result; };
+    r.onerror = () => res(null); r.readAsDataURL(file);
+  });
+}
+
+// ===================== render: guide =====================
+const GSEC = [["fish", "Fish ID"], ["rigs", "Rigs"], ["knots", "Knots"], ["tips", "Catch more"], ["rules", "Rules & licence"], ["safety", "Safety"], ["gear", "Gear list"], ["app", "Install & offline"]];
+function hl(s) { const q = state.gq.trim(); const e = esc(s); if (!q) return e; return e.replace(new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), '<mark class="hl">$1</mark>'); }
+function rGuide() {
+  const q = state.gq.trim().toLowerCase(), has = (...xs) => !q || xs.join(" ").toLowerCase().includes(q);
+  let body = "";
+  const sec = state.gsec;
+  if (sec === "fish") body = FISH.filter(f => has(f.name, f.id_, f.where, f.how, f.note)).map(f => `<details class="card" id="fish-${f.id}" ${state.openFish === f.id ? "open" : ""}><summary class="fishcard">${fishSvg(f, 110)}<div><b class="fn">${hl(f.name)}</b><div class="lim small">${f.min ? `Min ${f.min} cm` : "No size limit"}${f.max ? ` · max ${f.max} cm` : ""} · bag ${f.bag}</div><div class="small mut">Fun ${"●".repeat(f.fun)}${"○".repeat(5 - f.fun)} · Eating ${"●".repeat(f.eat)}${"○".repeat(5 - f.eat)}</div></div></summary>
+      <p style="margin:8px 0 4px"><b>How to tell:</b> ${hl(f.id_)}</p><p style="margin:4px 0"><b>Where:</b> ${hl(f.where)}</p><p style="margin:4px 0"><b>How to catch:</b> ${hl(f.how)}</p><p class="small" style="margin:4px 0">${hl(f.note)}</p></details>`).join("");
+  if (sec === "rigs") body = RIGS.filter(r => has(r.name, r.for, r.steps.join(" "), r.tip)).map(r => `<details class="card" id="rig-${r.id}" ${state.openRig === r.id ? "open" : ""}><summary><b class="fn">${hl(r.name)}</b><div class="small mut">${hl(r.for)} · ${esc(ROD[r.rod])}</div></summary><div class="rigwrap">${rigSvg(r.parts)}<ol class="steps">${r.steps.map(s => `<li>${hl(s)}</li>`).join("")}</ol><p class="small" style="margin:0"><b>Tip:</b> ${hl(r.tip)}</p></div></details>`).join("");
+  if (sec === "knots") body = KNOTS.filter(k => has(k.name, k.use, k.steps.join(" "))).map(k => `<details class="card"><summary><b class="fn">${hl(k.name)}</b><div class="small mut">${hl(k.use)}</div></summary><ol class="steps">${k.steps.map(s => `<li>${hl(s)}</li>`).join("")}</ol><p class="small mut" style="margin:0">Always wet a knot before pulling it tight.</p></details>`).join("");
+  if (sec === "tips") body = TIPS.filter(t => has(t.t, t.b.join(" "))).map(t => `<section class="card"><h3>${hl(t.t)}</h3><ul class="tight">${t.b.map(b => `<li>${hl(b)}</li>`).join("")}</ul></section>`).join("");
+  if (sec === "rules") body = `<section class="card"><h3>Fishing licence</h3><ul class="tight"><li>Anyone 18 or over needs a NSW recreational fishing licence; under 18s don't.</li><li>A 3-day licence costs $7 and a 1-month licence is $14. For 9 days the 1-month one is cheapest.</li><li>Buy it on the Service NSW website or app, or by calling 1300 369 365. Carry the receipt or the digital licence.</li><li>It also covers collecting bait like pipis and worms.</li></ul></section>
+    <section class="card"><h3>Bag & size limits</h3><table class="lim-t"><thead><tr><th>Fish</th><th>Size</th><th>Bag</th></tr></thead><tbody>${FISH.filter(f => has(f.name)).map(f => `<tr><td>${hl(f.name)}</td><td>${f.min ? f.min + (f.max ? "–" + f.max : "+") + " cm" : "None"}</td><td>${f.bag}${f.group ? "*" : ""}</td></tr>`).join("")}</tbody></table><p class="small mut">* Combined bag with related species. Measure from the tip of the snout to the end of the tail. A fish right on the limit can shrink, so leave a margin.</p></section>
+    <section class="card"><h3>Bait collecting rules</h3>${BAIT_RULES.map(([a, b]) => `<p style="margin:6px 0"><b>${esc(a)}:</b> ${esc(b)}</p>`).join("")}<p class="small mut">Limits from the NSW DPIRD saltwater bag and size limits page. Rules can change: the free FishSmart app always has the latest.</p><p class="small"><a href="https://www.dpird.nsw.gov.au/fishing/recreational/fishing-rules-and-regs/saltwater-bag-and-size-limits" target="_blank" rel="noopener">Check the official limits</a></p></section>`;
+  if (sec === "safety") body = `<section class="card"><h3>Stay safe</h3><ul class="tight">${SAFETY.filter(s => has(s)).map(s => `<li>${hl(s)}</li>`).join("")}</ul></section>`;
+  if (sec === "gear") { const done = CHECKLIST.filter(x => state.check[x]).length; body = `<section class="card"><div class="row"><h3 class="sp">Gear checklist</h3><span class="mut small">${done}/${CHECKLIST.length} packed</span></div>${CHECKLIST.filter(x => has(x)).map((x, i) => `<label class="check"><input type="checkbox" id="ck${i}" data-check="${esc(x)}" ${state.check[x] ? "checked" : ""}>${hl(x)}</label>`).join("")}<button class="btn ghost sm" type="button" data-act="resetcheck" style="margin-top:10px">Untick all</button></section>`; }
+  if (sec === "app") body = `<section class="card"><h3>Install it on your phone</h3><ol class="steps"><li>Open your Netlify link in Chrome on your Samsung.</li><li>Tap the ⋮ menu, then <b>Add to home screen</b> (or <b>Install app</b>).</li><li>Open it once while you have signal: it saves itself, the tides and the guides so it works with no internet.</li><li>The weather updates whenever you have signal; the last forecast stays saved.</li></ol></section>
+    <section class="card"><h3>What works offline</h3><ul class="tight"><li>Tide times and charts for 18–31 December (Bureau of Meteorology predictions for Eden).</li><li>Sunrise, sunset, moon phase and feeding times (worked out on your phone).</li><li>Bite scores, spot picks, all guides, the planner and your catch log.</li><li>Wind and swell: the last forecast you loaded, or set the conditions yourself on the Today tab.</li></ul><p class="small mut">Your plan, checklist and catches are saved on this phone only. Use “Back up or move your log” on the Catches tab to copy them.</p></section>`;
+  main.innerHTML = `<h2 style="margin-bottom:10px">Fishing guide</h2>
+    <input id="gsearch" type="search" placeholder="Search fish, rigs, knots, tips…" value="${esc(state.gq)}" aria-label="Search the guide" style="margin-bottom:10px">
+    <div class="seg scroll" style="flex-wrap:nowrap">${GSEC.map(([k, l]) => `<button type="button" data-gsec="${k}" aria-pressed="${sec === k}" style="flex:none">${l}</button>`).join("")}</div>
+    ${body || `<p class="empty">Nothing matches “${esc(state.gq)}” here. Try another section.</p>`}`;
+  if (state.openRig || state.openFish) { const el = document.getElementById(state.openRig ? "rig-" + state.openRig : "fish-" + state.openFish); if (el) setTimeout(() => el.scrollIntoView({ block: "start" }), 30); state.openRig = state.openFish = null; }
+}
+
+// ===================== events =====================
+function go(tab) { if (location.hash !== "#" + tab) location.hash = tab; else { state.tab = tab; render(); } }
+window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (["today", "plan", "spots", "log", "guide"].includes(t)) { state.tab = t; render(); window.scrollTo(0, 0); } });
+document.addEventListener("click", async e => {
+  const el = e.target.closest("button,a"); if (!el) return;
+  const ds = el.dataset;
+  if (ds.day) { state.day = ds.day; render(); return; }
+  if (ds.fish) { e.preventDefault(); state.gsec = "fish"; state.gq = ""; state.openFish = ds.fish; go("guide"); return; }
+  if (ds.rig) { e.preventDefault(); state.gsec = "rigs"; state.gq = ""; state.openRig = ds.rig; go("guide"); return; }
+  if (ds.addsess) { const pl = P(state.day); if (pl.added[ds.addsess]) delete pl.added[ds.addsess]; else pl.added[ds.addsess] = { spot: ds.spot }; savePlan(); render(); toast(pl.added[ds.addsess] ? "Added to your plan" : "Removed from your plan"); return; }
+  if (ds.plantoggle) { const [d, k] = ds.plantoggle.split("|"), pl = P(d); if (pl.added[k]) delete pl.added[k]; else { const s = sessions(d).find(x => x.key === k), top = s && s.picks.find(p => p.score > 0); pl.added[k] = { spot: top ? top.sp.id : null }; } savePlan(); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (ds.delblock) { const [d, id] = ds.delblock.split("|"), pl = P(d); pl.blocks = pl.blocks.filter(b => b.id !== id); savePlan(); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (ds.area) { state.area = ds.area; render(); return; }
+  if (ds.sf) { state.spotFilter = ds.sf; render(); return; }
+  if (ds.walk) { state.walkOnly = !state.walkOnly; render(); return; }
+  if (ds.gsec) { state.gsec = ds.gsec; render(); return; }
+  if (ds.delcatch) {
+    if (el.dataset.armed) { const c = state.catches.find(x => x.id === ds.delcatch); state.catches = state.catches.filter(x => x.id !== ds.delcatch); saveCatches(); if (c && c.photo) PH.del(c.id); render(); toast("Catch deleted"); }
+    else { el.dataset.armed = 1; el.textContent = "Delete?"; setTimeout(() => { if (el.isConnected) { delete el.dataset.armed; el.textContent = "✕"; } }, 3000); }
+    return;
+  }
+  if (el.id === "sunbtn") { state.sun = !state.sun; store.set("ef_sun", state.sun); render(); return; }
+  if (el.id === "netbtn") { loadWx(true); return; }
+  const act = ds.act;
+  if (act === "wx") loadWx(true);
+  if (act === "newcatch") { state.logForm = !state.logForm; if (!state.logForm) state.draft = null; render(); if (state.logForm) $("#c_fish").focus(); }
+  if (act === "resetcheck") { state.check = {}; store.set("ef_check", state.check); render(); }
+  if (act === "copylog") { const txt = JSON.stringify(state.catches.map(c => Object.assign({}, c, { photo: false }))); try { await navigator.clipboard.writeText(txt); toast("Log copied"); } catch (err) { const b = $("#importbox"); b.value = txt; b.select(); toast("Select all and copy the text in the box"); } }
+  if (act === "importlog") { try { const arr = JSON.parse($("#importbox").value); if (!Array.isArray(arr)) throw 0; let n = 0; arr.forEach(c => { if (c && c.fish && c.time && !state.catches.some(x => x.id === c.id)) { state.catches.push({ id: String(c.id || Date.now() + Math.random()), fish: String(c.fish), len: +c.len || null, kept: !!c.kept, time: +c.time, spot: String(c.spot || "other"), bait: String(c.bait || ""), notes: String(c.notes || ""), photo: false }); n++; } }); saveCatches(); render(); toast(n + " catches added"); } catch (err) { toast("That doesn't look like a copied log"); } }
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.man) {
+    if (t.dataset.man === "use") { state.useManual = t.value === "always"; store.set("ef_usemanual", state.useManual); }
+    else { state.manual[t.dataset.man] = t.value; store.set("ef_manual", state.manual); }
+    resetCache(); render(); return;
+  }
+  if (t.dataset.check) { state.check[t.dataset.check] = t.checked; store.set("ef_check", state.check); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (t.closest && t.closest("#catchform")) { draftSave(); checkCatch(); }
+});
+document.addEventListener("input", e => {
+  if (e.target.id === "gsearch") { state.gq = e.target.value; const pos = e.target.selectionStart; render(); const s = $("#gsearch"); s.focus(); try { s.setSelectionRange(pos, pos); } catch (err) {} return; }
+  if (e.target.closest && e.target.closest("#catchform")) { draftSave(); checkCatch(); }
+});
+function draftSave() { const f = $("#catchform"); if (!f) return; const fd = new FormData(f); state.draft = {}; for (const k of ["fish", "len", "kept", "date", "time", "spot", "bait", "notes"]) state.draft[k] = fd.get(k) || ""; }
+document.addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.dataset.addblock) {
+    const d = f.dataset.addblock, fd = new FormData(f), pl = P(d);
+    pl.blocks.push({ id: "b" + Date.now(), type: fd.get("type"), title: String(fd.get("title") || "").slice(0, 60), start: fd.get("start"), end: fd.get("end") || fd.get("start") });
+    savePlan(); const y = window.scrollY; render(); window.scrollTo(0, y); toast("Added"); return;
+  }
+  if (f.id === "catchform") {
+    const fd = new FormData(f);
+    if (!fd.get("fish")) { toast("Choose the fish first"); return; }
+    const id = "c" + Date.now();
+    const c = { id, fish: fd.get("fish"), len: parseFloat(fd.get("len")) || null, kept: fd.get("kept") === "1", time: new Date(`${fd.get("date") || todayYmd}T${fd.get("time") || "12:00"}:00+11:00`).valueOf(), spot: fd.get("spot"), bait: String(fd.get("bait") || "").slice(0, 60), notes: String(fd.get("notes") || "").slice(0, 200), photo: false };
+    const file = fd.get("photo");
+    if (file && file.size) { const data = await compress(file); if (data) { const ok = await PH.put(id, data); c.photo = ok === id; if (!ok) toast("Photo couldn't be saved on this phone"); } }
+    state.catches.push(c); saveCatches(); state.logForm = false; state.draft = null; render();
+    const lg = legal(c.fish, c.len);
+    toast(lg && !lg.ok && c.kept ? lg.msg : "Catch saved. Nice one!");
+  }
+});
+window.addEventListener("resize", () => { if (state.tab === "today") tideChart(state.day); });
+window.addEventListener("online", () => loadWx(false));
+window.addEventListener("offline", () => netStatus());
+addEventListener("claude:export", e => e.detail.setRows("#loglist", state.catches.map(c => ({ Fish: FISHBY[c.fish] ? FISHBY[c.fish].name : c.fish, "Length (cm)": c.len || "", Kept: c.kept ? "Yes" : "No", Spot: SPOTBY[c.spot] ? SPOTBY[c.spot].name : c.spot, Bait: c.bait, When: new Date(c.time).toLocaleString("en-AU", { timeZone: TZ }), Notes: c.notes }))));
+
+// keep the view through a page reload in the Claude viewer
+const hot = window.claude && window.claude.hot;
+if (hot) hot.snapshot(() => ({ tab: state.tab, day: state.day, logForm: state.logForm, draft: state.draft, gsec: state.gsec }));
+function start(d) {
+  if (d && d.day && DAYS.includes(d.day)) state.day = d.day;
+  if (d && d.gsec) state.gsec = d.gsec;
+  if (d && d.logForm) { state.logForm = true; state.draft = d.draft || null; }
+  const t = location.hash.slice(1) || (d && d.tab);
+  if (["today", "plan", "spots", "log", "guide"].includes(t)) state.tab = t;
+  render(); netStatus(); loadWx(false);
+  setInterval(() => { if (state.tab === "today" && state.day === todayYmd) tideChart(state.day); }, 5 * MIN);
+}
+if (hot && hot.ready) hot.ready(start); else start({});
+
+// offline support (works on Netlify; ignored where service workers aren't allowed)
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {} }
+}
+
+</script>
+</body>
+</html>
