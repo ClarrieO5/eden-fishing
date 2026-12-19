@@ -336,6 +336,44 @@ body.simple .tabs a{font-size:16px;font-weight:700}
 .mapchips button b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--bg3);font-size:13px}
 .mapchips button.best b{background:var(--coral);color:#fff}
 
+/* ===== patch 9: sessions, stats, heatmap, hotspots ===== */
+.sescard.on{border:2px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,var(--coral),var(--teal)) border-box}
+.qlog{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.qlog button{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--chip);border-radius:14px;padding:6px 2px 8px;min-height:72px;font-size:12px;font-weight:600;color:var(--ink)}
+.qlog button:active{transform:scale(.95);background:var(--coral);color:#fff}
+.sesbar{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 10px;border-radius:14px;background:linear-gradient(90deg,rgba(255,107,77,.2),rgba(25,179,166,.18));border:1px solid var(--line);font-size:14px}
+.livedot{width:10px;height:10px;border-radius:50%;background:var(--coral);flex:none;box-shadow:0 0 0 0 rgba(255,107,77,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,107,77,0)}100%{box-shadow:0 0 0 0 rgba(255,107,77,0)}}
+#toast.snack{pointer-events:auto;display:flex;align-items:center;gap:12px}
+.snackbtn{background:none;border:0;color:var(--coral);font-weight:800;font-size:15px;text-transform:uppercase;padding:8px 4px;min-height:40px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.tiles div{background:var(--bg3);border-radius:12px;padding:8px 4px;text-align:center;min-width:0}
+.tiles b{display:block;font:700 20px/1.1 'Barlow Condensed',Barlow,system-ui,sans-serif;color:var(--coral);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tiles span{display:block;font-size:11px;color:var(--mut);line-height:1.2;margin-top:2px}
+.statchart{width:100%;height:auto;display:block;margin-top:6px}
+.donutwrap{display:flex;gap:14px;align-items:center;margin-top:8px}
+.legend{display:grid;gap:4px;font-size:13px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+table.learn{width:100%;border-collapse:separate;border-spacing:4px;font-size:12px}
+table.learn th{font-weight:600;color:var(--mut);text-align:left}
+table.learn td{border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center}
+table.learn td b{display:block;font-size:15px}
+table.learn td small{color:var(--mut);font-size:10px}
+.heat{width:100%;height:auto;display:block}
+.hmdet{margin-top:8px;padding:10px;border-radius:12px;background:var(--bg3);font-size:14px}
+#days button .wxi{position:absolute;top:3px;right:3px;width:16px;height:16px}
+#days button .wxi .mi{width:16px;height:16px;color:var(--warn)}
+#days button{position:relative}
+.hs{width:14px;height:14px;transform:translate(-7px,-7px) rotate(45deg);border:2px solid #fff;border-radius:3px;box-shadow:0 1px 5px rgba(0,0,0,.6);display:none}
+.satmap.hsz .hs{display:block}
+.k-reef{background:#b0703a}.k-drop{background:#19b3a6}.k-gutter{background:#3a8dde}.k-rocks{background:#8e9aa3}.k-channel{background:#2fd0e0}.k-wharf{background:#f2c14e}.k-flats{background:#e6d29a}.k-mouth{background:#a57bff}.k-danger{background:#e0413a}
+.hsdot{display:inline-block;width:10px;height:10px;transform:rotate(45deg);border-radius:2px;flex:none;margin-right:6px;border:1px solid rgba(255,255,255,.6)}
+.hsrow{display:flex;align-items:flex-start;gap:6px;padding:6px 0;border-top:1px solid var(--line)}
+.hsrow .hsdot{margin-top:6px}
+.satread{margin:8px 0;padding:10px;border-radius:12px;background:var(--bg3)}
+.hslegend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;color:var(--mut)}
+.hslegend span{display:inline-flex;align-items:center}
+
 </style>
 </head>
 <body>
@@ -362,7 +400,7 @@ body.simple .tabs a{font-size:16px;font-weight:700}
   <a href="#guide" data-tab="guide" class="adv"><svg viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4zM20 4h-6a3 3 0 0 0-1 .2M20 4v13.5h-6.5A2.5 2.5 0 0 0 11 20"/></svg><span>Guide</span></a>
 </nav>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script type="application/json" id="report-seed">{"updated":"2026-12-19T19:30:00+11:00","headline":"Water is warming up: whiting and bream are in the beach gutters, salmon are on the bigger beaches, and snapper and flathead are biting outside. Prawns run on dark, falling tides at night.","water":"Inshore water is about 19–20°C and the backs of the lakes about 24°C. Warmer offshore water is expected to push south before Christmas.","sections":[{"area":"Eden & Twofold Bay","items":["No Eden-only report this week. The closest reports are from the Haycock reefs just north of Eden, where snapper to about 50 cm and morwong are biting.","Fishbrain logs at Snug Cove are mostly trevally, salmon and snapper, so berley at the wharf is a solid bet."]},{"area":"Beaches","items":["Salmon are working the beaches with good gutters (reported at Tathra, Bournda and Dolphin Cove).","Shallower beaches like Merimbula Main Beach and Pambula Beach have lots of 30 cm whiting and the odd bream on a half tide. Fresh beach worms are the best bait."]},{"area":"Estuaries","items":["Merimbula front lake has bream, trevally, blackfish (luderick) and whiting; the top lake has tailor, trevally, a few dusky flathead and the odd mulloway.","Pambula has plenty of whiting at the entrance on beach worms, and on poppers along the back edges at high tide.","Prawns are expected on the falling tide into the night in the Merimbula and Pambula lakes."]},{"area":"Offshore","items":["Sand and tiger flathead around 42–45 cm in 35–50 m of water.","Snapper and morwong on the reefs at Long Point and Haycock. A few kingfish have shown up off Tathra Wharf."]}],"hot":["whiting","bream","salmon","trevally","luderick","snapper","dusky","prawns"],"sources":[{"name":"Tackle World Merimbula fishing report","url":"https://tackleworldmerimbula.com.au/fishing-report/","date":"2026-12-13"},{"name":"Merimbula Big Game & Lakes Angling Club report, week 49","url":"https://www.mbglac.com.au/fishing-report-week-49-december-6th-2026/","date":"2026-12-07"},{"name":"Fishbrain: Snug Cove (Eden)","url":"https://fishbrain.com/fishing-waters/XppPYfKU/eden","date":""}]}</script>
+<script type="application/json" id="report-seed">{"updated":"2026-12-20T04:52:00+11:00","headline":"No new reports have come out since 13 December, so this is still the latest available: whiting and bream are in the shallow beach gutters, salmon are on the deeper beaches, and snapper and flathead are biting outside. Prawns have been running in the Merimbula and Pambula lakes on falling tides at night.","water":"Around 20°C inshore off Tathra (cooler underneath off Merimbula), about 24°C in the backs of the Merimbula and Pambula lakes, up to 27°C in the Bega River, and about 22°C out on the shelf.","sections":[{"area":"Eden & Twofold Bay","items":["Still no Eden-only report. The nearest reef reports are from Long Point and the Haycock reefs just north of Eden, where snapper to about 50 cm and morwong have been biting.","Fishbrain logs for Twofold Bay (undated) are mostly snapper, silver trevally, salmon and kingfish, so a berley trail off the wharf is a good bet."]},{"area":"Beaches","items":["Salmon are on the beaches with deeper gutters: Tathra, Bournda, Dolphin Cove and Tura Beach were the picks.","Merimbula Main Beach and Pambula Beach down to the river mouth have shallower gutters with plenty of 30 cm whiting and the odd bream around half tide. Fresh beach worms work best."]},{"area":"Estuaries","items":["Merimbula front lake has bream, trevally, blackfish (luderick) and whiting. The top lake has tailor, trevally, dusky flathead of about 45–60 cm and the odd mulloway.","Pambula has lots of whiting at the entrance on beach worms and on poppers along the back edges at high tide, plus trevally, bream and dusky flathead up the river on the tide changes.","The Bega River is still closed to the sea and is giving up bream, whiting, the odd trevally and some big dusky flathead.","Prawns have been caught in the Merimbula and Pambula lakes on the falling tide into the night. General tip: prawns run best on dark nights, and the moon is full around Christmas Eve, so try the darkest hours."]},{"area":"Offshore","items":["Sand and tiger flathead around 42–45 cm in 35–50 m, best between Bournda Island and the Wallagoot Lake entrance and off Haycock. Expect the odd gurnard or gummy shark.","Snapper to about 50 cm and morwong on the Long Point and Haycock reefs. A few kingfish were caught off Tathra Wharf in early December.","Game fishing has been quiet locally, but boats out of Batemans Bay found yellowfin, albacore and mahi mahi, and the warmer water was expected to push down to Merimbula before Christmas."]}],"hot":["whiting","bream","salmon","trevally","snapper","dusky","tailor","luderick","morwong","prawns"],"sources":[{"name":"Tackle World Merimbula fishing report","url":"https://tackleworldmerimbula.com.au/fishing-report/","date":"2026-12-13"},{"name":"Merimbula Big Game & Lakes Angling Club report, week 49","url":"https://www.mbglac.com.au/fishing-report-week-49-december-6th-2026/","date":"2026-12-07"},{"name":"Fishbrain: Twofold Bay","url":"https://fishbrain.com/fishing-waters/IkXtPvOk/twofold-bay","date":""}]}</script>
 <script>
 // ===== Data for the Eden + Merimbula fishing app =====
 // Tide predictions: Bureau of Meteorology, Eden (Twofold Bay), times in AEDT (UTC+11), heights in metres above chart datum.
@@ -858,31 +896,31 @@ const LW = {
 // ===== Map pins, structure to look for and how to get there =====
 // ll: [lat, lng]. approx: the pin is placed by eye, so directions use the place name instead.
 const SPOTGEO = {
-  aslings: { ll: [-37.0565, 149.9135], mode: "walking",
+  aslings: { ll: [-37.0545, 149.9142], face: 125, mode: "walking",
     structure: ["Gutters: darker, smooth water between the white lines of waves breaking on sand banks.", "Rips: narrow dark lanes where waves don't break, often carrying foam or sand out to sea. Fish their edges; never swim in them.", "Where sand meets rock at the south end near the rock pool (bream).", "The Lake Curalo mouth at the north end when it's open and flowing out."],
     getthere: "You're staying here. Paths run down from Aslings Beach Rd. The south end (rock pool, Hosies Rd) suits bream; the north end near the lake mouth suits salmon." },
-  curalo: { ll: [-37.0500, 149.9085], mode: "walking",
+  curalo: { ll: [-37.0528, 149.9125], mode: "walking",
     structure: ["Drop-offs where pale sand flats meet darker deep water (flathead wait on the edge).", "Weed beds: dark patches in the shallows (bream, whiting).", "The channel and mouth when the entrance is open.", "Boardwalk pylons and fallen timber for bream."],
     getthere: "Walk to the north end of Aslings Beach. The 6 km boardwalk loop also has entries at Eden Sportsground on Barclay St, on Lakeside Drive, and opposite Eden Gateway Holiday Park on the highway." },
-  snugcove: { ll: [-37.0713, 149.9078], mode: "driving",
+  snugcove: { ll: [-37.0713, 149.9078], face: 200, mode: "driving",
     structure: ["Wharf pylons and shade lines (trevally, bream, yakkas).", "The edge of the wharf lights at night (squid).", "Deeper water off the end of the main wharf and breakwall (snapper, salmon).", "Weed and rubble along the edges of the cove."],
     getthere: "Drive or walk down through town to the wharf at Snug Cove (about 5 min drive or 30 min walk). Park near the wharf and keep clear of working boats." },
-  cocora: { ll: [-37.0772, 149.9038], approx: true, mode: "driving",
+  cocora: { ll: [-37.0717, 149.8982], face: 135, mode: "driving",
     structure: ["Pale sand next to dark weed: fish the sand right on the weed edge.", "The rocky ends of the beach (bream, trevally).", "The gentle drop-off into the bay."],
     getthere: "Off Ida Rodd Drive, just south of the wharf. Free parking, toilets and a playground. The 1.8 km Bundian Way Story Trail links Cocora Beach to Quarantine Bay." },
-  quarantine: { ll: [-37.0779, 149.8845], mode: "driving",
+  quarantine: { ll: [-37.0779, 149.8845], face: 180, mode: "driving",
     structure: ["Jetty pylons and the boat-ramp drop-off.", "Weed beds (squid hide here).", "Sand patches between the weed (flathead, whiting)."],
     getthere: "Drive south on the Princes Hwy about 3 km from Eden and turn left onto Quarantine Bay Rd. There's a jetty and fish-cleaning tables at the boat ramp." },
-  kiah: { ll: [-37.1045, 149.8930], approx: true, mode: "driving",
+  kiah: { ll: [-37.1075, 149.9005], approx: true, face: 45, access: "far", mode: "driving",
     structure: ["The channel edge where the sand bar drops into deeper river water.", "Sand flats with nipper holes at low tide.", "Snags and rock bars upstream for bream."],
-    getthere: "Drive south on the Princes Hwy to Boydtown. Boydtown Beach runs south from the Nullica River mouth toward the Towamba (Kiah) inlet: check the walk on the satellite view first. You can also reach the river upstream at the Kiah bridge on the highway." },
-  northhead: { ll: [-37.0430, 149.9245], approx: true, mode: "walking",
+    getthere: "Drive to Boydtown (Boydtown Park Rd off the Princes Hwy, south of Eden). Walk south along Boydtown Beach to the point at its southern end (about 1.5 km), then follow the long sand spit. The estuary is behind the spit and the river mouth is about 2 km further on, at the far end. It's a long walk on soft sand: take water" },
+  northhead: { ll: [-37.0470, 149.9258], face: 160, mode: "walking",
     structure: ["White water washing against the ledges (drummer, luderick).", "Deeper water off the points (salmon, tailor).", "Kelp and cunjevoi edges along the rocks."],
-    getthere: "The rocks past the north end of Aslings Beach, beyond the Lake Curalo entrance. Only cross the entrance at low tide when it's closed or ankle deep. The road in through the national park is 4WD only." },
-  longbeach: { ll: [-36.9985, 149.9265], approx: true, mode: "driving",
+    getthere: "Walk to the far north end of Aslings Beach. The first rock platforms start right where the sand ends. If Lake Curalo is open, only cross its entrance at low tide when it's ankle deep. North Head proper is about 2 km further along the cliffs and is reached only by a long walk or the 4WD track" },
+  longbeach: { ll: [-36.9985, 149.9265], approx: true, face: 95, mode: "driving",
     structure: ["Walk the beach and fish the deepest gutters and the edges of rips.", "The rocky points at each end (Haycock Point to the north, Lennards Island to the south)."],
     getthere: "Drive north about 6 km on the Princes Hwy, turn right at Haycock Rd, go about 1 km, then turn right onto Pinnacles Rd to the car park. The track down to the beach is about 700 m return, with steps." },
-  boydstower: { ll: [-37.1027, 149.9530], mode: "driving",
+  boydstower: { ll: [-37.1047, 149.9510], face: 20, mode: "driving",
     structure: ["Deep water right against the ledges.", "Current lines and foam slicks where kingfish and bonito hunt.", "Bait schools (dark clouds in the water) and diving birds."],
     getthere: "Drive south about 18 km on the Princes Hwy, turn left onto Edrom Rd for about 15 km, then right onto Boyds Tower Rd for 1.5 km. $8 park fee per car; fishing is allowed with a licence." }
 };
@@ -894,6 +932,54 @@ const SATTIPS = [
   ["Drop-offs", "A sharp line where pale water turns dark is a drop-off. Flathead and bream sit along it."],
   ["Heads up", "Satellite photos can be months or years old and sand banks move, so walk the beach at low tide to check what's there now."]
 ];
+
+// ===== Claude's read of the satellite photos (Esri World Imagery; photo date unknown, likely within the last few years) =====
+// hs: [lat, lng, kind, title, what to do]. kinds: reef, drop, gutter, rocks, channel, wharf, flats, mouth, danger
+const SATREAD = {
+  aslings: { read: "A long, gently curving beach with a shallow pale sand shelf along most of it. The best structure is at the ends: rock and scattered reef at the south end by the rock pool, and two dark weed or reef patches about 150 m out in the southern third. Off the northern half there's a long dark band of weed or reef about 300 m out, too far to cast to, but salmon schools patrol along it. The lake entrance at the north end was closed in the photo.",
+    hs: [[-37.0628, 149.9102, "rocks", "South-end rocks (rock pool)", "Sand meets rock. Bream and tarwhine on a rising tide, salmon at first light. Fish the sand right beside the rocks."],
+         [-37.0590, 149.9130, "reef", "Reef patches 150 m out", "Two dark patches of weed or reef. Cast as far as you can toward them from the beach opposite: whiting and bream feed on the sand between the reef and the shore."],
+         [-37.0541, 149.9152, "gutter", "Mid-beach gutters", "Look for a strip of darker, smoother water between pale sand bars at low tide. That's a gutter: fish it on the rising tide. Gutters move, so check on the day."],
+         [-37.0472, 149.9212, "mouth", "Lake Curalo mouth", "When the lake opens, the outflow on a falling tide carries bait out and salmon, tailor and flathead wait at the mouth. It was closed in the photo."]] },
+  curalo: { read: "A deep, dark main basin with a fringe of shallow flats and weed. The north side is a big area of pale sand flats cut by darker winding channels that run toward the entrance. The sharp line where the pale flats meet the dark basin is the drop-off to fish.",
+    hs: [[-37.0484, 149.9154, "flats", "Northern flats and channels", "Pale flats cut by darker channels. Nippers live here at low tide. As the tide rises, flathead lie along the channel edges and whiting move up onto the flats."],
+         [-37.0528, 149.9128, "drop", "East drop-off", "Where the shallows fall into the dark basin. Flathead sit on the edge facing the current: hop soft plastics from the shallows down into the deep water."],
+         [-37.0546, 149.9104, "drop", "South shore edge", "Weed and the basin edge along the south shore. Bream around weed and timber at dawn and dusk."],
+         [-37.0455, 149.9077, "channel", "Northern arm", "Narrow, quiet arm with weed edges. Good for bream on a rising tide."]] },
+  snugcove: { read: "A deep, sheltered harbour. The main structure is man-made: the breakwall and breakwater wharf on the south side (the deepest water you can reach from land, with rock rubble), the fishing-fleet wharves with lights in the middle, and a floating wave barrier. Natural rocky points with a weed fringe sit on the west side.",
+    hs: [[-37.0743, 149.9065, "wharf", "Breakwater wharf", "The deepest water you can fish from land here. Snapper, trevally, salmon and squid, and Port Jackson sharks on bottom baits at night. The lights help after dark."],
+         [-37.0749, 149.9071, "rocks", "Breakwall rocks", "Rock rubble next to deep water: drummer, trevally and salmon. Only fish it where allowed, on calm days, and never on wet rocks."],
+         [-37.0723, 149.9083, "wharf", "Fishing-fleet wharves", "Lights at night pull in baitfish and squid. Keep clear of working boats, ropes and nets."],
+         [-37.0712, 149.9053, "reef", "West rocky point", "Natural rock and weed edge: bream and trevally around first and last light."]] },
+  cocora: { read: "A 460 m sheltered beach facing south-east. The photo shows a narrow pale sand shelf that drops quickly into darker water, with rocky points at both ends fringed by dark weed.",
+    hs: [[-37.0741, 149.8978, "rocks", "Southern point", "Rocks with weed and deep water close in. Bream, trevally and squid around dusk."],
+         [-37.0717, 149.8980, "drop", "Beach drop-off", "The sand shelf drops away quickly. Cast a lightly weighted bait just past the edge for whiting, bream and flathead."],
+         [-37.0702, 149.9002, "reef", "North-east end", "Rock and weed toward Cattle Bay. Work a squid jig along the weed edge."]] },
+  quarantine: { read: "A sheltered bay with a boat ramp, short jetty and rock groyne. East of the ramp the shore is rocky with lots of dark weed and reef patches: classic squid and bream country. To the west it's sand with scattered weed.",
+    hs: [[-37.0777, 149.8843, "wharf", "Jetty by the ramp", "Bream, trevally and yakkas. Keep off the ramp while boats launch."],
+         [-37.0785, 149.8838, "rocks", "End of the rock groyne", "Reaches deeper water: squid jigs and float-down baits for trevally."],
+         [-37.0774, 149.8865, "reef", "East weed beds", "A big area of dark weed and reef along the rocks east of the ramp. Squid hide in it; fish the sand edges for bream and flathead."]] },
+  kiah: { read: "The Towamba River (Kiah inlet) enters the bay behind a sand spit about 2 km long. Inside the spit there's a main channel along the spit side, wide pale sand flats in the middle and dark weed beds on the western side. The mouth is at the far eastern end of the spit, a long walk from Boydtown.",
+    hs: [[-37.1079, 149.9006, "channel", "Channel behind the spit", "Deeper channel next to sand flats: flathead and whiting on the run-in tide, bream along the edges."],
+         [-37.1120, 149.9022, "flats", "Sand flats", "Nippers at low tide. Whiting push onto the flats as the tide comes in."],
+         [-37.1097, 149.8950, "reef", "Western weed beds", "Dark weed: bream, luderick and small squid."],
+         [-37.1126, 149.9117, "mouth", "River mouth", "Tide flows hard through the entrance: salmon, tailor and flathead on the run-out. It's the furthest point, about 3.5 km walk."],
+         [-37.0965, 149.8948, "reef", "Reef off Boydtown point", "Rock reef just off the point at the south end of Boydtown Beach: salmon and tailor at dawn and dusk."]] },
+  northhead: { read: "Past the north end of Aslings the coast turns into cliffs and rock platforms running east for about 2 km to North Head proper. The first platforms sit right where the beach ends, with a band of dark weed and reef running offshore from them. The far headland faces open ocean and shows heavy white water in the photo.",
+    hs: [[-37.0470, 149.9258, "rocks", "First rock platforms", "The easiest rocks to reach: sand meets rock with weed in front. Drummer and luderick in the wash, bream at dusk."],
+         [-37.0483, 149.9240, "reef", "Weed band", "Cast along the edge of this weed band from the first rocks: salmon and tailor at first and last light."],
+         [-37.0560, 149.9430, "danger", "North Head tip", "Exposed to ocean swell and only reached by a long walk or 4WD track. Skip it unless you're with someone experienced and the sea is flat."]] },
+  longbeach: { read: "A long, straight open beach. The photo shows a narrow pale shelf with a few dark reef or weed patches close in near the southern end and small rocky outcrops at the waterline about a third of the way along. Gutters change with every swell, so walk it at low tide first.",
+    hs: [[-37.0041, 149.9303, "reef", "Southern reef patches", "Dark patches close to shore near the south end: fish the sand right beside them for bream and salmon."],
+         [-37.0106, 149.9353, "rocks", "South headland", "Where sand meets rock: bream. Salmon schools cruise past the point."],
+         [-36.9860, 149.9270, "rocks", "Mid-beach rocks", "A small rocky outcrop on the beach makes a good marker, and gutters often form beside rocks."]] },
+  boydstower: { read: "Red Point is a rocky headland with deep, dark water close in on its north and east faces. The north side, facing Twofold Bay, has flatter red rock platforms with patches of sand and reef in front. The east face takes the full ocean swell.",
+    hs: [[-37.1040, 149.9480, "rocks", "North ledges", "The more sheltered platforms facing the bay: bream and drummer, and spin metals for salmon and bonito."],
+         [-37.1011, 149.9537, "rocks", "Point tip", "Deep water and current at the tip: kingfish and bonito on metal slugs or live yakkas. Exposed: only in calm seas."],
+         [-37.1050, 149.9540, "danger", "East face", "Open ocean swell breaks right over these ledges. Don't fish here."]] }
+};
+// Rough comfortable sea-temperature range (°C) for each fish. Used to nudge predictions a little when the water is too warm or cold.
+const TEMPPREF = { salmon: [15, 20], tailor: [17, 23], bream: [16, 26], tarwhine: [17, 25], whiting: [18, 27], dusky: [18, 28], bluespot: [15, 22], snapper: [16, 22], mulloway: [17, 26], kingfish: [18, 24], trevally: [16, 23], luderick: [15, 23], drummer: [15, 22], bonito: [17, 24], yakka: [16, 24], slimy: [17, 24], leatherjacket: [15, 22], squid: [15, 21], flounder: [16, 24], morwong: [14, 20] };
 
 </script>
 <script>
@@ -1180,7 +1266,7 @@ function ctx(ymd) {
   return (CTX[ymd] = { ymd, ev, sol, ext: tideExt(ymd) });
 }
 const KINDS = ["beach", "estuary", "wharf", "rocks"];
-function bite(t, kind, c) {
+function bite(t, kind, c, raw) {
   const ev = c.ev, td = tideAt(t);
   let tide = 0.45;
   if (td) {
@@ -1208,6 +1294,7 @@ function bite(t, kind, c) {
     if (w.presTrend != null && w.presTrend < -0.8 && w.presTrend > -4) mult *= 1.05;
     if (w.cloud != null && w.cloud > 70 && sa > 10) mult *= 1.06;
   }
+  if (!raw) mult *= pfac(t);
   return Math.round(clamp(s * mult * 1.02, 0, 1) * 100);
 }
 function series(ymd) {
@@ -1294,7 +1381,7 @@ function picks(sess, c) {
     const acc = { walk: 1, near: 0.93, drive: 0.86, far: 0.6 }[sp.access] || 0.8;
     const sf = saf.lvl === "no" ? 0 : saf.lvl === "caution" ? 0.6 : (saf.lvl === "unknown" && sp.type === "rocks") ? 0.5 : 1;
     const closed = sp.id === "curalo" && state.curalo === "closed";
-    res.push({ sp, play: best.p, saf, score: Math.round(100 * k * (closed ? 0.9 : best.m) * sp.base * acc * sf * (sp.id === "aslings" && state.curalo === "open" ? 1.04 : 1)), tstate: closed ? "no tide (lake closed)" : nearHigh ? "high" : tstate });
+    res.push({ sp, play: best.p, saf, score: Math.round(100 * k * (closed ? 0.9 : best.m) * sp.base * acc * sf * faceF(sp, w) * (sp.id === "aslings" && state.curalo === "open" ? 1.04 : 1)), tstate: closed ? "no tide (lake closed)" : nearHigh ? "high" : tstate });
   }
   return res.sort((a, b) => b.score - a.score);
 }
@@ -1369,6 +1456,10 @@ function tideChart(ymd) {
   // night shading
   if (ev.sunrise) g += `<rect x="${padL}" y="${top - 14}" width="${X(ev.sunrise) - padL}" height="${bot - top + 14}" fill="var(--night)"/>`;
   if (ev.sunset) g += `<rect x="${X(ev.sunset)}" y="${top - 14}" width="${W - padR - X(ev.sunset)}" height="${bot - top + 14}" fill="var(--night)"/>`;
+  // best bite windows
+  for (const w of windows(ymd)) g += `<rect x="${X(w.start)}" y="${top - 4}" width="${Math.max(2, X(w.end) - X(w.start))}" height="${bot - top + 4}" fill="var(--coral)" opacity=".10"/><text x="${(X(w.start) + X(w.end)) / 2}" y="${bot - 4}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--coral)">best</text>`;
+  // sunrise / sunset
+  for (const [t, up] of [[ev.sunrise, 1], [ev.sunset, 0]]) if (t) g += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 4}" y2="${bot}" stroke="#ffb347" stroke-width="1" stroke-dasharray="2 3"/><text x="${clamp(X(t) + (up ? 3 : -3), padL + 2, W - padR - 2)}" y="${top + 8}" text-anchor="${up ? "start" : "end"}" font-size="9" fill="#ffb347">${up ? "↑" : "↓"}${esc(fmtT(t))}</text>`;
   // solunar bands
   for (const s of c.sol) {
     const half = s.kind === "major" ? HR : 30 * MIN, a = Math.max(s0, s.t - half), b = Math.min(s0 + 24 * HR, +s.t + half);
@@ -1476,7 +1567,7 @@ const canLive = (location.protocol === "https:" && !/claude/.test(location.hostn
 function liveData() {
   const p = {};
   for (const [d, x] of Object.entries(state.plan)) if ((x.blocks && x.blocks.length) || (x.added && Object.keys(x.added).length)) p[d] = { blocks: (x.blocks || []).map(b => ({ type: b.type, title: b.title, start: b.start, end: b.end, spot: b.spot || undefined })), added: x.added || {} };
-  return { v: 1, n: state.name, at: Date.now(), p, c: state.liveCatch ? state.catches.map(c => ({ f: c.fish, l: c.len || undefined, k: c.kept ? 1 : 0, t: c.time, s: c.spot, b: c.bait || undefined })) : [] };
+  return { v: 1, n: state.name, at: Date.now(), p, fs: state.fishing ? { s: state.fishing.spot, t: state.fishing.start } : null, c: state.liveCatch ? state.catches.map(c => ({ f: c.fish, l: c.len || undefined, k: c.kept ? 1 : 0, t: c.time, s: c.spot, b: c.bait || undefined })) : [] };
 }
 async function liveGet() {
   if (!canLive) return null;
@@ -1551,6 +1642,272 @@ async function refreshLive() {
   const j = await liveGet();
   if (j && j.plan) { const sh = cleanShared(j.plan); if (sh) { sh.live = true; sh.updated = j.updated; state.shared = sh; } }
   else if (state.shared && state.shared.live) state.shared = null;
+}
+
+// ===================== sessions, learning, analytics, forecast =====================
+const ACC = { walk: 1, near: 0.93, drive: 0.86, far: 0.6 };
+Object.entries(FISHPREF).forEach(([k, v]) => { v.id = k; });
+state.sessions = (store.get("ef_sessions", []) || []).filter(s => s && +s.start && +s.end > +s.start);
+state.fishing = store.get("ef_fishing", null); if (state.fishing && !(+state.fishing.start)) state.fishing = null;
+state.logv = "list"; state.hm = null;
+const fmtDur = ms => { const m = Math.max(0, Math.round(ms / MIN)), h = Math.floor(m / 60); return h ? `${h} h ${m % 60} min` : `${m} min`; };
+const clockDur = ms => { const m = Math.max(0, Math.floor(ms / MIN)); return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); };
+function saveSessions() { store.set("ef_sessions", state.sessions); store.set("ef_fishing", state.fishing); LEARN = null; resetCache(); schedulePush(); }
+function faceF(sp, w) {
+  if (!sp || sp.face == null || !w || w.wind == null || w.dir == null || sp.type === "estuary") return 1;
+  const on = Math.cos((w.dir - sp.face) * Math.PI / 180), k = w.wind;
+  if (sp.type === "wharf") return on > 0.5 && k > 28 ? 0.88 : 1;
+  if (on > 0.5 && k > 18) return k > 30 ? 0.72 : 0.86;
+  if (on < -0.5 && k >= 8 && k <= 28) return 1.04;
+  return 1;
+}
+function tempF(fid, w, sp) {
+  const r = TEMPPREF[fid]; if (!r || !w || w.sst == null) return 1;
+  const t = w.sst + (sp && sp.type === "estuary" ? 2 : 0), d = t < r[0] ? r[0] - t : t > r[1] ? t - r[1] : 0;
+  return d ? 0.82 + 0.18 * Math.exp(-((d / 2.5) ** 2)) : 1;
+}
+function staleSession() {
+  const f = state.fishing; if (!f || Date.now() - f.start < 10 * HR) return;
+  const last = Math.max(f.start, ...state.catches.filter(c => c.time >= f.start).map(c => c.time));
+  state.sessions.push({ id: "s" + f.start, start: f.start, end: Math.min(Date.now(), Math.max(last + 30 * MIN, f.start + HR)), spot: f.spot });
+  state.fishing = null; saveSessions();
+}
+function startFishing(spot) { state.fishing = { start: Date.now(), spot: SPOTBY[spot] ? spot : "snugcove" }; saveSessions(); const y = window.scrollY; render(); window.scrollTo(0, y); toast("Session started. Tap a fish each time you land one."); }
+function stopFishing() {
+  const f = state.fishing; if (!f) return;
+  const end = Date.now(), n = state.catches.filter(c => c.time >= f.start && c.time <= end).length;
+  if (end - f.start >= 5 * MIN) state.sessions.push({ id: "s" + f.start, start: f.start, end, spot: f.spot });
+  state.fishing = null; saveSessions(); const y = window.scrollY; render(); window.scrollTo(0, y);
+  toast(end - f.start >= 5 * MIN ? `Session saved: ${fmtDur(end - f.start)}, ${n} fish` : "Session cancelled (under 5 minutes)");
+}
+// time you spent fishing: recorded sessions, plus an estimate around catches logged outside a session
+function exposure() {
+  const rec = (state.sessions || []).map(s => ({ t0: s.start, t1: s.end, spot: s.spot, rec: true }));
+  if (state.fishing) rec.push({ t0: state.fishing.start, t1: Date.now(), spot: state.fishing.spot, rec: true });
+  const loose = state.catches.filter(c => !rec.some(s => c.time >= s.t0 - 10 * MIN && c.time <= s.t1 + 10 * MIN)).sort((a, b) => a.time - b.time);
+  const groups = []; let cur = null;
+  for (const c of loose) { if (cur && c.time - cur.last < 2 * HR) { cur.last = c.time; cur.cs.push(c); } else { cur = { first: c.time, last: c.time, cs: [c] }; groups.push(cur); } }
+  // catches are often logged in a batch at the end, so assume you fished at least 2 hours, mostly before the first logged fish
+  return rec.concat(groups.map(g => { const m = {}; g.cs.forEach(c => { m[c.spot] = (m[c.spot] || 0) + 1; }); const t1 = g.last + 20 * MIN, t0 = Math.min(g.first - 60 * MIN, t1 - 2 * HR); return { t0, t1, spot: Object.entries(m).sort((a, b) => b[1] - a[1])[0][0], rec: false }; }));
+}
+const bucket = t => { const td = tideAt(t); return todOf(t) + "|" + (td ? (td.rising ? "r" : "f") : "f"); };
+let LEARN = null;
+function learn() {
+  if (LEARN) return LEARN;
+  const cs = state.catches.filter(c => SPOTBY[c.spot]), ex = exposure(), E = {}, C = {}; let et = 0;
+  for (const s of ex) for (let t = s.t0; t < s.t1; t += 15 * MIN) { const k = bucket(new Date(t)); E[k] = (E[k] || 0) + 0.25; et += 0.25; }
+  cs.forEach(c => { const k = bucket(new Date(c.time)); C[k] = (C[k] || 0) + 1; });
+  const N = cs.length;
+  if (N < 5 || et < 2) return (LEARN = { on: false, n: N, hours: et, f: {}, E, C });
+  const r = N / et, K = 3, f = {};
+  for (const k of new Set([...Object.keys(E), ...Object.keys(C)])) f[k] = clamp((((C[k] || 0) + K * r) / ((E[k] || 0) + K)) / r, 0.85, 1.2);
+  return (LEARN = { on: true, n: N, hours: et, f, E, C, r });
+}
+function pfac(t) { const L = learn(); return L.on ? (L.f[bucket(t)] || 1) : 1; }
+function hrsFromHigh(t) { const T = +t; let best = null; for (const x of TIDES) { if (x.type !== "H") continue; const d = (T - x.t) / HR; if (best == null || Math.abs(d) < Math.abs(best)) best = d; } return best != null && Math.abs(best) <= 7 ? best : null; }
+
+// ----- quick log -----
+const QDEF = { wharf: ["trevally", "yakka", "slimy", "squid", "snapper", "sweep", "salmon", "bream"], beach: ["salmon", "whiting", "bream", "tailor", "dusky", "trevally"], estuary: ["bream", "dusky", "whiting", "flounder", "trevally", "luderick"], rocks: ["drummer", "luderick", "salmon", "bream", "trevally", "tailor"] };
+const shortFish = id => FISHBY[id] ? FISHBY[id].name.split(" (")[0].replace("Yellowtail scad", "Yakka").replace("Bluespotted", "Bluespot") : "Fish";
+function quickList(spot) {
+  const sp = SPOTBY[spot], recent = [...new Set(state.catches.slice().sort((a, b) => b.time - a.time).map(c => c.fish))].filter(id => FISHBY[id]).slice(0, 4);
+  return [...new Set([...recent, ...(QDEF[sp ? sp.type : "wharf"] || [])])].slice(0, 8);
+}
+let UNDO = null;
+function snack(msg, label, fn) {
+  const t = $("#toast"); t.innerHTML = `<span>${esc(msg)}</span><button type="button" class="snackbtn" data-undo="1">${esc(label)}</button>`;
+  UNDO = fn; t.classList.add("show", "snack"); clearTimeout(toast.h);
+  toast.h = setTimeout(() => { t.classList.remove("show", "snack"); UNDO = null; }, 5500);
+}
+function quickLog(fid) {
+  if (!FISHBY[fid]) return;
+  const f = state.fishing, c = { id: "c" + Date.now(), fish: fid, len: null, kept: false, time: Date.now(), spot: f ? f.spot : "snugcove", bait: "", notes: "" };
+  c.cond = catchCond(c); state.catches.push(c); saveCatches();
+  try { if (navigator.vibrate) navigator.vibrate(35); } catch (e) {}
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+  snack(`${shortFish(fid)} logged`, "Undo", () => { state.catches = state.catches.filter(x => x.id !== c.id); saveCatches(); const y2 = window.scrollY; render(); window.scrollTo(0, y2); toast("Removed"); });
+}
+function sessionCard() {
+  const f = state.fishing;
+  if (!f) {
+    const last = state.sessions.length ? state.sessions[state.sessions.length - 1].spot : spotRows(new Date())[0].s.id;
+    return `<section class="card sescard"><h3 class="mh2">${MI.clock}Fishing session</h3><p class="small" style="margin:4px 0 8px">Start a session when you start fishing. Log each fish with one tap, and the app works out your catch rate and learns when and where you do best.</p>
+      <div class="row"><select id="ses_spot" class="sp" aria-label="Where are you fishing?">${SPOTS.map(s => `<option value="${s.id}" ${s.id === last ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select><button class="btn" type="button" data-act="sesstart">Start fishing</button></div></section>`;
+  }
+  const n = state.catches.filter(c => c.time >= f.start).length, el = Date.now() - f.start;
+  return `<section class="card sescard on"><div class="row"><h3 class="sp mh2">${MI.clock}Fishing at ${esc(SHORT[f.spot] || spotName(f.spot))}</h3><b class="fn ses-time" style="font-size:28px">${clockDur(el)}</b></div>
+    <div class="small" style="margin:2px 0 8px"><b>${n}</b> fish${el > 20 * MIN ? ` · <b>${(n / (el / HR)).toFixed(1)}</b> per hour` : ""}. Tap a fish each time you land one (saved as released; tap ✎ later to add its size).</div>
+    <div class="qlog">${quickList(f.spot).map(id => `<button type="button" data-qlog="${id}">${fishSvg(FISHBY[id], 44)}<span>${esc(shortFish(id))}</span></button>`).join("")}</div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost sm" type="button" data-act="newcatch">Full catch form</button><button class="btn coral sm" type="button" data-act="sesstop">Stop fishing</button></div></section>`;
+}
+function sesBar() {
+  const f = state.fishing; if (!f || state.shared || isSimple() || state.tab === "log") return "";
+  const n = state.catches.filter(c => c.time >= f.start).length;
+  return `<div class="sesbar"><span class="livedot"></span><span class="sp">Fishing · ${esc(SHORT[f.spot] || spotName(f.spot))} · <b class="ses-time">${clockDur(Date.now() - f.start)}</b> · ${n} fish</span><button class="btn sm" type="button" data-go2="log">Log a fish</button></div>`;
+}
+
+// ----- prediction confidence -----
+function confidence(ymd) {
+  const diff = Math.round((dayStart(ymd) - dayStart(todayYmd)) / 864e5); if (diff < 0) return null;
+  const w = condAt(new Date(dayStart(ymd).valueOf() + 12 * HR)), live = w && w.src === "live", L = learn();
+  const lvl = !live ? "Medium" : diff <= 1 ? "High" : diff <= 3 ? "Fairly high" : "Medium";
+  const why = ["official tide tables", "sun and moon"];
+  why.push(live ? (diff > 3 ? "weather forecast (less certain this far out)" : "live wind, swell and water temperature") : w && w.src === "manual" ? "the conditions you set" : "no weather yet");
+  if (L.on) why.push(`tuned to your ${L.n} catches`);
+  return { lvl, why };
+}
+
+// ----- spot × time heatmap -----
+function spotScoreAt(sp, t) {
+  const d = new Date(t), w = condAt(d), saf = safety(sp, w), sf = saf.lvl === "no" ? 0 : saf.lvl === "caution" ? 0.6 : (saf.lvl === "unknown" && sp.type === "rocks") ? 0.6 : 1;
+  const closed = sp.id === "curalo" && state.curalo === "closed";
+  return { v: Math.round(bite(d, sp.type, ctx(ymdOf(d))) * sp.base * (ACC[sp.access] || 0.8) * sf * faceF(sp, w) * (closed ? 0.9 : 1)), saf };
+}
+const inTripT = t => { const s = hm(TRIP.start, TRIP.arrive).valueOf(), e = hm(TRIP.end, TRIP.leave).valueOf(); return t >= s && t <= e; };
+function heatCard(ymd) {
+  const isT = ymd === todayYmd, N = 24, step = 2 * HR;
+  const t0 = isT ? Math.floor(Date.now() / HR) * HR : dayStart(ymd).valueOf() + 4 * HR;
+  const rows = SPOTS.map(sp => {
+    const cells = [];
+    for (let i = 0; i < N; i++) {
+      const t = t0 + i * step;
+      if (!inTripT(t) && !inTripT(t + HR)) { cells.push(null); continue; }
+      const a = spotScoreAt(sp, t), b = spotScoreAt(sp, t + HR), m = a.v >= b.v ? a : b;
+      cells.push({ t: m === a ? t : t + HR, v: m.v, lvl: m.saf.lvl });
+    }
+    return { sp, cells, max: Math.max(0, ...cells.map(c => c ? c.v : 0)) };
+  }).sort((a, b) => b.max - a.max);
+  const allC = rows.flatMap(r => r.cells.map(c => c && { r, c })).filter(Boolean);
+  if (!allC.length) return "";
+  const top = allC.reduce((a, b) => b.c.v > a.c.v ? b : a);
+  const W = 340, L = 76, cw = (W - L - 4) / N, rh = 20, hd = 30, H = hd + rows.length * rh + 4;
+  const col = v => { const k = clamp((v - 20) / 60, 0, 1); return `hsl(${Math.round(195 - 185 * k)} ${Math.round(45 + 45 * k)}% ${Math.round(24 + 30 * k)}%)`; };
+  let g = "";
+  for (let i = 0; i < N; i++) {
+    const t = t0 + i * step, sa = AST.sunAlt(new Date(t + HR), PLACE.lat, PLACE.lng), x = L + i * cw;
+    g += `<rect x="${x.toFixed(1)}" y="${hd - 8}" width="${(cw + 0.3).toFixed(1)}" height="5" fill="${sa > 0 ? "#ffd36a" : sa > -8 ? "#ff8f6b" : "var(--line)"}"/>`;
+    const lt = new Date(t), newDay = i === 0 || ymdOf(lt) !== ymdOf(new Date(t - step));
+    if (newDay) g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="2" y2="${H - 2}" stroke="var(--line)" stroke-width="1"/><text x="${(x + 2).toFixed(1)}" y="10" font-size="10" font-weight="700" fill="var(--ink)">${i === 0 && isT ? "Now" : esc(lt.toLocaleDateString("en-AU", { timeZone: TZ, weekday: "short" }))}</text>`;
+    else if (i % 3 === 0) g += `<text x="${(x + 1).toFixed(1)}" y="19" font-size="9" fill="var(--mut)">${esc(fmtT(lt).replace(":00", ""))}</text>`;
+  }
+  rows.forEach((r, j) => {
+    const y = hd + j * rh;
+    g += `<text x="${L - 6}" y="${y + rh / 2 + 4}" text-anchor="end" font-size="11" fill="var(--ink)">${esc((SHORT[r.sp.id] || r.sp.name).replace("Quarantine Bay", "Quarantine").replace("Lake Curalo", "Curalo"))}</text>`;
+    r.cells.forEach((c, i) => {
+      const x = L + i * cw;
+      if (!c) { g += `<rect x="${x.toFixed(1)}" y="${y + 1}" width="${(cw - 1).toFixed(1)}" height="${rh - 2}" rx="2" fill="var(--bg3)" opacity=".5"/>`; return; }
+      const sel = state.hm && state.hm.sp === r.sp.id && state.hm.t === c.t, best = top.r === r && top.c === c;
+      g += `<rect data-hm="${r.sp.id}|${c.t}" x="${x.toFixed(1)}" y="${y + 1}" width="${(cw - 1).toFixed(1)}" height="${rh - 2}" rx="2" fill="${c.lvl === "no" ? "#5a1d22" : col(c.v)}" ${sel || best ? `stroke="${sel ? "#fff" : "var(--coral)"}" stroke-width="2"` : ""} style="cursor:pointer"/>`;
+      if (c.lvl === "no") g += `<path d="M${(x + 2).toFixed(1)} ${y + 4}l${(cw - 5).toFixed(1)} ${rh - 8}" stroke="#ff8a8a" stroke-width="1.2" pointer-events="none"/>`;
+    });
+  });
+  const sel = state.hm && rows.find(r => r.sp.id === state.hm.sp), sc = sel && sel.cells.find(c => c && c.t === state.hm.t);
+  const det = sel && sc ? `<div class="hmdet"><b>${esc(sel.sp.name)}</b> · ${esc(dayLabel(ymdOf(new Date(sc.t))))} ${fmtT(new Date(sc.t))}–${fmtT(new Date(sc.t + HR))} · <b>${sc.v}</b>/100${sc.lvl === "no" ? ' · <span class="notok">unsafe</span>' : sc.lvl === "caution" ? " · caution" : ""}
+      <div class="row" style="margin-top:6px;gap:6px;flex-wrap:wrap">${sc.lvl === "no" || state.shared ? "" : `<button class="btn sm" type="button" data-hmadd="${sel.sp.id}|${sc.t}">Add to plan</button>`}<a class="btn ghost sm" href="${dirUrl(sel.sp)}" target="_blank" rel="noopener">Directions</a></div></div>` : "";
+  return `<section class="card"><div class="row"><h3 class="sp">Next 48 hours, every spot</h3></div>
+    <p class="small mut" style="margin:2px 0 8px">Brighter = better bite, worked out from tides, light, moon${state.wx ? ", wind, swell and water temperature" : ""}${learn().on ? " and your own catches" : ""}. Crossed-out cells are unsafe. Top strip: yellow = day, orange = dawn/dusk. Tap a cell for details.</p>
+    <svg class="heat" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bite forecast for each spot over the next 48 hours">${g}</svg>
+    <p class="small" style="margin:8px 0 0">Best: <b>${esc(top.r.sp.name)}</b>, ${esc(dayLabel(ymdOf(new Date(top.c.t))))} around <b>${fmtT(new Date(top.c.t))}</b> (${top.c.v}/100).</p>${det}</section>`;
+}
+
+// ----- weather for a day (chips and plan) -----
+function dayWx(d) {
+  let rain = 0, gust = 0, any = false;
+  for (let h = 6; h <= 21; h += 3) { const w = condAt(new Date(dayStart(d).valueOf() + h * HR)); if (w && w.src === "live") { any = true; if (w.rain != null) rain = Math.max(rain, w.rain); if (w.gust != null) gust = Math.max(gust, w.gust); } }
+  return any ? { rain, gust } : null;
+}
+const wxIcon = d => { const w = dayWx(d); if (!w) return ""; return w.rain >= 60 ? `<em class="wxi" title="Rain likely">${MI.rain}</em>` : w.gust >= 40 ? `<em class="wxi" title="Windy">${MI.wind}</em>` : ""; };
+const wxLine = d => { const w = dayWx(d); if (!w) return ""; const p = []; if (w.rain >= 40) p.push(`rain ${w.rain >= 60 ? "likely" : "possible"} (${Math.round(w.rain)}%)`); if (w.gust >= 35) p.push(`gusts to ${Math.round(w.gust)} km/h`); return p.length ? `<p class="small" style="margin:4px 0 0;color:var(--warn)">Heads up: ${esc(p.join(" · "))}.</p>` : ""; };
+
+// ----- charts -----
+const PAL = ["#ff6b4d", "#19b3a6", "#ffc857", "#6aa8ff", "#c38bff", "#8bd17c", "#ff9fb2", "#b0bec5"];
+function svgBars(vals, labels, o = {}) {
+  const W = 330, H = o.h || 130, pl = 22, pb = 22, pt = 10, n = vals.length, mx = Math.max(1, ...vals), bw = (W - pl - 4) / n;
+  let g = "";
+  if (o.shade) o.shade.forEach(([a, b]) => { g += `<rect x="${(pl + a * bw).toFixed(1)}" y="${pt}" width="${((b - a) * bw).toFixed(1)}" height="${H - pt - pb}" fill="var(--night)"/>`; });
+  for (const k of [0, 0.5, 1]) { const y = H - pb - k * (H - pt - pb); g += `<line x1="${pl}" x2="${W - 4}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl - 4}" y="${y + 4}" text-anchor="end" font-size="9" fill="var(--mut)">${Math.round(k * mx * 10) / 10}</text>`; }
+  if (o.curve) { let d = ""; for (let i = 0; i <= 60; i++) { const x = pl + (i / 60) * n * bw, y = H - pb - (0.15 + 0.7 * o.curve(i / 60)) * (H - pt - pb); d += (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); } g += `<path d="${d}" fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="4 3" opacity=".8"/>`; }
+  const bv = Math.min(bw * 0.7, 26);
+  vals.forEach((v, i) => { const h = (v / mx) * (H - pt - pb), x = pl + i * bw + (bw - bv) / 2; if (v) g += `<rect x="${x.toFixed(1)}" y="${(H - pb - h).toFixed(1)}" width="${bv.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${o.colors ? o.colors[i] : "var(--coral)"}"/>`; if (labels[i]) g += `<text x="${(pl + i * bw + bw / 2).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9" fill="var(--mut)">${esc(labels[i])}</text>`; });
+  if (o.line) { let d = ""; o.line.forEach((v, i) => { if (v == null) return; const x = pl + i * bw + bw / 2, y = H - pb - (v / 100) * (H - pt - pb); d += (d ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="var(--teal)"/>`; }); g = `<path d="${d}" fill="none" stroke="var(--teal)" stroke-width="2"/>` + g; }
+  return `<svg class="statchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || "Chart")}">${g}</svg>`;
+}
+function donut(parts) {
+  const tot = parts.reduce((a, p) => a + p[1], 0); let a0 = -Math.PI / 2, g = "";
+  const R = 52, r = 32, cx = 60, cy = 60;
+  parts.forEach(([, n], i) => {
+    const a1 = a0 + (n / tot) * Math.PI * 2, big = a1 - a0 > Math.PI ? 1 : 0, p = (a, rr) => `${(cx + rr * Math.cos(a)).toFixed(2)} ${(cy + rr * Math.sin(a)).toFixed(2)}`;
+    g += parts.length === 1 ? `<circle cx="${cx}" cy="${cy}" r="${(R + r) / 2}" fill="none" stroke="${PAL[0]}" stroke-width="${R - r}"/>` : `<path d="M${p(a0, R)} A${R} ${R} 0 ${big} 1 ${p(a1, R)} L${p(a1, r)} A${r} ${r} 0 ${big} 0 ${p(a0, r)}Z" fill="${PAL[i % PAL.length]}"/>`;
+    a0 = a1;
+  });
+  return `<div class="donutwrap"><svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Species split">${g}<text x="60" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)">${tot}</text><text x="60" y="74" text-anchor="middle" font-size="10" fill="var(--mut)">fish</text></svg>
+    <div class="legend">${parts.map(([k, n], i) => `<div><i style="background:${PAL[i % PAL.length]}"></i>${esc(k)} <b>${n}</b></div>`).join("")}</div></div>`;
+}
+function rStats(cs) {
+  const own = !state.shared;
+  if (!cs.length) return `<section class="card"><h3>Stats & charts</h3><p class="small mut" style="margin:6px 0 0">Log your first fish, or start a fishing session, and this fills up with charts: catches by day, hour and tide, species, sizes, catch rate, and how well the predictions match your fishing.</p></section>`;
+  const ex = own ? exposure() : [], hours = ex.reduce((a, s) => a + (s.t1 - s.t0) / HR, 0), recH = ex.filter(s => s.rec).reduce((a, s) => a + (s.t1 - s.t0) / HR, 0);
+  const ownCs = own ? cs.filter(c => ex.some(s => c.time >= s.t0 - 10 * MIN && c.time <= s.t1 + 10 * MIN)) : [];
+  const kept = cs.filter(c => c.kept).length, nsp = new Set(cs.map(c => c.fish)).size;
+  const big = cs.filter(c => c.len).sort((a, b) => (estW(b.fish, b.len) || b.len) - (estW(a.fish, a.len) || a.len))[0];
+  const keptW = cs.filter(c => c.kept).reduce((a, c) => a + (estW(c.fish, c.len) || 0), 0);
+  const hr = new Array(24).fill(0); cs.forEach(c => { hr[hourOf(new Date(c.time))]++; });
+  const bestH = hr.indexOf(Math.max(...hr));
+  const tiles = [[cs.length, "fish"], [nsp, "species"], [kept, "kept"], [own && hours ? hours.toFixed(1) + " h" : "–", "fishing"], [own && hours ? (ownCs.length / hours).toFixed(1) : "–", "fish / hour"], [`${fmtT(hm(todayYmd, String(bestH).padStart(2, "0") + ":00")).replace(":00", "")}`, "best hour"], [big ? big.len + " cm" : "–", big ? "biggest " + shortFish(big.fish).toLowerCase() : "biggest"], [keptW ? fmtW(keptW).slice(1) : "–", "kept weight"]];
+  // days vs prediction
+  const days = DAYS.filter(d => d <= TRIP.end && d <= todayYmd), perDay = days.map(d => cs.filter(c => ymdOf(new Date(c.time)) === d).length);
+  // hours
+  const ev = ctx(todayYmd).ev, hf = t => t ? hourOf(t) + new Date(t).getMinutes() / 60 : null, sr = hf(ev.sunrise), ss = hf(ev.sunset);
+  // tide
+  const tb = new Array(13).fill(0); cs.forEach(c => { const h = hrsFromHigh(c.time); if (h != null) tb[clamp(Math.round(h), -6, 6) + 6]++; });
+  // species
+  const spc = {}; cs.forEach(c => { const k = shortFish(c.fish); spc[k] = (spc[k] || 0) + 1; });
+  const sparts = Object.entries(spc).sort((a, b) => b[1] - a[1]); const parts = sparts.slice(0, 7); if (sparts.length > 7) parts.push(["Other", sparts.slice(7).reduce((a, p) => a + p[1], 0)]);
+  // spots with catch rate
+  const spotRowsS = {}; cs.forEach(c => { const k = c.spot; spotRowsS[k] = spotRowsS[k] || { n: 0, h: 0 }; spotRowsS[k].n++; });
+  ex.forEach(s => { spotRowsS[s.spot] = spotRowsS[s.spot] || { n: 0, h: 0 }; spotRowsS[s.spot].h += (s.t1 - s.t0) / HR; });
+  // moon
+  const mo = {}; cs.forEach(c => { const k = AST.phaseName(AST.moonIllum(new Date(c.time)).phase); mo[k] = (mo[k] || 0) + 1; });
+  // sizes vs legal
+  const sz = {}; cs.forEach(c => { if (c.len && FISHBY[c.fish]) (sz[c.fish] = sz[c.fish] || []).push(c.len); });
+  const sizeRows = Object.entries(sz).map(([fid, ls]) => {
+    const f = FISHBY[fid], mx = Math.max(...ls, (f.min || 20) * 1.6), X = v => 8 + (v / mx) * 300;
+    return `<div class="small" style="margin-top:8px"><b>${esc(shortFish(fid))}</b>${f.min ? ` <span class="mut">(min ${f.min} cm)</span>` : ""}</div><svg viewBox="0 0 320 26" class="statchart" style="height:26px"><line x1="8" x2="308" y1="14" y2="14" stroke="var(--line)" stroke-width="2"/>${f.min ? `<line x1="${X(f.min)}" x2="${X(f.min)}" y1="3" y2="25" stroke="var(--warn)" stroke-width="2" stroke-dasharray="3 2"/>` : ""}${ls.map(l => `<circle cx="${X(l).toFixed(1)}" cy="14" r="6" fill="${!f.min || l >= f.min ? "var(--good)" : "var(--bad)"}" opacity=".85"/>`).join("")}<text x="308" y="10" text-anchor="end" font-size="9" fill="var(--mut)">${Math.round(mx)} cm</text></svg>`;
+  }).join("");
+  // model check: raw scores at catch moments vs all the time you fished
+  let check = "";
+  if (own && ownCs.length) {
+    const at = ownCs.filter(c => SPOTBY[c.spot]).map(c => bite(new Date(c.time), SPOTBY[c.spot].type, ctx(ymdOf(new Date(c.time))), true));
+    const pool = []; ex.forEach(s => { const ty = SPOTBY[s.spot] ? SPOTBY[s.spot].type : "wharf"; for (let t = s.t0; t < s.t1; t += 15 * MIN) pool.push(bite(new Date(t), ty, ctx(ymdOf(new Date(t))), true)); });
+    if (at.length && pool.length) {
+      const ma = at.reduce((a, b) => a + b, 0) / at.length, mp = pool.reduce((a, b) => a + b, 0) / pool.length, dlt = ma - mp;
+      const bins = [0, 0, 0, 0, 0, 0]; at.forEach(v => { bins[clamp(Math.floor((v - 30) / 10), 0, 5)]++; });
+      const verdict = at.length < 5 ? "Early days: a few more fish will make this reliable." : dlt >= 6 ? "Fish are biting when the app says they should: the predictions are lining up well." : dlt >= 2 ? "A small edge: fish came slightly more often at the app's better times." : "No clear link yet: keep logging and the app will adjust to how you fish.";
+      check = `<section class="card"><h3>How good are the predictions?</h3>
+        <div class="stats" style="margin-top:8px"><div><b>${Math.round(ma)}</b>score when you caught fish</div><div><b>${Math.round(mp)}</b>average while fishing</div><div><b style="color:${dlt >= 2 ? "var(--good)" : "var(--mut)"}">${dlt >= 0 ? "+" : ""}${Math.round(dlt)}</b>difference</div></div>
+        <p class="small" style="margin:8px 0 0">${esc(verdict)}</p>
+        <div class="small mut" style="margin-top:8px">Bite score at the moment each fish was caught</div>${svgBars(bins, ["<40", "40s", "50s", "60s", "70s", "80+"], { h: 110, label: "Bite score at catch times" })}</section>`;
+    }
+  }
+  // what the app has learned
+  const L = own ? learn() : null;
+  let learned = "";
+  if (L) {
+    const tods = ["dawn", "day", "dusk", "night"], cell = (td, tr) => { const k = td + "|" + tr, f = L.f[k], e = L.E[k] || 0, n = L.C[k] || 0; const v = L.on && f ? f : 1; return `<td style="background:${v > 1.02 ? `rgba(25,179,166,${Math.min(0.75, (v - 1) * 3)})` : v < 0.98 ? `rgba(255,107,77,${Math.min(0.6, (1 - v) * 3)})` : "transparent"}"><b>${L.on && f ? "×" + v.toFixed(2) : "–"}</b><small>${n} fish · ${e.toFixed(1)} h</small></td>`; };
+    learned = `<section class="card"><h3>What the app has learned from you</h3>
+      <p class="small" style="margin:6px 0 8px">${L.on ? `Your catch rate in each slot compared with your average. These multipliers now adjust every prediction (between ×0.85 and ×1.20, so one lucky night can't take over).` : `Once you've logged 5 fish and about 2 hours of fishing (${L.n} fish, ${L.hours.toFixed(1)} h so far), the app starts tuning predictions to when you actually catch fish.`}</p>
+      <table class="learn"><thead><tr><th></th><th>Rising tide</th><th>Falling tide</th></tr></thead><tbody>${tods.map(td => `<tr><th>${td[0].toUpperCase() + td.slice(1)}</th>${cell(td, "r")}${cell(td, "f")}</tr>`).join("")}</tbody></table></section>`;
+  }
+  return `<section class="card"><h3>Trip dashboard</h3><div class="tiles">${tiles.map(([v, l]) => `<div><b>${esc(String(v))}</b><span>${esc(l)}</span></div>`).join("")}</div>
+      ${own && hours ? `<p class="small mut" style="margin:8px 0 0">${recH >= 0.05 ? `${recH.toFixed(1)} h from your fishing sessions` : "No sessions recorded yet"}${hours - recH > 0.05 ? `${recH >= 0.05 ? ", plus " : ": "}${(hours - recH).toFixed(1)} h estimated around catches you logged without one` : ""}.</p>` : ""}</section>
+    ${days.length ? `<section class="card"><h3>Catches each day vs the day's prediction</h3>${svgBars(perDay, days.map(d => String(+d.slice(8))), { line: days.map(d => dayScore(d)), label: "Catches per day with predicted day score" })}<p class="small mut" style="margin:4px 0 0">Bars = fish caught. Teal line = the app's day score (0–100).</p></section>` : ""}
+    <section class="card"><h3>What time you catch fish</h3>${svgBars(hr, hr.map((_, i) => i % 6 === 0 ? (i === 0 ? "12am" : i === 12 ? "12pm" : i < 12 ? i + "am" : (i - 12) + "pm") : ""), { shade: sr != null && ss != null ? [[0, sr], [ss, 24]] : null, label: "Catches by hour" })}<p class="small mut" style="margin:4px 0 0">Shaded = night. Your best hour so far: ${esc(fmtT(hm(todayYmd, String(bestH).padStart(2, "0") + ":00")))}.</p></section>
+    <section class="card"><h3>Catches through the tide</h3>${svgBars(tb, tb.map((_, i) => i === 0 ? "-6h" : i === 3 ? "-3h" : i === 6 ? "High" : i === 9 ? "+3h" : i === 12 ? "+6h" : ""), { curve: x => (Math.cos((x - 0.5) * 2 * Math.PI) + 1) / 2, label: "Catches by hours from high tide" })}<p class="small mut" style="margin:4px 0 0">Hours before (−) and after (+) high tide. Dashed line = the tide's height.</p></section>
+    <section class="card"><h3>Species</h3>${donut(parts)}</section>
+    <section class="card"><h3>Spots</h3>${Object.entries(spotRowsS).filter(([, v]) => v.n || v.h > 0.2).sort((a, b) => b[1].n - a[1].n).map(([k, v]) => `<div class="bagrow"><span>${esc(SPOTBY[k] ? SPOTBY[k].name : k === "merimbula" ? "Merimbula" : "Elsewhere")}</span><b>${v.n} fish${own && v.h > 0.2 ? ` · ${v.h.toFixed(1)} h · ${(v.n / v.h).toFixed(1)}/h` : ""}</b></div>`).join("")}</section>
+    ${sizeRows ? `<section class="card"><h3>Sizes vs legal minimum</h3>${sizeRows}<p class="small mut" style="margin:6px 0 0">Green = legal size, red = under. Dashed line = minimum length.</p></section>` : ""}
+    <section class="card"><h3>Moon phase</h3>${Object.entries(mo).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="row" style="gap:8px;margin:4px 0"><span style="width:118px" class="small">${esc(k)}</span><div class="bar sp"><i style="width:${Math.round(n / cs.length * 100)}%"></i></div><b class="small">${n}</b></div>`).join("")}</section>
+    ${check}${learned}${insights(cs)}${badgesCard(cs)}`;
 }
 
 // ===================== catches added by Claude (inbox.json) =====================
@@ -1670,7 +2027,7 @@ function renderDays() {
   nav.classList.toggle("hide", !(state.tab === "today"));
   nav.innerHTML = DAYS.map(d => {
     const after = d > TRIP.end;
-    return `<button type="button" data-day="${d}" aria-pressed="${d === state.day}" class="${after ? "after" : ""}"><b>${dayLabel(d, { weekday: "short", day: undefined, month: undefined })} ${dayStart(d).toLocaleDateString("en-AU", { timeZone: TZ, day: "numeric" })}</b><small>${d === todayYmd ? "Today" : after ? "After trip" : dayStart(d).toLocaleDateString("en-AU", { timeZone: TZ, month: "short" })}</small><i class="dd s${stars(dayScore(d))}"></i></button>`;
+    return `<button type="button" data-day="${d}" aria-pressed="${d === state.day}" class="${after ? "after" : ""}"><b>${dayLabel(d, { weekday: "short", day: undefined, month: undefined })} ${dayStart(d).toLocaleDateString("en-AU", { timeZone: TZ, day: "numeric" })}</b><small>${d === todayYmd ? "Today" : after ? "After trip" : dayStart(d).toLocaleDateString("en-AU", { timeZone: TZ, month: "short" })}</small><i class="dd s${stars(dayScore(d))}"></i>${wxIcon(d)}</button>`;
   }).join("");
   const sel = nav.querySelector("[aria-pressed=true]"); if (sel) sel.scrollIntoView({ inline: "center", block: "nearest" });
 }
@@ -1693,6 +2050,7 @@ function render() {
   renderDays();
   if (simple) ({ plan: rSimplePlan, log: rSimpleLog }[state.tab] || rSimpleToday)();
   else ({ today: rToday, target: rTarget, plan: rPlan, spots: rSpots, log: rLog, guide: rGuide }[state.tab] || rToday)();
+  if (!simple && state.fishing && state.tab !== "log") main.insertAdjacentHTML("afterbegin", sesBar());
 }
 
 // ===================== motion & atmosphere =====================
@@ -1792,14 +2150,16 @@ function rToday() {
         <h2>${WORD[st]} fishing day</h2>
         ${fishes(st)}
         <div class="small">${(bw => bw ? `${isToday ? "Best still to come" : "Best"}: <b>${fmtT(bw.start)}–${fmtT(bw.end)}</b> (${esc(bw.why.join(", "))})` : isToday && wins.length ? "Today's best bite times are over." : "")(bestWin(ymd))}</div>
+        ${(cf => cf ? `<div class="small mut" style="margin-top:4px">Confidence: <b style="color:var(--ink)">${cf.lvl}</b> · ${esc(cf.why.join(", "))}</div>` : "")(confidence(ymd))}
       </div>
     </div>
     ${notes.map(n => `<p class="small" style="margin:10px 0 0;color:var(--coral);font-weight:600">${esc(n)}</p>`).join("")}
     <svg id="tchart" class="chart" role="img" aria-label="Tide chart with bite times"></svg>
-    <div class="mut small">Shaded = night. Teal bars on top = moon feeding times. Orange strip = bite score through the day.${approx ? " Tides here are estimated from the forecast model." : ""}</div>
+    <div class="mut small">Shaded = night. Pink bands = best bite windows. Dashed orange lines = sunrise and sunset. Teal bars on top = moon feeding times. Orange strip = bite score through the day.${approx ? " Tides here are estimated from the forecast model." : ""}</div>
     <div class="tides">${c.ext.map(e => `<div class="${e.type}"><span class="small mut">${e.type === "H" ? "High" : "Low"}</span><b>${fmtT(e.t)}</b><span class="small">${e.h.toFixed(2)} m</span></div>`).join("") || `<div class="mut small" style="grid-column:1/-1">No tide data for this day. Open the app with signal to load forecast tides.</div>`}</div>
   </section>
   ${nowHtml}
+  ${ymd <= TRIP.end ? heatCard(ymd) : ""}
   <section class="card">
     <h3 style="margin-bottom:8px">Best times today</h3>
     ${wins.length ? wins.map(w => `<div class="win"><div class="t">${fmtT(w.start)}–${fmtT(w.end)}</div><div class="sp small">${esc(w.why.join(" · "))}<div class="bar" style="margin-top:5px"><i style="width:${w.peak}%"></i></div></div></div>`).join("") : `<p class="mut">You're travelling for most of this day.</p>`}
@@ -1958,7 +2318,9 @@ const MI = {
   tide: ic('<path d="M2 12c3-3 6-3 9 0s6 3 11 0M2 18c3-3 6-3 9 0s6 3 11 0M12 3v5M9.5 5.5 12 8l2.5-2.5"/>'),
   sun: ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
   pin: ic('<path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>'),
-  news: ic('<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 16h4"/>')
+  news: ic('<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 16h4"/>'),
+  rain: ic('<path d="M7 15a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 8.5a3.5 3.5 0 0 1 0 7"/><path d="M9 18l-1 2M13 18l-1 2M17 17l-1 2"/>'),
+  wind: ic('<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>')
 };
 const plain = i => i.key ? ({ dawn: "Fishing at dawn", day: "Fishing at high tide", dusk: "Fishing at sunset", night: "Night fishing" }[i.key]) : i.title;
 function simplePlanList(d) {
@@ -1993,6 +2355,12 @@ function simpleNow(who) {
   const cur = items.find(i => i.start <= n && i.end > n), nxt = items.find(i => i.start > n);
   const td = tideAt(new Date()), nx = TIDES.find(x => x.t > n && !x.est);
   const where = i => i.spot && !plain(i).includes(spotName(i.spot)) ? ` at <b>${esc(spotName(i.spot))}</b>` : "";
+  const fs = state.shared ? state.shared.fishing : state.fishing;
+  if (fs) return `<section class="card bestbet"><h3 class="mh">${MI.clock}Right now</h3>
+    <p class="say" style="margin-top:4px">${who ? esc(who) + " is" : "They're"} <b>fishing at ${esc(spotName(fs.spot))}</b> right now (since ${fmtT(new Date(fs.start))}).</p>
+    <a class="maplink" href="${mapsUrl(SPOTBY[fs.spot].maps)}" target="_blank" rel="noopener">${MI.pin}Show on map</a>
+    ${td ? `<div class="line" style="margin-top:8px"><span>The tide is ${td.rising ? "coming in" : "going out"}</span><b>${nx ? (nx.type === "H" ? "High " : "Low ") + fmtT(nx.t) : ""}</b></div>` : ""}
+  </section>`;
   return `<section class="card bestbet"><h3 class="mh">${MI.clock}Right now</h3>
     <p class="say" style="margin-top:4px">${cur ? `${who ? esc(who) + " is" : "Plan:"} ${esc(plain(cur).replace(/^Fishing/, "fishing").replace(/^Night fishing/, "night fishing"))}${where(cur)} until <b>${fmtT(cur.end)}</b>.` : `${who ? esc(who) + " has" : "There's"} nothing planned right now.`}</p>
     ${cur && cur.spot ? `<a class="maplink" href="${mapsUrl(SPOTBY[cur.spot].maps)}" target="_blank" rel="noopener">${MI.pin}Show on map</a>` : ""}
@@ -2053,6 +2421,7 @@ function fishVal(s, pf, sp) {
   if (saf.lvl === "no") return 0;
   if (saf.lvl === "caution") v *= 0.6;
   if (saf.lvl === "unknown" && sp.type === "rocks") v *= 0.5;
+  v *= faceF(sp, w) * tempF(pf.id, w, sp);
   if (w) {
     const wind = w.wind || 0; if (wind > 35) v *= 0.65; else if (wind > 25) v *= 0.85;
     const wv = w.wave != null ? w.wave : w.swell;
@@ -2209,8 +2578,8 @@ function spotRows(t) {
   return SPOTS.map(sp => {
     const p = pk.find(x => x.sp === sp);
     if (p) return { s: sp, sc: p.score, saf: p.saf, play: p.play };
-    const saf = safety(sp, w), acc = { walk: 1, near: 0.93, drive: 0.86, far: 0.6 }[sp.access] || 0.8, sf = saf.lvl === "no" ? 0 : saf.lvl === "caution" ? 0.6 : 1;
-    return { s: sp, sc: Math.round(bite(t, sp.type, c) * 0.6 * sp.base * acc * sf), saf, play: null };
+    const saf = safety(sp, w), acc = ACC[sp.access] || 0.8, sf = saf.lvl === "no" ? 0 : saf.lvl === "caution" ? 0.6 : 1;
+    return { s: sp, sc: Math.round(bite(t, sp.type, c) * 0.6 * sp.base * acc * sf * faceF(sp, w)), saf, play: null };
   }).sort((a, b) => b.sc - a.sc);
 }
 function popHtml(r, best) {
@@ -2220,10 +2589,11 @@ function popHtml(r, best) {
     ${r.play ? `<div class="small" style="margin-top:4px"><b>Try:</b> ${esc(r.play.title)}</div>` : ""}
     ${s.structure ? `<div class="small" style="margin-top:4px"><b>Look for:</b><ul class="tight">${s.structure.slice(0, 3).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
     ${s.getthere ? `<div class="small"><b>Getting there:</b> ${esc(s.getthere)}</div>` : ""}
+    ${SATREAD[s.id] ? `<div class="small mut" style="margin-top:4px">Zoom in for ${SATREAD[s.id].hs.length} hotspots from Claude's satellite read (diamonds).</div>` : ""}
     ${s.approx ? `<div class="small mut">Pin is approximate; directions use the place name.</div>` : ""}
     <div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px"><a class="btn sm" href="${dirUrl(s)}" target="_blank" rel="noopener">Directions</a><a class="btn ghost sm" href="${satUrl(s)}" target="_blank" rel="noopener">Satellite</a><button class="btn ghost sm" type="button" data-spotopen="${s.id}">Details</button></div></div>`;
 }
-let LEAF = null, MAP = null, ME = null, MARK = {};
+let LEAF = null, MAP = null, ME = null, MARK = {}, HSM = {};
 function loadLeaflet() {
   if (window.L && window.L.map) return Promise.resolve(window.L);
   if (LEAF) return LEAF;
@@ -2258,8 +2628,13 @@ async function initMap(rows) {
     const icon = L.divIcon({ className: "", iconSize: null, html: `<div class="pin ${i === 0 ? "best" : ""} ${r.saf.lvl}"><b>${r.sc}</b><span>${esc(SHORT[r.s.id] || r.s.name)}</span></div>` });
     MARK[r.s.id] = L.marker(r.s.ll, { icon, title: r.s.name, riseOnHover: true, zIndexOffset: i === 0 ? 1000 : 0 }).addTo(map).bindPopup(popHtml(r, i === 0), { maxWidth: pw, minWidth: Math.min(200, pw), maxHeight: 250, autoPanPadding: [12, 12] });
   });
+  HSM = {};
+  for (const [id, sr] of Object.entries(SATREAD)) sr.hs.forEach(([la, ln, kind, title, text], i) => {
+    const icon = L.divIcon({ className: "", iconSize: null, html: `<div class="hs k-${kind}"></div>` });
+    HSM[id + "|" + i] = L.marker([la, ln], { icon, title, zIndexOffset: -100 }).addTo(map).bindPopup(`<div class="pop"><b>${esc(title)}</b> <span class="small mut">${esc(SHORT[id] || id)}</span><div class="small" style="margin-top:4px">${esc(text)}</div><div class="small mut" style="margin-top:4px">From Claude's read of the satellite photo.</div><div class="row" style="margin-top:8px"><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&destination=${la},${ln}&travelmode=walking" target="_blank" rel="noopener">Walk here</a></div></div>`, { maxWidth: pw, maxHeight: 220 });
+  });
   map.fitBounds(pts, { padding: [28, 28] });
-  const lab = () => box.classList.toggle("lab", map.getZoom() >= 13);
+  const lab = () => { box.classList.toggle("lab", map.getZoom() >= 13); box.classList.toggle("hsz", map.getZoom() >= 14); };
   map.on("zoomend", lab); lab();
   if (ME) L.circleMarker(ME, { radius: 8, color: "#fff", weight: 3, fillColor: "#2f80ff", fillOpacity: 1 }).addTo(map).bindTooltip("You");
   setTimeout(() => { if (box.isConnected) map.invalidateSize(); }, 450);
@@ -2293,6 +2668,7 @@ function rSpots() {
       <p class="small" style="margin:4px 0 8px">Best ${state.day === todayYmd ? "right now" : "at 6pm"}: <b>${esc(rows[0].s.name)}</b> (${rows[0].sc}/100${rows[0].play ? ", " + esc(rows[0].play.title.toLowerCase()) : ""}). Numbers on the pins are bite scores. Tap a pin for what to look for and directions.</p>
       <div id="satmap" class="satmap"></div>
       <div class="mapchips scroll">${rows.map((r, i) => `<button type="button" data-mapgo="${r.s.id}" class="${i === 0 ? "best" : ""}"><b>${r.sc}</b>${esc(SHORT[r.s.id] || r.s.name)}</button>`).join("")}</div>
+      <div class="hslegend small">${[["reef", "Reef / weed"], ["drop", "Drop-off"], ["gutter", "Gutter"], ["channel", "Channel"], ["flats", "Flats"], ["rocks", "Rocks"], ["wharf", "Wharf"], ["mouth", "Mouth"], ["danger", "Avoid"]].map(([k, l]) => `<span><i class="hsdot k-${k}"></i>${l}</span>`).join("")}</div>
       <details style="margin-top:8px"><summary class="small" style="color:var(--teal);font-weight:600">How to read the satellite photo</summary>${SATTIPS.map(([h, b]) => `<p class="small" style="margin:6px 0 0"><b>${esc(h)}:</b> ${esc(b)}</p>`).join("")}<p class="small mut" style="margin:6px 0 0">The map can't spot fish or read the water for you: use it to find gutters, weed edges and drop-offs, then check them in person.</p></details>
     </section>` +
     list.map(s => {
@@ -2303,6 +2679,7 @@ function rSpots() {
         <p style="margin:0 0 6px"><b>How to fish it:</b> ${esc(s.how)}</p>
         ${s.structure ? `<div style="margin:0 0 6px"><b>Structure to look for:</b><ul class="tight">${s.structure.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
         ${s.getthere ? `<p style="margin:0 0 6px"><b>Getting there:</b> ${esc(s.getthere)}</p>` : ""}
+        ${SATREAD[s.id] ? `<div class="satread"><b>Claude's satellite read</b><p class="small" style="margin:4px 0 6px">${esc(SATREAD[s.id].read)}</p>${SATREAD[s.id].hs.map(([, , kind, title, text], i) => `<div class="hsrow"><span class="hsdot k-${kind}"></span><div class="sp"><b class="small">${esc(title)}</b><div class="small">${esc(text)}</div></div>${canLive ? `<button class="btn ghost sm" type="button" data-hsgo="${s.id}|${i}">Map</button>` : ""}</div>`).join("")}</div>` : ""}
         <div style="margin:6px 0">${s.fish.map(id => `<a class="tag" href="#guide" data-fish="${id}">${esc(FISHBY[id].name)}</a>`).join("")}</div>
         ${s.plays.map(p => `<div class="play"><b>${esc(p.title)}</b><span class="small mut">${p.when.map(x => ({ dawn: "Dawn", dusk: "Dusk", day: "Daytime", night: "Night" }[x])).join(", ")} · ${p.tide === "any" ? "any tide" : p.tide + " tide"}</span><dl class="kv"><dt>Rod</dt><dd>${esc(ROD[p.rod])}</dd><dt>Rig</dt><dd><a href="#guide" data-rig="${p.rig}">${esc(RIGBY[p.rig].name)}</a></dd><dt>Bait</dt><dd>${esc(p.bait)}</dd></dl><span class="small">${esc(p.tip)}</span></div>`).join("")}
         <p class="small" style="margin:6px 0;color:${s.type === "rocks" ? "var(--warn)" : "var(--mut)"}"><b>Safety:</b> ${esc(s.safety)} ${saf.lvl !== "go" ? esc(saf.why) : ""}</p>
@@ -2321,7 +2698,7 @@ const PH = {
   get(id) { return PH.tx("readonly", s => s.get(id)); },
   del(id) { return PH.tx("readwrite", s => s.delete(id)); }
 };
-const saveCatches = () => { if (!store.set("ef_catches", state.catches)) toast("Couldn't save: phone storage is full"); schedulePush(); };
+const saveCatches = () => { if (!store.set("ef_catches", state.catches)) toast("Couldn't save: phone storage is full"); LEARN = null; resetCache(); schedulePush(); };
 function legal(id, len) {
   const f = FISHBY[id]; if (!f || !len) return null;
   if (f.min && len < f.min) return { ok: false, msg: `Under the ${f.min} cm minimum: put it back` };
@@ -2343,8 +2720,11 @@ function rLog() {
   const todayKept = {}; cs.filter(c => c.kept && ymdOf(new Date(c.time)) === todayYmd).forEach(c => { const f = FISHBY[c.fish]; const key = f && f.group ? f.group : c.fish; todayKept[key] = (todayKept[key] || 0) + 1; });
   const d = state.draft || {};
   const nowLocal = hhmm(new Date()), nowDate = todayYmd;
+  const seg = `<div class="seg"><button type="button" data-logv="list" aria-pressed="${state.logv !== "stats"}">Catches</button><button type="button" data-logv="stats" aria-pressed="${state.logv === "stats"}">Stats & charts</button></div>`;
+  if (state.logv === "stats") { main.innerHTML = `<div class="row" style="margin-bottom:10px"><h2 class="sp">Catch log</h2></div>${seg}${rStats(cs)}`; return; }
   main.innerHTML = `
-  <div class="row" style="margin-bottom:10px"><h2 class="sp">Catch log</h2>${ro ? "" : `<button class="btn coral" type="button" data-act="newcatch">${state.logForm ? "Close" : "+ Add catch"}</button>`}</div>
+  <div class="row" style="margin-bottom:10px"><h2 class="sp">Catch log</h2>${ro ? "" : `<button class="btn coral" type="button" data-act="newcatch">${state.logForm ? "Close" : "+ Add catch"}</button>`}</div>${seg}
+  ${ro || state.logForm ? "" : sessionCard()}
   ${state.logForm && !ro ? `<form class="card" id="catchform">${state.editId ? `<h3 style="margin-bottom:6px">Edit catch</h3>` : ""}
     <div class="grid2">
       <div style="grid-column:1/-1"><label for="c_fish">Fish</label><select id="c_fish" name="fish" required><option value="">Choose…</option>${FISH.map(f => `<option value="${f.id}" ${d.fish === f.id ? "selected" : ""}>${esc(f.name)}</option>`).join("")}<option value="other" ${d.fish === "other" ? "selected" : ""}>Other</option></select></div>
@@ -2366,8 +2746,6 @@ function rLog() {
   </section>
   ${Object.keys(todayKept).length ? `<section class="card"><h3>Kept today vs bag limit</h3>${Object.entries(todayKept).map(([k, n]) => { const f = FISHBY[k] || FISH.find(x => x.group === k); const bag = f ? f.bag : 20; return `<div class="bagrow"><span>${esc(f && !FISHBY[k] ? k[0].toUpperCase() + k.slice(1) + " (combined)" : f ? f.name : k)}</span><b class="${n >= bag ? "notok" : "ok"}">${n} of ${bag}</b></div>`; }).join("")}</section>` : ""}
   ${ro ? "" : sizeCard()}
-  ${insights(cs)}
-  ${badgesCard(cs)}
   ${Object.keys(pb).length ? `<section class="card"><h3>Personal bests</h3>${Object.values(pb).map(c => `<div class="bagrow"><span>${esc(FISHBY[c.fish] ? FISHBY[c.fish].name : "Other")}</span><b>${c.len} cm${estW(c.fish, c.len) ? " · " + fmtW(estW(c.fish, c.len)) : ""}</b></div>`).join("")}</section>` : ""}
   <section class="card" id="loglist"><h3>All catches</h3>
     ${cs.length ? cs.map(c => { const f = FISHBY[c.fish], lg = legal(c.fish, c.len); return `<div class="catch"><div class="noimg" data-ph="${c.photo ? c.id : ""}">${f ? fishSvg(f, 56) : ""}</div><div class="sp"><b>${esc(f ? f.name : "Other fish")}</b>${c.len ? ` · ${c.len} cm` : ""}${c.len && estW(c.fish, c.len) ? ` <span class="mut">(${fmtW(estW(c.fish, c.len))})</span>` : ""}<div class="small mut">${esc(new Date(c.time).toLocaleString("en-AU", { timeZone: TZ, weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }))} · ${esc(SPOTBY[c.spot] ? SPOTBY[c.spot].name : c.spot === "merimbula" ? "Merimbula" : "Elsewhere")}</div><div class="small">${c.kept ? "Kept" : "Released"}${c.bait ? " · " + esc(c.bait) : ""}${lg && !lg.ok && c.kept ? ` · <span class="notok">${esc(lg.msg)}</span>` : ""}</div>${condChips(c)}${c.notes ? `<div class="small mut">${esc(c.notes)}</div>` : ""}</div>${ro ? "" : `<span class="row" style="gap:4px;flex:none;align-self:flex-start"><button class="btn ghost sm" type="button" data-editcatch="${c.id}" aria-label="Edit catch">✎</button><button class="btn ghost sm" type="button" data-delcatch="${c.id}" aria-label="Delete catch">✕</button></span>`}</div>`; }).join("") : `<p class="empty">No catches yet. Tap “Add catch” when you land your first fish.</p>`}
@@ -2481,8 +2859,16 @@ function go(tab) { if (location.hash !== "#" + tab) location.hash = tab; else { 
 window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (TABS.includes(t)) { state.tab = t; if (t === "plan") state.planScrolled = false; window.scrollTo(0, 0); render(); animateIn(); } });
 document.addEventListener("click", async e => {
   if (state.menu && !e.target.closest("#viewmenu,#viewbtn")) { state.menu = false; $("#viewmenu").hidden = true; $("#viewbtn").setAttribute("aria-expanded", "false"); }
+  const hmEl = e.target.closest && e.target.closest("[data-hm]");
+  if (hmEl) { const [sp, t] = hmEl.dataset.hm.split("|"); state.hm = state.hm && state.hm.sp === sp && state.hm.t === +t ? null : { sp, t: +t }; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
   const el = e.target.closest("button,a"); if (!el) return;
   const ds = el.dataset;
+  if (ds.undo) { const f = UNDO; UNDO = null; $("#toast").classList.remove("show", "snack"); if (f) f(); return; }
+  if (ds.qlog) { quickLog(ds.qlog); return; }
+  if (ds.go2) { go(ds.go2); return; }
+  if (ds.logv) { state.logv = ds.logv; render(); animateIn(); return; }
+  if (ds.hmadd) { const [sp, t] = ds.hmadd.split("|"), d = new Date(+t), ymd = ymdOf(d), a = hhmm(d), b = hhmm(new Date(+t + 2 * HR)); P(ymd).blocks.push({ id: "h" + Date.now(), type: "fish", title: "Fish " + spotName(sp), start: a, end: endOf(a, b), spot: sp }); savePlan(); el.textContent = "In your plan ✓"; el.disabled = true; toast("Added to your plan for " + dayLabel(ymd)); return; }
+  if (ds.hsgo) { const m = HSM[ds.hsgo], box = document.getElementById("satmap"); if (MAP && m && box) { box.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" }); MAP.setView(m.getLatLng(), 17); setTimeout(() => m.openPopup(), 350); } return; }
   if (ds.day) { state.day = ds.day; render(); animateIn(); return; }
   if (ds.fish) { e.preventDefault(); state.target = ds.fish; if (isSimple()) return; go("target"); return; }
   if (ds.tfish) { state.target = ds.tfish; if (ds.go) go("target"); else { render(); } return; }
@@ -2521,6 +2907,8 @@ document.addEventListener("click", async e => {
   const act = ds.act;
   if (act === "wx") loadWx(true);
   if (act === "locate") locateMe();
+  if (act === "sesstart") { const s = $("#ses_spot"); startFishing(s ? s.value : "snugcove"); }
+  if (act === "sesstop") stopFishing();
   if (act === "closeshare") { state.shared = null; try { history.replaceState(null, "", location.pathname + location.hash); } catch (err) {} if (store.get("ef_simple", null) === null) state.simple = null; render(); }
   if (act === "share") { await shareNow(el); }
   if (act === "golive") await makeLive();
@@ -2635,7 +3023,8 @@ function cleanShared(o) {
     for (const k of ["dawn", "day", "dusk", "night"]) if (a[k]) plan[d].added[k] = { spot: a[k] && SPOTBY[a[k].spot] ? a[k].spot : null };
   }
   const catches = (Array.isArray(o.c) ? o.c : []).slice(0, 300).map((c, i) => ({ id: "sc" + i, fish: FISHBY[c.f] ? c.f : "other", len: +c.l || null, kept: !!c.k, time: +c.t || 0, spot: String(c.s || "other").slice(0, 30), bait: String(c.b || "").slice(0, 60), notes: "", photo: false }));
-  return { n: String(o.n || "").slice(0, 30), at: +o.at || 0, plan, catches };
+  const fishing = o.fs && SPOTBY[o.fs.s] && +o.fs.t && Date.now() - o.fs.t < 12 * HR ? { spot: o.fs.s, start: +o.fs.t } : null;
+  return { n: String(o.n || "").slice(0, 30), at: +o.at || 0, plan, catches, fishing };
 }
 async function shareNow(btn) {
   const name = ($("#sh_name") ? $("#sh_name").value : state.name).trim().slice(0, 30);
@@ -2672,6 +3061,7 @@ document.addEventListener("click", () => setTimeout(dodgeBadges, 400));
 const hot = window.claude && window.claude.hot;
 if (hot) hot.snapshot(() => ({ tab: state.tab, day: state.day, logForm: state.logForm, draft: state.draft, gsec: state.gsec, editId: state.editId }));
 async function start(d) {
+  staleSession();
   try { const q = new URLSearchParams(location.search).get("s"); if (q) state.shared = cleanShared(await unpack(q)); } catch (e) { state.shared = null; toast("That shared link didn't open properly"); }
   if (d && d.day && DAYS.includes(d.day)) state.day = d.day;
   if (d && d.gsec) state.gsec = d.gsec;
@@ -2694,6 +3084,7 @@ async function start(d) {
   setInterval(checkDay, MIN);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; checkDay(); loadWx(false); loadReport(false); if (safeRender.pending && !busyForm()) safeRender(); });
   loadReport(true); importInbox();
+  setInterval(() => { if (!state.fishing) return; document.querySelectorAll(".ses-time").forEach(e => { e.textContent = clockDur(Date.now() - state.fishing.start); }); }, 20000);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") importInbox(); });
 }
 if (hot && hot.ready) hot.ready(start); else start({});
