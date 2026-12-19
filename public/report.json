@@ -1,42 +1,44 @@
 {
-  "updated": "2026-12-19T19:30:00+11:00",
-  "headline": "Water is warming up: whiting and bream are in the beach gutters, salmon are on the bigger beaches, and snapper and flathead are biting outside. Prawns run on dark, falling tides at night.",
-  "water": "Inshore water is about 19–20°C and the backs of the lakes about 24°C. Warmer offshore water is expected to push south before Christmas.",
+  "updated": "2026-12-20T04:52:00+11:00",
+  "headline": "No new reports have come out since 13 December, so this is still the latest available: whiting and bream are in the shallow beach gutters, salmon are on the deeper beaches, and snapper and flathead are biting outside. Prawns have been running in the Merimbula and Pambula lakes on falling tides at night.",
+  "water": "Around 20°C inshore off Tathra (cooler underneath off Merimbula), about 24°C in the backs of the Merimbula and Pambula lakes, up to 27°C in the Bega River, and about 22°C out on the shelf.",
   "sections": [
     {
       "area": "Eden & Twofold Bay",
       "items": [
-        "No Eden-only report this week. The closest reports are from the Haycock reefs just north of Eden, where snapper to about 50 cm and morwong are biting.",
-        "Fishbrain logs at Snug Cove are mostly trevally, salmon and snapper, so berley at the wharf is a solid bet."
+        "Still no Eden-only report. The nearest reef reports are from Long Point and the Haycock reefs just north of Eden, where snapper to about 50 cm and morwong have been biting.",
+        "Fishbrain logs for Twofold Bay (undated) are mostly snapper, silver trevally, salmon and kingfish, so a berley trail off the wharf is a good bet."
       ]
     },
     {
       "area": "Beaches",
       "items": [
-        "Salmon are working the beaches with good gutters (reported at Tathra, Bournda and Dolphin Cove).",
-        "Shallower beaches like Merimbula Main Beach and Pambula Beach have lots of 30 cm whiting and the odd bream on a half tide. Fresh beach worms are the best bait."
+        "Salmon are on the beaches with deeper gutters: Tathra, Bournda, Dolphin Cove and Tura Beach were the picks.",
+        "Merimbula Main Beach and Pambula Beach down to the river mouth have shallower gutters with plenty of 30 cm whiting and the odd bream around half tide. Fresh beach worms work best."
       ]
     },
     {
       "area": "Estuaries",
       "items": [
-        "Merimbula front lake has bream, trevally, blackfish (luderick) and whiting; the top lake has tailor, trevally, a few dusky flathead and the odd mulloway.",
-        "Pambula has plenty of whiting at the entrance on beach worms, and on poppers along the back edges at high tide.",
-        "Prawns are expected on the falling tide into the night in the Merimbula and Pambula lakes."
+        "Merimbula front lake has bream, trevally, blackfish (luderick) and whiting. The top lake has tailor, trevally, dusky flathead of about 45–60 cm and the odd mulloway.",
+        "Pambula has lots of whiting at the entrance on beach worms and on poppers along the back edges at high tide, plus trevally, bream and dusky flathead up the river on the tide changes.",
+        "The Bega River is still closed to the sea and is giving up bream, whiting, the odd trevally and some big dusky flathead.",
+        "Prawns have been caught in the Merimbula and Pambula lakes on the falling tide into the night. General tip: prawns run best on dark nights, and the moon is full around Christmas Eve, so try the darkest hours."
       ]
     },
     {
       "area": "Offshore",
       "items": [
-        "Sand and tiger flathead around 42–45 cm in 35–50 m of water.",
-        "Snapper and morwong on the reefs at Long Point and Haycock. A few kingfish have shown up off Tathra Wharf."
+        "Sand and tiger flathead around 42–45 cm in 35–50 m, best between Bournda Island and the Wallagoot Lake entrance and off Haycock. Expect the odd gurnard or gummy shark.",
+        "Snapper to about 50 cm and morwong on the Long Point and Haycock reefs. A few kingfish were caught off Tathra Wharf in early December.",
+        "Game fishing has been quiet locally, but boats out of Batemans Bay found yellowfin, albacore and mahi mahi, and the warmer water was expected to push down to Merimbula before Christmas."
       ]
     }
   ],
-  "hot": ["whiting", "bream", "salmon", "trevally", "luderick", "snapper", "dusky", "prawns"],
+  "hot": ["whiting", "bream", "salmon", "trevally", "snapper", "dusky", "tailor", "luderick", "morwong", "prawns"],
   "sources": [
     { "name": "Tackle World Merimbula fishing report", "url": "https://tackleworldmerimbula.com.au/fishing-report/", "date": "2026-12-13" },
     { "name": "Merimbula Big Game & Lakes Angling Club report, week 49", "url": "https://www.mbglac.com.au/fishing-report-week-49-december-6th-2026/", "date": "2026-12-07" },
-    { "name": "Fishbrain: Snug Cove (Eden)", "url": "https://fishbrain.com/fishing-waters/XppPYfKU/eden", "date": "" }
+    { "name": "Fishbrain: Twofold Bay", "url": "https://fishbrain.com/fishing-waters/IkXtPvOk/twofold-bay", "date": "" }
   ]
 }
