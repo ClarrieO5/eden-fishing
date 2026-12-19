@@ -4,3 +4,5 @@ Personal fishing planner for Eden (Aslings Beach) and Merimbula, NSW: tides, bit
 
 - `public/` – the app (static files, no build step)
 - `netlify/functions/plan.mjs` – live plan: anyone with the app link can read it; only the phone holding the owner key can change it (stored in Netlify Blobs)
+- `public/report.json` – today's fishing report, rewritten every morning by a scheduled task from local reports (summarised, with sources)
+- `public/vendor/` – Leaflet map library for the satellite spot map (imagery from Esri World Imagery)

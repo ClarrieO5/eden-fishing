@@ -283,16 +283,71 @@ input[type=range]{accent-color:var(--coral);background:none;border:0}
 .simp .hero-card .skywrap{margin-bottom:12px}
 @media (max-width:390px){.brand{font-size:19px;gap:6px}.brand svg{width:22px}.net{padding:6px 9px;font-size:12px}.sunbtn{width:38px;height:38px}}
 
+/* ===== patch 7: Mum mode look, map, report, edit forms ===== */
+.mumpill{display:flex;align-items:center;gap:5px;flex:none;border:2px solid var(--coral);background:transparent;color:var(--coral);border-radius:99px;padding:5px 11px 5px 9px;min-height:38px;font:700 15px/1 Barlow,system-ui,sans-serif;white-space:nowrap}
+.mumpill[aria-pressed=true]{background:var(--coral);color:#fff}
+.mumpill[aria-pressed=true] svg{fill:#fff}
+.viewmenu .vrow .go{font-style:normal;font-size:22px;color:var(--teal);flex:none;width:44px;text-align:center}
+@media (max-width:430px){#nettxt{display:none}.net{padding:0;width:36px;justify-content:center}}
+@media (max-width:400px){.brand .bx{display:none}}
+/* Mum mode: warm, bright, high contrast */
+body.simple:not(.sun){--bg:#fff6ea;--bg2:#ffffff;--bg3:#f6ecdf;--line:#e6d7c3;--ink:#1d1a16;--mut:#5f574c;--teal:#00796b;--coral:#d9441c;--good:#00796b;--warn:#9a5800;--bad:#c4161c;--moonlit:#f2d56b;--moondark:#d9cdbd;--night:rgba(29,26,22,.07);--chip:#fbefe0;color-scheme:light}
+body.simple:not(.sun) .card{box-shadow:0 1px 2px rgba(60,40,10,.06),0 8px 22px rgba(60,40,10,.08)}
+body.simple:not(.sun) .tabs{box-shadow:0 10px 26px rgba(60,40,10,.18)}
+body.simple .simp .card{padding:18px}
+.mh{display:flex;align-items:center;gap:10px;font-size:26px;margin-bottom:8px}
+.mh2{display:flex;align-items:center;gap:8px}
+.mi{width:26px;height:26px;flex:none;color:var(--coral)}
+.mh2 .mi{width:22px;height:22px}
+.mumhi{font:700 18px/1.2 Barlow,system-ui,sans-serif;color:var(--coral);letter-spacing:.02em;text-transform:uppercase}
+.maplink{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:700;font-size:18px;text-decoration:none;border:2px solid var(--teal);border-radius:99px;padding:6px 14px 6px 10px;min-height:44px}
+.maplink .mi{width:20px;height:20px;color:var(--teal)}
+body.simple .tabs a{font-size:16px;font-weight:700}
+/* report */
+.report{border:2px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,var(--teal),var(--coral)) border-box}
+.rp-call{margin:8px 0 0;font-size:17px;line-height:1.4}
+.rp-sec{margin-top:8px}
+.report .tag{cursor:pointer}
+/* map */
+.satmap{height:320px;border-radius:14px;overflow:hidden;background:var(--bg3);position:relative;z-index:0}
+.satmap.fb{height:auto;background:none;overflow:visible}
+.mapnote{position:absolute;left:10px;right:10px;bottom:10px;z-index:500;background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:8px 10px;border-radius:10px}
+.pin{display:inline-flex;align-items:center;gap:5px;transform:translate(-14px,-14px);white-space:nowrap;pointer-events:auto}
+.pin b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0b2430;color:#fff;border:2px solid #fff;font:700 14px/1 Barlow,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.pin.go b{background:#0a7d70}.pin.caution b{background:#b86e00}.pin.no b{background:#b3171c}
+.pin.best b{width:38px;height:38px;font-size:16px;background:#ff6b4d;border-color:#fff;box-shadow:0 0 0 4px rgba(255,107,77,.45),0 2px 10px rgba(0,0,0,.5)}
+.pin.best{transform:translate(-18px,-18px)}
+.pin span{display:none;background:rgba(0,0,0,.6);color:#fff;font:600 12px/1 Barlow,system-ui,sans-serif;padding:4px 7px;border-radius:99px}
+.satmap.lab .pin span,.pin.best span{display:inline-block}
+.leaflet-container{font:14px/1.4 Barlow,system-ui,sans-serif}
+.leaflet-popup-content{margin:12px 14px;color:#0b2430}
+.leaflet-popup-content .small{font-size:13px}
+.leaflet-popup-content .mut{color:#3e5b64}
+.leaflet-popup-content a.btn{color:#fff;text-decoration:none}
+.leaflet-popup-content a.btn.ghost,.leaflet-popup-content button.btn.ghost{color:#067a6e;border-color:#c9d9dd}
+.leaflet-popup-content ul.tight{margin:2px 0 4px;padding-left:18px}
+.mrank{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--bg3);font-weight:700;flex:none}
+.mrank.best{background:var(--coral);color:#fff}
+/* edit forms */
+.editf{margin:4px 0 10px;padding:12px;border-radius:14px;background:var(--bg3);border:1px solid var(--line)}
+.mapnote{top:10px;bottom:auto;left:52px}
+.mapchips{display:flex;gap:6px;margin-top:8px;padding-bottom:2px}
+.mapchips button{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--chip);border-radius:99px;padding:4px 12px 4px 4px;min-height:40px;font-weight:600;font-size:14px}
+.mapchips button b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--bg3);font-size:13px}
+.mapchips button.best b{background:var(--coral);color:#fff}
+
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M3 20c4-4 8-4 12 0s8 4 14 0" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round"/><path d="M8 13c3-4 9-5 13-1l4-3v8l-4-3c-4 4-10 3-13-1z" fill="var(--coral)"/></svg><span>Eden Fishing</span></div>
+  <div class="brand"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M3 20c4-4 8-4 12 0s8 4 14 0" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round"/><path d="M8 13c3-4 9-5 13-1l4-3v8l-4-3c-4 4-10 3-13-1z" fill="var(--coral)"/></svg><span>Eden<span class="bx"> Fishing</span></span></div>
   <button id="netbtn" class="net" type="button" aria-label="Weather status"><i></i><span id="nettxt">Offline</span></button>
+  <button id="mumbtn" class="mumpill" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Mum mode</span></button>
   <button id="viewbtn" class="sunbtn" type="button" aria-label="Mum mode and display options" aria-expanded="false" aria-controls="viewmenu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
 </header>
 <div id="viewmenu" class="viewmenu" hidden>
   <button type="button" id="simplebtn" class="vrow" role="switch" aria-checked="false"><span><b>Mum mode</b><small>Big text and just the essentials, so family can see where you are</small></span><i class="sw"></i></button>
+  <button type="button" id="wxbtn" class="vrow"><span><b>Update weather</b><small id="wxsub">Live wind, swell and rain</small></span><i class="go">↻</i></button>
   <button type="button" id="sunbtn" class="vrow" role="switch" aria-checked="false"><span><b>Sun mode</b><small>Bright screen for reading in full sun</small></span><i class="sw"></i></button>
 </div>
 <div id="sharebar" class="sharebar" hidden></div>
@@ -307,6 +362,7 @@ input[type=range]{accent-color:var(--coral);background:none;border:0}
   <a href="#guide" data-tab="guide" class="adv"><svg viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4zM20 4h-6a3 3 0 0 0-1 .2M20 4v13.5h-6.5A2.5 2.5 0 0 0 11 20"/></svg><span>Guide</span></a>
 </nav>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="report-seed">{"updated":"2026-12-20T03:00:00+11:00","headline":"Water is warming up: whiting and bream are in the beach gutters, salmon are on the bigger beaches, and snapper and flathead are biting outside. Prawns run on dark, falling tides at night.","water":"Inshore water is about 19–20°C and the backs of the lakes about 24°C. Warmer offshore water is expected to push south before Christmas.","sections":[{"area":"Eden & Twofold Bay","items":["No Eden-only report this week. The closest reports are from the Haycock reefs just north of Eden, where snapper to about 50 cm and morwong are biting.","Fishbrain logs at Snug Cove are mostly trevally, salmon and snapper, so berley at the wharf is a solid bet."]},{"area":"Beaches","items":["Salmon are working the beaches with good gutters (reported at Tathra, Bournda and Dolphin Cove).","Shallower beaches like Merimbula Main Beach and Pambula Beach have lots of 30 cm whiting and the odd bream on a half tide. Fresh beach worms are the best bait."]},{"area":"Estuaries","items":["Merimbula front lake has bream, trevally, blackfish (luderick) and whiting; the top lake has tailor, trevally, a few dusky flathead and the odd mulloway.","Pambula has plenty of whiting at the entrance on beach worms, and on poppers along the back edges at high tide.","Prawns are expected on the falling tide into the night in the Merimbula and Pambula lakes."]},{"area":"Offshore","items":["Sand and tiger flathead around 42–45 cm in 35–50 m of water.","Snapper and morwong on the reefs at Long Point and Haycock. A few kingfish have shown up off Tathra Wharf."]}],"hot":["whiting","bream","salmon","trevally","luderick","snapper","dusky","prawns"],"sources":[{"name":"Tackle World Merimbula fishing report","url":"https://tackleworldmerimbula.com.au/fishing-report/","date":"2026-12-13"},{"name":"Merimbula Big Game & Lakes Angling Club report, week 49","url":"https://www.mbglac.com.au/fishing-report-week-49-december-6th-2026/","date":"2026-12-07"},{"name":"Fishbrain: Snug Cove (Eden)","url":"https://fishbrain.com/fishing-waters/XppPYfKU/eden","date":""}]}</script>
 <script>
 // ===== Data for the Eden + Merimbula fishing app =====
 // Tide predictions: Bureau of Meteorology, Eden (Twofold Bay), times in AEDT (UTC+11), heights in metres above chart datum.
@@ -775,12 +831,59 @@ const BADGES = [
 // ===== Size → weight estimates =====
 // weight (g) ≈ a × length(cm)^3, fitted to typical weights at common sizes for each fish. Rough guide only (±20%).
 // [a, longest length on the slider in cm]. Squid uses mantle (body) length.
+// Length (total length, cm) to weight (g): W = a * L^b.
+// "dpi": fitted to the NSW DPI "weigh your fish with a ruler" tables (fork length converted to total length).
+// "rough": general estimate for the species shape; treat as a ballpark only.
 const LW = {
-  salmon: [0.0141, 80], tailor: [0.0109, 80], bream: [0.0185, 50], tarwhine: [0.019, 40], whiting: [0.0093, 45],
-  dusky: [0.0072, 100], bluespot: [0.0068, 60], snapper: [0.0195, 90], mulloway: [0.0102, 150], kingfish: [0.0109, 150],
-  trevally: [0.0148, 70], luderick: [0.0167, 55], drummer: [0.0219, 70], bonito: [0.0144, 80], yakka: [0.0096, 40],
-  slimy: [0.0111, 45], leatherjacket: [0.013, 50], squid: [0.032, 45], flounder: [0.011, 45], morwong: [0.0188, 60]
+  bream: [0.017351, 3.007, 50, "dpi"], kingfish: [0.0091301, 2.993, 150, "dpi"], snapper: [0.037801, 2.763, 90, "dpi"],
+  mulloway: [0.014056, 2.933, 150, "dpi"], dusky: [0.0026125, 3.237, 100, "dpi"], whiting: [0.0048129, 3.077, 45, "dpi"],
+  tailor: [0.0038953, 3.22, 80, "dpi"], tarwhine: [0.017351, 3.007, 40, "rough"],
+  salmon: [0.0128, 3.0, 80, "rough"], bluespot: [0.0045, 3.12, 60, "rough"], trevally: [0.0155, 3.0, 70, "rough"],
+  luderick: [0.0163, 3.0, 55, "rough"], drummer: [0.0203, 3.0, 70, "rough"], bonito: [0.0144, 3.0, 80, "rough"],
+  yakka: [0.0125, 3.0, 40, "rough"], slimy: [0.0102, 3.0, 45, "rough"], leatherjacket: [0.0148, 3.0, 50, "rough"],
+  squid: [0.06, 2.85, 45, "rough"], flounder: [0.013, 3.0, 45, "rough"], morwong: [0.0172, 3.0, 60, "rough"]
 };
+
+
+// ===== Map pins, structure to look for and how to get there =====
+// ll: [lat, lng]. approx: the pin is placed by eye, so directions use the place name instead.
+const SPOTGEO = {
+  aslings: { ll: [-37.0565, 149.9135], mode: "walking",
+    structure: ["Gutters: darker, smooth water between the white lines of waves breaking on sand banks.", "Rips: narrow dark lanes where waves don't break, often carrying foam or sand out to sea. Fish their edges; never swim in them.", "Where sand meets rock at the south end near the rock pool (bream).", "The Lake Curalo mouth at the north end when it's open and flowing out."],
+    getthere: "You're staying here. Paths run down from Aslings Beach Rd. The south end (rock pool, Hosies Rd) suits bream; the north end near the lake mouth suits salmon." },
+  curalo: { ll: [-37.0500, 149.9085], mode: "walking",
+    structure: ["Drop-offs where pale sand flats meet darker deep water (flathead wait on the edge).", "Weed beds: dark patches in the shallows (bream, whiting).", "The channel and mouth when the entrance is open.", "Boardwalk pylons and fallen timber for bream."],
+    getthere: "Walk to the north end of Aslings Beach. The 6 km boardwalk loop also has entries at Eden Sportsground on Barclay St, on Lakeside Drive, and opposite Eden Gateway Holiday Park on the highway." },
+  snugcove: { ll: [-37.0713, 149.9078], mode: "driving",
+    structure: ["Wharf pylons and shade lines (trevally, bream, yakkas).", "The edge of the wharf lights at night (squid).", "Deeper water off the end of the main wharf and breakwall (snapper, salmon).", "Weed and rubble along the edges of the cove."],
+    getthere: "Drive or walk down through town to the wharf at Snug Cove (about 5 min drive or 30 min walk). Park near the wharf and keep clear of working boats." },
+  cocora: { ll: [-37.0772, 149.9038], approx: true, mode: "driving",
+    structure: ["Pale sand next to dark weed: fish the sand right on the weed edge.", "The rocky ends of the beach (bream, trevally).", "The gentle drop-off into the bay."],
+    getthere: "Off Ida Rodd Drive, just south of the wharf. Free parking, toilets and a playground. The 1.8 km Bundian Way Story Trail links Cocora Beach to Quarantine Bay." },
+  quarantine: { ll: [-37.0779, 149.8845], mode: "driving",
+    structure: ["Jetty pylons and the boat-ramp drop-off.", "Weed beds (squid hide here).", "Sand patches between the weed (flathead, whiting)."],
+    getthere: "Drive south on the Princes Hwy about 3 km from Eden and turn left onto Quarantine Bay Rd. There's a jetty and fish-cleaning tables at the boat ramp." },
+  kiah: { ll: [-37.1045, 149.8930], approx: true, mode: "driving",
+    structure: ["The channel edge where the sand bar drops into deeper river water.", "Sand flats with nipper holes at low tide.", "Snags and rock bars upstream for bream."],
+    getthere: "Drive south on the Princes Hwy to Boydtown. Boydtown Beach runs south from the Nullica River mouth toward the Towamba (Kiah) inlet: check the walk on the satellite view first. You can also reach the river upstream at the Kiah bridge on the highway." },
+  northhead: { ll: [-37.0430, 149.9245], approx: true, mode: "walking",
+    structure: ["White water washing against the ledges (drummer, luderick).", "Deeper water off the points (salmon, tailor).", "Kelp and cunjevoi edges along the rocks."],
+    getthere: "The rocks past the north end of Aslings Beach, beyond the Lake Curalo entrance. Only cross the entrance at low tide when it's closed or ankle deep. The road in through the national park is 4WD only." },
+  longbeach: { ll: [-36.9985, 149.9265], approx: true, mode: "driving",
+    structure: ["Walk the beach and fish the deepest gutters and the edges of rips.", "The rocky points at each end (Haycock Point to the north, Lennards Island to the south)."],
+    getthere: "Drive north about 6 km on the Princes Hwy, turn right at Haycock Rd, go about 1 km, then turn right onto Pinnacles Rd to the car park. The track down to the beach is about 700 m return, with steps." },
+  boydstower: { ll: [-37.1027, 149.9530], mode: "driving",
+    structure: ["Deep water right against the ledges.", "Current lines and foam slicks where kingfish and bonito hunt.", "Bait schools (dark clouds in the water) and diving birds."],
+    getthere: "Drive south about 18 km on the Princes Hwy, turn left onto Edrom Rd for about 15 km, then right onto Boyds Tower Rd for 1.5 km. $8 park fee per car; fishing is allowed with a licence." }
+};
+const SATTIPS = [
+  ["Deep water", "Darker blue or green water means deeper water. On beaches, a dark strip between pale sand banks is a gutter."],
+  ["Rips", "A gap in the breaking waves with darker water running out to sea. Fish the edges; never swim in one."],
+  ["Weed & reef", "Brown or black blotches in clear shallow water are weed beds or reef. Fish the sand right beside them."],
+  ["Sand flats", "Pale, light areas in the estuary are shallow sand flats: good for nippers at low tide and whiting as the tide rises."],
+  ["Drop-offs", "A sharp line where pale water turns dark is a drop-off. Flathead and bream sit along it."],
+  ["Heads up", "Satellite photos can be months or years old and sand banks move, so walk the beach at low tide to check what's there now."]
+];
 
 </script>
 <script>
@@ -906,12 +1009,13 @@ const arrow = deg => `<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true">
 const TIDES = TIDES_RAW.map(([s, type, h, est]) => ({ t: new Date(s + ":00+11:00"), type, h, est: !!est }));
 const FISHBY = Object.fromEntries(FISH.map(f => [f.id, f]));
 const RIGBY = Object.fromEntries(RIGS.map(r => [r.id, r]));
+SPOTS.forEach(s => Object.assign(s, SPOTGEO[s.id] || {}));
 const SPOTBY = Object.fromEntries(SPOTS.map(s => [s.id, s]));
 const DAYS = []; for (let d = TRIP.start; d <= "2026-12-31"; d = addDays(d, 1)) DAYS.push(d);
 const ROD = { surf: "10'6\" surf rod + Nasci 5000", light: "7ft Sienna + 4000 reel" };
 
 // ===================== state =====================
-const todayYmd = ymdOf(new Date());
+let todayYmd = ymdOf(new Date());
 const state = {
   tab: "today",
   day: DAYS.includes(todayYmd) ? todayYmd : (todayYmd < TRIP.start ? TRIP.start : TRIP.end),
@@ -928,7 +1032,8 @@ const state = {
   simple: store.get("ef_simple", null), shared: null, name: store.get("ef_name", ""), target: "salmon", menu: false,
   ownerKey: store.get("ef_key", null), liveCatch: store.get("ef_livecatch", true), liveOff: store.get("ef_liveoff", false),
   live: { status: "idle", at: null, claimed: null },
-  curalo: store.get("ef_curalo", "unsure"), planScrolled: false, sizeFish: "salmon", sizeLen: null
+  curalo: store.get("ef_curalo", "unsure"), planScrolled: false, sizeFish: "salmon", sizeLen: null,
+  editBlock: null, editId: null, report: null
 };
 if (!state.plan) {
   state.plan = {};
@@ -1010,7 +1115,7 @@ async function loadWx(force) {
   if (ma.status === "fulfilled") put(ma.value, [["wave_height", "wave"], ["wave_period", "period"], ["swell_wave_height", "swell"], ["swell_wave_direction", "sdir"], ["swell_wave_period", "speriod"], ["sea_surface_temperature", "sst"], ["sea_level_height_msl", "sl"]]);
   state.wx = { at: Date.now(), hours, partial: fa.status !== "fulfilled" || ma.status !== "fulfilled" };
   store.set("ef_wx", state.wx);
-  resetCache(); netStatus(); render();
+  resetCache(); netStatus(); safeRender();
   if (force) toast("Weather updated");
 }
 const MAN = { swell: { flat: 0.3, small: 0.8, medium: 1.4, big: 2.4, huge: 3.6 }, wind: { light: 8, moderate: 20, strong: 32, gale: 46 } };
@@ -1128,6 +1233,9 @@ function windows(ymd) {
   if (cur) out.push(cur);
   out.forEach(w => {
     w.end = new Date(w.end.valueOf() + 15 * MIN);
+    if (w.end - w.start < HR) { const m0 = w.pt.valueOf(); w.start = new Date(m0 - 30 * MIN); w.end = new Date(m0 + 30 * MIN); }
+    if (ymd === TRIP.start && w.start < hm(ymd, "17:30")) w.start = hm(ymd, "17:30");
+    if (ymd === TRIP.end && w.end > hm(ymd, "12:00")) w.end = hm(ymd, "12:00");
     const why = [], ev = c.ev, td = tideAt(w.pt), nh = hrsToHigh(w.pt);
     if (ev.sunrise && Math.abs(w.pt - ev.sunrise) < 100 * MIN) why.push("first light");
     if (ev.sunset && Math.abs(w.pt - ev.sunset) < 110 * MIN) why.push("last light");
@@ -1137,6 +1245,7 @@ function windows(ymd) {
   });
   return out.sort((a, b) => b.peak - a.peak).slice(0, 3).sort((a, b) => a.start - b.start);
 }
+function bestWin(ymd) { return windows(ymd).filter(w => ymd !== todayYmd || w.end.valueOf() > Date.now()).sort((a, b) => b.peak - a.peak)[0] || null; }
 function sessions(ymd) {
   const c = ctx(ymd), ev = c.ev, out = [];
   const mk = (key, label, start, end, when) => ({ key, label, start, end, when, mid: new Date((start.valueOf() + end.valueOf()) / 2) });
@@ -1434,6 +1543,88 @@ async function refreshLive() {
   else if (state.shared && state.shared.live) state.shared = null;
 }
 
+// ===================== safe background refresh =====================
+function busyForm() {
+  if (state.logForm && state.tab === "log") return true;
+  if (state.editBlock && state.tab === "plan") return true;
+  const a = document.activeElement;
+  return !!(a && a.closest && a.closest("form") && a.closest("main"));
+}
+function safeRender() { if (busyForm()) { safeRender.pending = true; return; } safeRender.pending = false; const y = window.scrollY; render(); window.scrollTo(0, y); }
+
+// ===================== daily fishing report =====================
+const REPORT_SEED = (() => { try { return cleanReport(JSON.parse(document.getElementById("report-seed").textContent)); } catch (e) { return null; } })();
+function cleanReport(r) {
+  if (!r || typeof r !== "object" || !r.updated || isNaN(Date.parse(r.updated))) return null;
+  const str = (x, n) => String(x == null ? "" : x).slice(0, n);
+  return {
+    updated: str(r.updated, 40), headline: str(r.headline, 400), water: str(r.water, 300),
+    sections: (Array.isArray(r.sections) ? r.sections : []).slice(0, 6).map(s => ({ area: str(s && s.area, 40), items: (s && Array.isArray(s.items) ? s.items : []).slice(0, 5).map(x => str(x, 320)) })).filter(s => s.area && s.items.length),
+    hot: (Array.isArray(r.hot) ? r.hot : []).filter(id => FISHBY[id] || BAITBY[id]).slice(0, 10),
+    sources: (Array.isArray(r.sources) ? r.sources : []).slice(0, 6).map(s => ({ name: str(s && s.name, 90), url: /^https:\/\//.test(s && s.url) ? str(s.url, 300) : "", date: /^\d{4}-\d\d-\d\d$/.test(s && s.date) ? s.date : "" })).filter(s => s.name)
+  };
+}
+const newerReport = (a, b) => !!a && (!b || Date.parse(a.updated) > Date.parse(b.updated));
+state.report = (() => { const c = cleanReport(store.get("ef_report", null)); return newerReport(c, REPORT_SEED) ? c : REPORT_SEED; })();
+async function loadReport(force) {
+  if (!canLive || !navigator.onLine) return;
+  if (!force && Date.now() - (loadReport.at || 0) < 20 * MIN) return;
+  loadReport.at = Date.now();
+  try {
+    const r = await fetch("report.json", { cache: "no-store" }); if (!r.ok) return;
+    const j = cleanReport(await r.json());
+    if (newerReport(j, state.report)) { state.report = j; store.set("ef_report", j); if (state.tab === "today" && !isSimple() && state.day === todayYmd) safeRender(); }
+  } catch (e) {}
+}
+function bestBet(ymd) {
+  const cands = [...new Set([...(state.report ? state.report.hot : []), "salmon", "whiting", "bream", "dusky", "tailor", "trevally", "squid", "mulloway"])].filter(id => FISHPREF[id] && FISHBY[id]);
+  const n = Date.now(); let best = null;
+  for (const ses of sessions(ymd)) {
+    if (ses.end.valueOf() < n + 30 * MIN) continue;
+    for (const fid of cands) for (const sp of fishSpots(fid)) {
+      const saf = safety(sp, condAt(ses.mid)); if (saf.lvl === "no") continue;
+      const ch = sessChance(fid, sp, ses) * (saf.lvl === "caution" ? 0.75 : 1);
+      if (!best || ch > best.ch) best = { fid, sp, ses, ch };
+    }
+  }
+  return best;
+}
+const ago = ms => { const h = ms / HR; if (h < 1) return "just now"; if (h < 24) return Math.round(h) + " h ago"; const d = Math.round(h / 24); return d === 1 ? "yesterday" : d + " days ago"; };
+function nowTxt(w) {
+  if (!w || w.src !== "live") return "";
+  const p = [];
+  if (w.wind != null) p.push(`wind ${Math.round(w.wind)} km/h ${dirTxt(w.dir)}`.trim());
+  if (w.wave != null) p.push(`waves ${w.wave.toFixed(1)} m`);
+  if (w.sst != null) p.push(`water ${Math.round(w.sst)}°C`);
+  return p.length ? "Now: " + esc(p.join(", ")) + "." : "";
+}
+function rReport() {
+  const r = state.report, after = todayYmd > TRIP.end;
+  let call = "";
+  if (!after) {
+    let ymd = todayYmd, b = bestBet(ymd), when = "Today";
+    if (!b && addDays(todayYmd, 1) <= TRIP.end) { ymd = addDays(todayYmd, 1); b = bestBet(ymd); when = "Tomorrow"; }
+    const w = windows(todayYmd).find(x => x.end.valueOf() > Date.now()), now = condAt(new Date());
+    call = b ? `<p class="rp-call"><b>${when}'s best bet:</b> ${esc(FISHBY[b.fid].name.split(" (")[0].toLowerCase())} at <b>${esc(b.sp.name)}</b>, ${esc(b.ses.label.toLowerCase())} ${b.ses.start.valueOf() <= Date.now() ? `(on now, until ${fmtT(b.ses.end)})` : `${fmtT(b.ses.start)}–${fmtT(b.ses.end)}`} <span class="pc" style="display:inline">${pct(b.ch)} chance</span></p>` : "";
+    call += `<p class="small" style="margin:6px 0 0">${w ? `Bite peaks <b>${fmtT(w.start)}–${fmtT(w.end)}</b> (${esc(w.why.join(", "))}). ` : ""}${nowTxt(now)}</p>`;
+  }
+  if (!r && !call) return "";
+  const age = r ? Date.now() - Date.parse(r.updated) : 0;
+  const chip = id => { const x = FISHBY[id] || BAITBY[id]; return `<button type="button" class="tag" data-tfish="${id}" data-go="target">${esc(x.name.split(" (")[0])}</button>`; };
+  return `<section class="card report">
+    <div class="row"><h3 class="sp mh2">${MI.news}Today's fishing report</h3>${r ? `<span class="small mut">${esc(ago(age))}</span>` : ""}</div>
+    ${call}
+    ${r ? `<p style="margin:10px 0 0">${esc(r.headline)}</p>
+    ${r.hot.length ? `<div style="margin-top:8px"><span class="small mut">Reported biting nearby: </span>${r.hot.map(chip).join("")}</div>` : ""}
+    ${age > 3 * 864e5 ? `<p class="small" style="color:var(--warn);margin:6px 0 0">The local report is ${esc(ago(age))}. The best bet above is worked out live from today's tides, light and weather.</p>` : ""}
+    <details style="margin-top:6px"><summary class="small" style="color:var(--teal);font-weight:600">Full local report</summary>
+      ${r.sections.map(s => `<div class="rp-sec"><b>${esc(s.area)}</b><ul class="tight">${s.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}
+      ${r.water ? `<p class="small" style="margin:6px 0"><b>Water:</b> ${esc(r.water)}</p>` : ""}
+      <p class="small mut" style="margin:6px 0 0">Summarised in our own words from local reports. Updated every morning. Sources: ${r.sources.map(s => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>${s.date ? " (" + esc(dayLabel(s.date, { weekday: undefined })) + ")" : ""}` : esc(s.name)).join(" · ")}</p>
+    </details>` : ""}
+  </section>`;
+}
+
 // ===================== render: shell =====================
 function netStatus(txt) {
   const b = $("#netbtn"), t = $("#nettxt");
@@ -1443,6 +1634,8 @@ function netStatus(txt) {
   if (age != null && age < 3 * HR) { b.classList.add("on"); t.textContent = "Weather " + fmtT(new Date(state.wx.at)); }
   else if (age != null) { b.classList.add("old"); t.textContent = navigator.onLine ? "Tap to update" : "Saved weather"; }
   else t.textContent = navigator.onLine ? "Get weather" : "Offline";
+  const sub = $("#wxsub"); if (sub) sub.textContent = state.wx ? "Last updated " + new Date(state.wx.at).toLocaleString("en-AU", { timeZone: TZ, weekday: "short", hour: "numeric", minute: "2-digit" }) : "Live wind, swell and rain";
+  $("#netbtn").setAttribute("aria-label", "Weather: " + t.textContent + ". Tap to update.");
 }
 function renderDays() {
   const nav = $("#days");
@@ -1458,7 +1651,8 @@ function render() {
   if (simple && ["target", "spots", "guide"].includes(state.tab)) state.tab = "today";
   document.body.classList.toggle("sun", state.sun);
   document.body.classList.toggle("simple", simple);
-  document.querySelector('meta[name="theme-color"]').content = state.sun ? "#ffffff" : "#0b2430";
+  document.querySelector('meta[name="theme-color"]').content = state.sun ? "#ffffff" : simple ? "#fff6ea" : "#0b2430";
+  $("#mumbtn").setAttribute("aria-pressed", simple); $("#mumbtn").title = simple ? "Mum mode is on: tap for the full app" : "Turn on Mum mode";
   document.querySelectorAll("#tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.tab === state.tab ? "page" : "false"));
   $("#simplebtn").setAttribute("aria-checked", simple);
   $("#sunbtn").setAttribute("aria-checked", !!state.sun);
@@ -1560,7 +1754,7 @@ function rToday() {
     const nx = TIDES.find(x => x.t > n && !x.est);
     nowHtml = `<div class="card"><div class="row"><div class="sp"><h3>Right now</h3><div class="mut small">${td ? `Tide ${td.rising ? "rising" : "falling"}, about ${td.h.toFixed(1)} m` : "No tide data"}${nx ? ` · next ${nx.type === "H" ? "high" : "low"} ${fmtT(nx.t)}` : ""}</div></div><div style="text-align:right"><b class="fn" style="font-size:30px">${b}</b><div class="mut small">bite score</div></div></div></div>`;
   }
-  main.innerHTML = `
+  main.innerHTML = `${isToday ? rReport() : ""}
   <section class="card hero-card">
     ${skyScene(ymd)}
     <div class="hero">
@@ -1569,7 +1763,7 @@ function rToday() {
         <div class="mut small">${esc(dayLabel(ymd, { weekday: "long", day: "numeric", month: "long" }))}</div>
         <h2>${WORD[st]} fishing day</h2>
         ${fishes(st)}
-        <div class="small">${wins[0] ? `Best: <b>${fmtT(wins[0].start)}–${fmtT(wins[0].end)}</b> (${esc(wins[0].why.join(", "))})` : ""}</div>
+        <div class="small">${(bw => bw ? `${isToday ? "Best still to come" : "Best"}: <b>${fmtT(bw.start)}–${fmtT(bw.end)}</b> (${esc(bw.why.join(", "))})` : isToday && wins.length ? "Today's best bite times are over." : "")(bestWin(ymd))}</div>
       </div>
     </div>
     ${notes.map(n => `<p class="small" style="margin:10px 0 0;color:var(--coral);font-weight:600">${esc(n)}</p>`).join("")}
@@ -1682,6 +1876,20 @@ function timeline(d, items) {
   const night = (ev.sunrise ? `<i class="nt" style="left:0;width:${pos(ev.sunrise)}%"></i>` : "") + (ev.sunset ? `<i class="nt" style="left:${pos(ev.sunset)}%;right:0"></i>` : "");
   return `<div class="tl" aria-hidden="true"><div class="tlbar">${night}${items.map(i => { const a = pos(i.start), b = Math.max(pos(i.end), a + 1.2); return `<i class="tlb ${i.type} ${i.sug ? "sug" : ""}" style="left:${a}%;width:${b - a}%"></i>`; }).join("")}</div><div class="tlax"><span>4am</span><span>8am</span><span>12pm</span><span>4pm</span><span>8pm</span><span>12am</span></div></div>`;
 }
+function editBlockForm(d, id) {
+  const b = P(d).blocks.find(x => x.id === id); if (!b) return "";
+  return `<form class="editf" data-saveblock="${d}|${id}">
+    <div class="grid2">
+      <div><label for="eb-t">Type</label><select id="eb-t" name="type">${Object.entries(KIND).map(([k, v]) => `<option value="${k}" ${b.type === k ? "selected" : ""}>${v}</option>`).join("")}</select></div>
+      <div><label for="eb-n">What</label><input id="eb-n" name="title" value="${esc(b.title)}" maxlength="60" required></div>
+      <div><label for="eb-s">From</label><input id="eb-s" name="start" type="time" value="${esc(b.start)}" required></div>
+      <div><label for="eb-e">To</label><input id="eb-e" name="end" type="time" value="${esc(b.end || b.start)}"></div>
+      <div style="grid-column:1/-1"><label for="eb-p">Spot</label><select id="eb-p" name="spot"><option value="">No spot</option>${SPOTS.map(s => `<option value="${s.id}" ${b.spot === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm" type="submit">Save</button><button class="btn ghost sm" type="button" data-editblock="">Cancel</button></div>
+  </form>`;
+}
+const endOf = (a, b) => !b ? a : b < a ? "23:59" : b;
 const QUICK = [["meal", "Breakfast", "08:00", "08:45"], ["meal", "Lunch", "12:30", "13:15"], ["meal", "Dinner", "18:30", "19:30"], ["beach", "Beach & swim", "10:30", "12:30"], ["other", "Rest", "14:00", "15:30"]];
 function rPlan() {
   const days = DAYS.filter(d => d <= TRIP.end), ro = !!state.shared;
@@ -1693,9 +1901,9 @@ function rPlan() {
         <h3><span class="sp">${d === todayYmd ? "Today · " : ""}${esc(dayLabel(d, { weekday: "long", day: "numeric", month: "short" }))}</span>${fishes(stars(sc))}</h3>
         <div class="small mut">${ext.map(e => `${e.type === "H" ? "High" : "Low"} ${fmtT(e.t)}`).join(" · ")} · Sunset ${fmtT(ev.sunset)}</div>
         ${timeline(d, items)}
-        ${!ro && items.some(i => i.sug) ? `<button class="btn ghost sm" type="button" data-addall="${d}" style="margin-top:6px">Add all suggested sessions</button>` : ""}
-        ${items.map(i => `<div class="item ${i.sug ? "sug" : ""}"><span class="dot ${i.type}"></span><div class="tm">${fmtT(i.start)}${i.end > i.start ? `<br><span class="mut small">to ${fmtT(i.end)}</span>` : ""}</div><div class="sp"><div>${esc(i.title)}${i.spot && !i.title.includes(spotName(i.spot)) ? ` · ${esc(spotName(i.spot))}` : ""}</div><div class="kind">${i.sug ? "Suggested" : KIND[i.type] || "Other"}</div>${i.clash && i.clash.length ? `<div class="clash">Clashes with ${esc(i.clash.join(", "))}</div>` : ""}</div>${ro ? "" : i.key ? `<button class="btn sm ${i.sug ? "" : "ghost"}" type="button" data-plantoggle="${d}|${i.key}">${i.sug ? "Add" : "Remove"}</button>` : `<button class="btn ghost sm" type="button" data-delblock="${d}|${i.id}" aria-label="Delete ${esc(i.title)}">✕</button>`}</div>`).join("") || `<p class="mut small">Nothing planned.</p>`}
-        ${ro ? "" : `<div class="qadd">${QUICK.map(q => `<button type="button" data-quick="${d}|${q.join("|")}">+ ${esc(q[1])}</button>`).join("")}</div>`}
+        ${!ro && d >= todayYmd && items.some(i => i.sug) ? `<button class="btn ghost sm" type="button" data-addall="${d}" style="margin-top:6px">Add all suggested sessions</button>` : ""}
+        ${items.map(i => `<div class="item ${i.sug ? "sug" : ""}"><span class="dot ${i.type}"></span><div class="tm">${fmtT(i.start)}${i.end > i.start ? `<br><span class="mut small">to ${fmtT(i.end)}</span>` : ""}</div><div class="sp"><div>${esc(i.title)}${i.spot && !i.title.includes(spotName(i.spot)) ? ` · ${esc(spotName(i.spot))}` : ""}</div><div class="kind">${i.sug ? "Suggested" : KIND[i.type] || "Other"}</div>${i.clash && i.clash.length ? `<div class="clash">Clashes with ${esc(i.clash.join(", "))}</div>` : ""}</div>${ro ? "" : i.key ? `<button class="btn sm ${i.sug ? "" : "ghost"}" type="button" data-plantoggle="${d}|${i.key}">${i.sug ? "Add" : "Remove"}</button>` : `<span class="row" style="gap:4px;flex:none"><button class="btn ghost sm" type="button" data-editblock="${d}|${i.id}" aria-label="Change ${esc(i.title)}">✎</button><button class="btn ghost sm" type="button" data-delblock="${d}|${i.id}" aria-label="Delete ${esc(i.title)}">✕</button></span>`}</div>${!ro && state.editBlock === d + "|" + i.id ? editBlockForm(d, i.id) : ""}`).join("") || `<p class="mut small">Nothing planned.</p>`}
+        ${ro || d < todayYmd ? "" : `<div class="qadd">${QUICK.map(q => `<button type="button" data-quick="${d}|${q.join("|")}">+ ${esc(q[1])}</button>`).join("")}</div>`}
         ${ro ? "" : `<details style="margin-top:8px"><summary class="small" style="color:var(--teal);font-weight:600">+ Add something else</summary>
           <form data-addblock="${d}" style="margin-top:6px">
             <div class="grid2">
@@ -1713,11 +1921,22 @@ function rPlan() {
 }
 
 // ===================== render: simple view =====================
+const ic = d => `<svg class="mi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const MI = {
+  clock: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  cal: ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  fish: ic('<path d="M3 12c3-5 10-6 14-1l4-3v8l-4-3c-4 5-11 4-14-1z"/><circle cx="7.5" cy="11" r="1"/>'),
+  wx: ic('<circle cx="8" cy="9" r="3"/><path d="M8 2v1.5M2 9h1.5M3.8 4.8l1 1M12.2 4.8l-1 1M9 20h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.6A2.8 2.8 0 0 0 9 20z"/>'),
+  tide: ic('<path d="M2 12c3-3 6-3 9 0s6 3 11 0M2 18c3-3 6-3 9 0s6 3 11 0M12 3v5M9.5 5.5 12 8l2.5-2.5"/>'),
+  sun: ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  pin: ic('<path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>'),
+  news: ic('<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 16h4"/>')
+};
 const plain = i => i.key ? ({ dawn: "Fishing at dawn", day: "Fishing at high tide", dusk: "Fishing at sunset", night: "Night fishing" }[i.key]) : i.title;
 function simplePlanList(d) {
   const items = planItems(d).filter(i => !i.sug);
   if (!items.length) return `<p class="mut">Nothing planned${d === todayYmd ? " for today" : ""} yet.</p>`;
-  return items.map(i => `<div class="plan"><div class="t">${fmtT(i.start)}${i.end > i.start ? " – " + fmtT(i.end) : ""}</div><div>${esc(plain(i))}${i.spot && !plain(i).includes(spotName(i.spot)) ? ` at <b>${esc(spotName(i.spot))}</b>` : ""}</div>${i.spot ? `<a href="${mapsUrl(SPOTBY[i.spot].maps)}" target="_blank" rel="noopener">Show on map</a>` : ""}</div>`).join("");
+  return items.map(i => `<div class="plan"><div class="t">${fmtT(i.start)}${i.end > i.start ? " – " + fmtT(i.end) : ""}</div><div>${esc(plain(i))}${i.spot && !plain(i).includes(spotName(i.spot)) ? ` at <b>${esc(spotName(i.spot))}</b>` : ""}</div>${i.spot ? `<a class="maplink" href="${mapsUrl(SPOTBY[i.spot].maps)}" target="_blank" rel="noopener">${MI.pin}Show on map</a>` : ""}</div>`).join("");
 }
 function rSimpleToday() {
   const ymd = state.day, c = ctx(ymd), ev = c.ev, sc = dayScore(ymd), st = stars(sc), wins = windows(ymd);
@@ -1725,19 +1944,19 @@ function rSimpleToday() {
   const t = ymd === todayYmd ? new Date() : new Date(dayStart(ymd).valueOf() + 12 * HR), w = condAt(t);
   const isT = ymd === todayYmd;
   main.innerHTML = `<div class="simp">
-    <section class="card hero-card">${skyScene(ymd)}<div class="mut">${esc(dayLabel(ymd, { weekday: "long", day: "numeric", month: "long" }))} · Eden</div>
-      <h2 style="margin-top:4px">${WORD[st]} fishing day</h2>${fishes(st)}
-      <p class="say">${wins[0] ? `The best fishing time is <b>${fmtT(wins[0].start)} to ${fmtT(wins[0].end)}</b>.` : "Travel day."}</p></section>
+    <section class="card hero-card">${skyScene(ymd)}<div class="mumhi">${who ? esc(who) + "'s fishing trip" : "Eden fishing trip"}</div><div class="mut">${esc(dayLabel(ymd, { weekday: "long", day: "numeric", month: "long" }))} · ${ymd <= TRIP.end ? `Day ${DAYS.indexOf(ymd) + 1} of ${DAYS.filter(d => d <= TRIP.end).length}` : "After the trip"} · Eden</div>
+      <h2 style="margin-top:6px">${WORD[st]} fishing day</h2>${fishes(st)}
+      <p class="say">${(bw => bw ? `The ${isT ? "next " : ""}best fishing time is <b>${fmtT(bw.start)} to ${fmtT(bw.end)}</b>.` : isT && wins.length ? "The best fishing times today are over." : "Travel day.")(bestWin(ymd))}</p></section>
     ${isT ? simpleNow(who) : ""}
-    <section class="card"><h3 style="font-size:26px;margin-bottom:6px">${who ? esc(who) + "'s plan" : "The plan"} ${isT ? "today" : "this day"}</h3>${simplePlanList(ymd)}</section>
+    <section class="card"><h3 class="mh">${MI.cal}${who ? esc(who) + "'s plan" : "The plan"} ${isT ? "today" : "this day"}</h3>${simplePlanList(ymd)}</section>
     ${simpleLatest(who)}
-    ${w && w.src === "live" ? `<section class="card"><h3 style="font-size:26px;margin-bottom:6px">Weather ${isT ? "now" : "at midday"}</h3>
+    ${w && w.src === "live" ? `<section class="card"><h3 class="mh">${MI.wx}Weather ${isT ? "now" : "at midday"}</h3>
       ${w.temp != null ? `<div class="line"><span>Temperature</span><b>${Math.round(w.temp)}°C</b></div>` : ""}
       ${w.wind != null ? `<div class="line"><span>Wind</span><b>${Math.round(w.wind)} km/h ${esc(dirTxt(w.dir))}</b></div>` : ""}
       ${w.wave != null ? `<div class="line"><span>Waves</span><b>${w.wave.toFixed(1)} m</b></div>` : ""}
       ${w.rain != null ? `<div class="line"><span>Chance of rain</span><b>${w.rain}%</b></div>` : ""}</section>` : ""}
-    <section class="card"><h3 style="font-size:26px;margin-bottom:6px">Tides</h3>${c.ext.map(e => `<div class="line"><span>${e.type === "H" ? "High tide" : "Low tide"}</span><b>${fmtT(e.t)}</b></div>`).join("") || `<p class="mut">No tide times for this day.</p>`}</section>
-    <section class="card"><h3 style="font-size:26px;margin-bottom:6px">Sun</h3><div class="line"><span>Sunrise</span><b>${fmtT(ev.sunrise)}</b></div><div class="line"><span>Sunset</span><b>${fmtT(ev.sunset)}</b></div></section>
+    <section class="card"><h3 class="mh">${MI.tide}Tides</h3>${c.ext.map(e => `<div class="line"><span>${e.type === "H" ? "High tide" : "Low tide"}</span><b>${fmtT(e.t)}</b></div>`).join("") || `<p class="mut">No tide times for this day.</p>`}</section>
+    <section class="card"><h3 class="mh">${MI.sun}Sun</h3><div class="line"><span>Sunrise</span><b>${fmtT(ev.sunrise)}</b></div><div class="line"><span>Sunset</span><b>${fmtT(ev.sunset)}</b></div></section>
   </div>`;
   main.querySelectorAll("[data-ph]").forEach(async el => { const id = el.dataset.ph; if (!id) return; const v = await PH.get(id); if (v) el.outerHTML = `<img src="${v}" alt="Catch photo">`; });
 }
@@ -1746,9 +1965,9 @@ function simpleNow(who) {
   const cur = items.find(i => i.start <= n && i.end > n), nxt = items.find(i => i.start > n);
   const td = tideAt(new Date()), nx = TIDES.find(x => x.t > n && !x.est);
   const where = i => i.spot && !plain(i).includes(spotName(i.spot)) ? ` at <b>${esc(spotName(i.spot))}</b>` : "";
-  return `<section class="card bestbet"><div class="mut">Right now</div>
+  return `<section class="card bestbet"><h3 class="mh">${MI.clock}Right now</h3>
     <p class="say" style="margin-top:4px">${cur ? `${who ? esc(who) + " is" : "Plan:"} ${esc(plain(cur).replace(/^Fishing/, "fishing").replace(/^Night fishing/, "night fishing"))}${where(cur)} until <b>${fmtT(cur.end)}</b>.` : `${who ? esc(who) + " has" : "There's"} nothing planned right now.`}</p>
-    ${cur && cur.spot ? `<a href="${mapsUrl(SPOTBY[cur.spot].maps)}" target="_blank" rel="noopener">Show on map</a>` : ""}
+    ${cur && cur.spot ? `<a class="maplink" href="${mapsUrl(SPOTBY[cur.spot].maps)}" target="_blank" rel="noopener">${MI.pin}Show on map</a>` : ""}
     ${nxt ? `<div class="line" style="margin-top:8px"><span>Next: ${esc(plain(nxt))}</span><b>${fmtT(nxt.start)}</b></div><div class="mut small">${esc(inText(nxt.start - n))}</div>` : ""}
     ${td ? `<div class="line"><span>The tide is ${td.rising ? "coming in" : "going out"}</span><b>${nx ? (nx.type === "H" ? "High " : "Low ") + fmtT(nx.t) : ""}</b></div>` : ""}
   </section>`;
@@ -1757,12 +1976,12 @@ function simpleLatest(who) {
   const cs = catchesOf().slice().sort((a, b) => b.time - a.time), c = cs[0];
   if (!c) return "";
   const f = FISHBY[c.fish];
-  return `<section class="card"><h3 style="font-size:26px;margin-bottom:6px">Latest catch</h3><div class="catch" style="border:0;padding:0"><div class="noimg" data-ph="${c.photo ? c.id : ""}">${f ? fishSvg(f, 56) : ""}</div><div class="sp" style="font-size:19px"><b>${esc(f ? f.name : "A fish")}</b>${c.len ? `, ${c.len} cm` : ""}<div class="mut">${esc(new Date(c.time).toLocaleString("en-AU", { timeZone: TZ, weekday: "long", hour: "numeric", minute: "2-digit" }))}${SPOTBY[c.spot] ? " · " + esc(SPOTBY[c.spot].name) : ""}</div></div></div><p class="mut" style="margin:8px 0 0">${cs.length} fish caught so far this trip.</p></section>`;
+  return `<section class="card"><h3 class="mh">${MI.fish}Latest catch</h3><div class="catch" style="border:0;padding:0"><div class="noimg" data-ph="${c.photo ? c.id : ""}">${f ? fishSvg(f, 56) : ""}</div><div class="sp" style="font-size:19px"><b>${esc(f ? f.name : "A fish")}</b>${c.len ? `, ${c.len} cm` : ""}<div class="mut">${esc(new Date(c.time).toLocaleString("en-AU", { timeZone: TZ, weekday: "long", hour: "numeric", minute: "2-digit" }))}${SPOTBY[c.spot] ? " · " + esc(SPOTBY[c.spot].name) : ""}</div></div></div><p class="mut" style="margin:8px 0 0">${cs.length} fish caught so far this trip.</p></section>`;
 }
 function rSimplePlan() {
   const days = DAYS.filter(d => d <= TRIP.end), who = state.shared ? state.shared.n : state.name;
   main.innerHTML = `<div class="simp"><h2 style="margin-bottom:10px">${who ? esc(who) + "'s trip" : "The trip"}</h2>` + (state.shared ? "" : liveCard()) +
-    days.map(d => `<section class="card"><h3 style="font-size:24px;margin-bottom:4px">${esc(dayLabel(d, { weekday: "long", day: "numeric", month: "long" }))}</h3>${simplePlanList(d)}</section>`).join("") + `</div>`;
+    days.map(d => `<section class="card ${d === todayYmd ? "pday today" : d < todayYmd ? "pday past" : ""}"><h3 class="mh">${MI.cal}${d === todayYmd ? "Today · " : ""}${esc(dayLabel(d, { weekday: "long", day: "numeric", month: "long" }))}</h3>${simplePlanList(d)}</section>`).join("") + `</div>`;
 }
 function rSimpleLog() {
   const cs = catchesOf().slice().sort((a, b) => b.time - a.time), who = state.shared ? state.shared.n : state.name;
@@ -1954,6 +2173,77 @@ const TYPEICON = {
   rocks: '<svg viewBox="0 0 24 24"><path d="M2 20l5-9 4 5 3-6 8 10zM2 20h20"/></svg>'
 };
 const TYPENAME = { beach: "Beach", estuary: "Estuary", wharf: "Wharf / harbour", rocks: "Rocks" };
+const SHORT = { aslings: "Aslings", curalo: "Lake Curalo", snugcove: "Snug Cove", cocora: "Cocora", quarantine: "Quarantine Bay", kiah: "Kiah inlet", northhead: "North Head", longbeach: "Long Beach", boydstower: "Boyds Tower" };
+const dirUrl = s => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(s.ll && !s.approx ? s.ll.join(",") : s.maps) + "&travelmode=" + (s.mode || "driving");
+const satUrl = s => s.ll ? `https://www.google.com/maps/@?api=1&map_action=map&center=${s.ll.join(",")}&zoom=17&basemap=satellite` : mapsUrl(s.maps);
+function spotRows(t) {
+  const c = ctx(ymdOf(t)), w = condAt(t), when = todOf(t), pk = picks({ mid: t, when }, c);
+  return SPOTS.map(sp => {
+    const p = pk.find(x => x.sp === sp);
+    if (p) return { s: sp, sc: p.score, saf: p.saf, play: p.play };
+    const saf = safety(sp, w), acc = { walk: 1, near: 0.93, drive: 0.86, far: 0.6 }[sp.access] || 0.8, sf = saf.lvl === "no" ? 0 : saf.lvl === "caution" ? 0.6 : 1;
+    return { s: sp, sc: Math.round(bite(t, sp.type, c) * 0.6 * sp.base * acc * sf), saf, play: null };
+  }).sort((a, b) => b.sc - a.sc);
+}
+function popHtml(r, best) {
+  const s = r.s;
+  return `<div class="pop"><b class="fn" style="font-size:19px">${esc(s.name)}</b>${best ? ` <span class="safe go">Best now</span>` : ""}
+    <div class="small">${TYPENAME[s.type]} · bite score <b>${r.sc}</b> · <span class="safe ${r.saf.lvl}">${esc(r.saf.txt)}</span></div>
+    ${r.play ? `<div class="small" style="margin-top:4px"><b>Try:</b> ${esc(r.play.title)}</div>` : ""}
+    ${s.structure ? `<div class="small" style="margin-top:4px"><b>Look for:</b><ul class="tight">${s.structure.slice(0, 3).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+    ${s.getthere ? `<div class="small"><b>Getting there:</b> ${esc(s.getthere)}</div>` : ""}
+    ${s.approx ? `<div class="small mut">Pin is approximate; directions use the place name.</div>` : ""}
+    <div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px"><a class="btn sm" href="${dirUrl(s)}" target="_blank" rel="noopener">Directions</a><a class="btn ghost sm" href="${satUrl(s)}" target="_blank" rel="noopener">Satellite</a><button class="btn ghost sm" type="button" data-spotopen="${s.id}">Details</button></div></div>`;
+}
+let LEAF = null, MAP = null, ME = null, MARK = {};
+function loadLeaflet() {
+  if (window.L && window.L.map) return Promise.resolve(window.L);
+  if (LEAF) return LEAF;
+  LEAF = new Promise((res, rej) => {
+    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "vendor/leaflet.css"; document.head.appendChild(css);
+    const s = document.createElement("script"); s.src = "vendor/leaflet.js";
+    s.onload = () => window.L && window.L.map ? res(window.L) : rej(new Error("no L"));
+    s.onerror = () => { LEAF = null; rej(new Error("load")); };
+    document.head.appendChild(s);
+  });
+  return LEAF;
+}
+function mapFallback(box, rows) {
+  box.classList.add("fb");
+  box.innerHTML = `<p class="small mut" style="margin:0 0 6px">${canLive ? "The satellite map needs signal the first time. Here are the spots, best first:" : "The live satellite map works in the Netlify app. Open any spot in Google satellite view:"}</p>` +
+    rows.map((r, i) => `<div class="item"><span class="mrank ${i === 0 ? "best" : ""}">${r.sc}</span><div class="sp"><b>${esc(r.s.name)}</b><div class="small"><span class="safe ${r.saf.lvl}">${esc(r.saf.txt)}</span></div></div><a class="btn ghost sm" href="${satUrl(r.s)}" target="_blank" rel="noopener">Satellite</a><a class="btn sm" href="${dirUrl(r.s)}" target="_blank" rel="noopener">Go</a></div>`).join("");
+}
+async function initMap(rows) {
+  const box = document.getElementById("satmap"); if (!box) return;
+  if (!canLive) { mapFallback(box, rows); return; }
+  let L; try { L = await loadLeaflet(); } catch (e) { mapFallback(box, rows); return; }
+  if (!box.isConnected) return;
+  if (MAP) { try { MAP.remove(); } catch (e) {} MAP = null; }
+  const map = MAP = L.map(box, { zoomControl: true, attributionControl: true, scrollWheelZoom: false });
+  let ok = 0, bad = 0;
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, maxNativeZoom: 18, attribution: "Imagery © Esri, Maxar, Earthstar Geographics" })
+    .on("tileload", () => { ok++; }).on("tileerror", () => { bad++; if (bad > 5 && !ok && box.isConnected && !box.querySelector(".mapnote")) { box.insertAdjacentHTML("beforeend", `<div class="mapnote">No signal for satellite photos right now. Pins and directions still work.</div>`); setTimeout(() => { const n = box.querySelector(".mapnote"); if (n) n.remove(); }, 7000); } })
+    .addTo(map);
+  const pts = [], pw = Math.max(200, Math.min(260, box.clientWidth - 56)); MARK = {};
+  rows.forEach((r, i) => {
+    if (!r.s.ll) return; pts.push(r.s.ll);
+    const icon = L.divIcon({ className: "", iconSize: null, html: `<div class="pin ${i === 0 ? "best" : ""} ${r.saf.lvl}"><b>${r.sc}</b><span>${esc(SHORT[r.s.id] || r.s.name)}</span></div>` });
+    MARK[r.s.id] = L.marker(r.s.ll, { icon, title: r.s.name, riseOnHover: true, zIndexOffset: i === 0 ? 1000 : 0 }).addTo(map).bindPopup(popHtml(r, i === 0), { maxWidth: pw, minWidth: Math.min(200, pw), maxHeight: 250, autoPanPadding: [12, 12] });
+  });
+  map.fitBounds(pts, { padding: [28, 28] });
+  const lab = () => box.classList.toggle("lab", map.getZoom() >= 13);
+  map.on("zoomend", lab); lab();
+  if (ME) L.circleMarker(ME, { radius: 8, color: "#fff", weight: 3, fillColor: "#2f80ff", fillOpacity: 1 }).addTo(map).bindTooltip("You");
+  setTimeout(() => { if (box.isConnected) map.invalidateSize(); }, 450);
+}
+function locateMe() {
+  if (!navigator.geolocation) { toast("Location isn't available on this phone"); return; }
+  toast("Finding you…");
+  navigator.geolocation.getCurrentPosition(p => {
+    ME = [p.coords.latitude, p.coords.longitude];
+    if (MAP && window.L) { L.circleMarker(ME, { radius: 8, color: "#fff", weight: 3, fillColor: "#2f80ff", fillOpacity: 1 }).addTo(MAP).bindTooltip("You"); if (Math.abs(ME[0] + 37.06) < 0.4 && Math.abs(ME[1] - 149.91) < 0.4) MAP.setView(ME, Math.max(MAP.getZoom(), 14)); else toast("You're outside the map area"); }
+  }, () => toast("Couldn't get your location"), { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+}
 function rSpots() {
   const f = state.spotFilter;
   const seg = `<div class="seg"><button type="button" data-area="eden" aria-pressed="${state.area === "eden"}">Eden</button><button type="button" data-area="meri" aria-pressed="${state.area === "meri"}">Merimbula guide</button></div>`;
@@ -1967,22 +2257,31 @@ function rSpots() {
     return;
   }
   const now = new Date(), t = state.day === todayYmd ? now : new Date(dayStart(state.day).valueOf() + 18 * HR);
-  const w = condAt(t), c = ctx(state.day);
+  const w = condAt(t), c = ctx(state.day), rows = spotRows(t);
   const list = SPOTS.filter(s => (f === "all" || s.type === f) && (!state.walkOnly || s.access === "walk" || s.access === "near"));
   main.innerHTML = seg + `<div class="seg">${["all", "beach", "estuary", "wharf", "rocks"].map(x => `<button type="button" data-sf="${x}" aria-pressed="${f === x}">${x === "all" ? "All" : TYPENAME[x].split(" /")[0]}</button>`).join("")}<button type="button" data-walk="1" aria-pressed="${state.walkOnly}">Walkable</button></div>
-    <p class="mut small" style="margin-top:0">Safety badges use the conditions for ${state.day === todayYmd ? "right now" : "6pm on " + esc(dayLabel(state.day))}.</p>` +
+    <p class="mut small" style="margin-top:0">Scores and safety badges use the conditions for ${state.day === todayYmd ? "right now" : "6pm on " + esc(dayLabel(state.day))}.</p>
+    <section class="card mapcard"><div class="row"><h3 class="sp mh2">${MI.pin}Satellite spot map</h3>${canLive ? `<button class="btn ghost sm" type="button" data-act="locate">Show me</button>` : ""}</div>
+      <p class="small" style="margin:4px 0 8px">Best ${state.day === todayYmd ? "right now" : "at 6pm"}: <b>${esc(rows[0].s.name)}</b> (${rows[0].sc}/100${rows[0].play ? ", " + esc(rows[0].play.title.toLowerCase()) : ""}). Numbers on the pins are bite scores. Tap a pin for what to look for and directions.</p>
+      <div id="satmap" class="satmap"></div>
+      <div class="mapchips scroll">${rows.map((r, i) => `<button type="button" data-mapgo="${r.s.id}" class="${i === 0 ? "best" : ""}"><b>${r.sc}</b>${esc(SHORT[r.s.id] || r.s.name)}</button>`).join("")}</div>
+      <details style="margin-top:8px"><summary class="small" style="color:var(--teal);font-weight:600">How to read the satellite photo</summary>${SATTIPS.map(([h, b]) => `<p class="small" style="margin:6px 0 0"><b>${esc(h)}:</b> ${esc(b)}</p>`).join("")}<p class="small mut" style="margin:6px 0 0">The map can't spot fish or read the water for you: use it to find gutters, weed edges and drop-offs, then check them in person.</p></details>
+    </section>` +
     list.map(s => {
       const saf = safety(s, w), sc = bite(t, s.type, c);
       return `<details class="card spot" id="s-${s.id}"><summary><span class="ic">${TYPEICON[s.type]}</span><span class="sp"><span class="nm">${esc(s.name)}</span><br><span class="mut small">${TYPENAME[s.type]} · ${esc(s.time)}</span></span><span class="safe ${saf.lvl}">${esc(saf.txt)}</span></summary>
         <p style="margin:0 0 6px">${esc(s.about)}</p>
         <p style="margin:0 0 6px"><b>Best time:</b> ${esc(s.best)}</p>
         <p style="margin:0 0 6px"><b>How to fish it:</b> ${esc(s.how)}</p>
+        ${s.structure ? `<div style="margin:0 0 6px"><b>Structure to look for:</b><ul class="tight">${s.structure.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+        ${s.getthere ? `<p style="margin:0 0 6px"><b>Getting there:</b> ${esc(s.getthere)}</p>` : ""}
         <div style="margin:6px 0">${s.fish.map(id => `<a class="tag" href="#guide" data-fish="${id}">${esc(FISHBY[id].name)}</a>`).join("")}</div>
         ${s.plays.map(p => `<div class="play"><b>${esc(p.title)}</b><span class="small mut">${p.when.map(x => ({ dawn: "Dawn", dusk: "Dusk", day: "Daytime", night: "Night" }[x])).join(", ")} · ${p.tide === "any" ? "any tide" : p.tide + " tide"}</span><dl class="kv"><dt>Rod</dt><dd>${esc(ROD[p.rod])}</dd><dt>Rig</dt><dd><a href="#guide" data-rig="${p.rig}">${esc(RIGBY[p.rig].name)}</a></dd><dt>Bait</dt><dd>${esc(p.bait)}</dd></dl><span class="small">${esc(p.tip)}</span></div>`).join("")}
         <p class="small" style="margin:6px 0;color:${s.type === "rocks" ? "var(--warn)" : "var(--mut)"}"><b>Safety:</b> ${esc(s.safety)} ${saf.lvl !== "go" ? esc(saf.why) : ""}</p>
-        <div class="row"><span class="mut small sp">Bite score at that time: ${sc}/100</span><a class="btn ghost sm" href="${mapsUrl(s.maps)}" target="_blank" rel="noopener">Open in Maps</a></div>
+        <div class="row" style="flex-wrap:wrap"><span class="mut small sp">Bite score at that time: ${sc}/100</span><a class="btn ghost sm" href="${satUrl(s)}" target="_blank" rel="noopener">Satellite</a><a class="btn sm" href="${dirUrl(s)}" target="_blank" rel="noopener">Directions</a></div>
       </details>`;
     }).join("") + `<section class="card"><h3>Bait & tackle</h3>${SHOPS.map(s => `<p style="margin:8px 0 0"><b>${esc(s.name)}</b><br><span class="small">${esc(s.note)}</span> <a class="small" href="${mapsUrl(s.maps)}" target="_blank" rel="noopener">Maps</a></p>`).join("")}</section>`;
+  initMap(rows);
 }
 
 // ===================== catch log =====================
@@ -2001,10 +2300,10 @@ function legal(id, len) {
   if (f.max && len > f.max) return { ok: false, msg: `Over the ${f.max} cm maximum: put it back` };
   return { ok: true, msg: f.min ? `Legal size (min ${f.min} cm${f.max ? ", max " + f.max + " cm" : ""})` : "No size limit" };
 }
-function bagToday(id, excludeId) {
+function bagToday(id, excludeId, ymd) {
   const f = FISHBY[id]; if (!f) return null;
-  const ids = f.group ? FISH.filter(x => x.group === f.group).map(x => x.id) : [id];
-  const n = state.catches.filter(c => c.kept && ids.includes(c.fish) && ymdOf(new Date(c.time)) === todayYmd && c.id !== excludeId).length;
+  const ids = f.group ? FISH.filter(x => x.group === f.group).map(x => x.id) : [id], day = ymd || todayYmd;
+  const n = state.catches.filter(c => c.kept && ids.includes(c.fish) && ymdOf(new Date(c.time)) === day && c.id !== excludeId).length;
   return { n, bag: f.bag, combined: ids.length > 1 };
 }
 function rLog() {
@@ -2018,7 +2317,7 @@ function rLog() {
   const nowLocal = hhmm(new Date()), nowDate = todayYmd;
   main.innerHTML = `
   <div class="row" style="margin-bottom:10px"><h2 class="sp">Catch log</h2>${ro ? "" : `<button class="btn coral" type="button" data-act="newcatch">${state.logForm ? "Close" : "+ Add catch"}</button>`}</div>
-  ${state.logForm && !ro ? `<form class="card" id="catchform">
+  ${state.logForm && !ro ? `<form class="card" id="catchform">${state.editId ? `<h3 style="margin-bottom:6px">Edit catch</h3>` : ""}
     <div class="grid2">
       <div style="grid-column:1/-1"><label for="c_fish">Fish</label><select id="c_fish" name="fish" required><option value="">Choose…</option>${FISH.map(f => `<option value="${f.id}" ${d.fish === f.id ? "selected" : ""}>${esc(f.name)}</option>`).join("")}<option value="other" ${d.fish === "other" ? "selected" : ""}>Other</option></select></div>
       <div><label for="c_len">Length (cm)</label><input id="c_len" name="len" type="number" inputmode="decimal" min="1" max="250" step="0.5" value="${esc(d.len || "")}"></div>
@@ -2029,9 +2328,9 @@ function rLog() {
       <div style="grid-column:1/-1"><label for="c_spot">Spot</label><select id="c_spot" name="spot">${SPOTS.map(s => `<option value="${s.id}" ${d.spot === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}<option value="merimbula" ${d.spot === "merimbula" ? "selected" : ""}>Merimbula</option><option value="other" ${d.spot === "other" ? "selected" : ""}>Somewhere else</option></select></div>
       <div style="grid-column:1/-1"><label for="c_bait">Bait or lure</label><input id="c_bait" name="bait" list="baits" value="${esc(d.bait || "")}" placeholder="e.g. Pipi, metal slug"><datalist id="baits">${["Pipi", "Beach worm", "Pilchard", "Squid strip", "Prawn", "Nipper", "Yakka (live)", "Bread", "Metal slug", "Soft plastic", "Squid jig", "Popper"].map(b => `<option value="${b}">`).join("")}</datalist></div>
       <div style="grid-column:1/-1"><label for="c_notes">Notes</label><input id="c_notes" name="notes" value="${esc(d.notes || "")}" placeholder="Tide, weather, who caught it…"></div>
-      <div style="grid-column:1/-1"><label for="c_photo">Photo</label><input id="c_photo" name="photo" type="file" accept="image/*"></div>
+      <div style="grid-column:1/-1"><label for="c_photo">${state.editId ? "Replace photo (optional)" : "Photo"}</label><input id="c_photo" name="photo" type="file" accept="image/*"></div>
     </div>
-    <button class="btn" type="submit" style="margin-top:12px;width:100%">Save catch</button>
+    <button class="btn" type="submit" style="margin-top:12px;width:100%">${state.editId ? "Save changes" : "Save catch"}</button>
   </form>` : ""}
   <section class="card"><div class="stats"><div><b>${cs.length}</b>caught</div><div><b>${kept}</b>kept</div><div><b>${species}</b>species</div></div>
     ${cs.some(c => c.kept && estW(c.fish, c.len)) ? `<p class="small" style="margin:10px 0 0">Kept so far weighs about <b>${fmtW(cs.filter(c => c.kept).reduce((a, c) => a + (estW(c.fish, c.len) || 0), 0)).slice(1)}</b> (from lengths you entered).</p>` : ""}
@@ -2043,7 +2342,7 @@ function rLog() {
   ${badgesCard(cs)}
   ${Object.keys(pb).length ? `<section class="card"><h3>Personal bests</h3>${Object.values(pb).map(c => `<div class="bagrow"><span>${esc(FISHBY[c.fish] ? FISHBY[c.fish].name : "Other")}</span><b>${c.len} cm${estW(c.fish, c.len) ? " · " + fmtW(estW(c.fish, c.len)) : ""}</b></div>`).join("")}</section>` : ""}
   <section class="card" id="loglist"><h3>All catches</h3>
-    ${cs.length ? cs.map(c => { const f = FISHBY[c.fish], lg = legal(c.fish, c.len); return `<div class="catch"><div class="noimg" data-ph="${c.photo ? c.id : ""}">${f ? fishSvg(f, 56) : ""}</div><div class="sp"><b>${esc(f ? f.name : "Other fish")}</b>${c.len ? ` · ${c.len} cm` : ""}${c.len && estW(c.fish, c.len) ? ` <span class="mut">(${fmtW(estW(c.fish, c.len))})</span>` : ""}<div class="small mut">${esc(new Date(c.time).toLocaleString("en-AU", { timeZone: TZ, weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }))} · ${esc(SPOTBY[c.spot] ? SPOTBY[c.spot].name : c.spot === "merimbula" ? "Merimbula" : "Elsewhere")}</div><div class="small">${c.kept ? "Kept" : "Released"}${c.bait ? " · " + esc(c.bait) : ""}${lg && !lg.ok && c.kept ? ` · <span class="notok">${esc(lg.msg)}</span>` : ""}</div>${condChips(c)}${c.notes ? `<div class="small mut">${esc(c.notes)}</div>` : ""}</div>${ro ? "" : `<button class="btn ghost sm" type="button" data-delcatch="${c.id}" aria-label="Delete catch">✕</button>`}</div>`; }).join("") : `<p class="empty">No catches yet. Tap “Add catch” when you land your first fish.</p>`}
+    ${cs.length ? cs.map(c => { const f = FISHBY[c.fish], lg = legal(c.fish, c.len); return `<div class="catch"><div class="noimg" data-ph="${c.photo ? c.id : ""}">${f ? fishSvg(f, 56) : ""}</div><div class="sp"><b>${esc(f ? f.name : "Other fish")}</b>${c.len ? ` · ${c.len} cm` : ""}${c.len && estW(c.fish, c.len) ? ` <span class="mut">(${fmtW(estW(c.fish, c.len))})</span>` : ""}<div class="small mut">${esc(new Date(c.time).toLocaleString("en-AU", { timeZone: TZ, weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }))} · ${esc(SPOTBY[c.spot] ? SPOTBY[c.spot].name : c.spot === "merimbula" ? "Merimbula" : "Elsewhere")}</div><div class="small">${c.kept ? "Kept" : "Released"}${c.bait ? " · " + esc(c.bait) : ""}${lg && !lg.ok && c.kept ? ` · <span class="notok">${esc(lg.msg)}</span>` : ""}</div>${condChips(c)}${c.notes ? `<div class="small mut">${esc(c.notes)}</div>` : ""}</div>${ro ? "" : `<span class="row" style="gap:4px;flex:none;align-self:flex-start"><button class="btn ghost sm" type="button" data-editcatch="${c.id}" aria-label="Edit catch">✎</button><button class="btn ghost sm" type="button" data-delcatch="${c.id}" aria-label="Delete catch">✕</button></span>`}</div>`; }).join("") : `<p class="empty">No catches yet. Tap “Add catch” when you land your first fish.</p>`}
   </section>
   ${ro ? "" : `<details class="card"><summary><b>Back up or move your log</b></summary>
     <p class="small mut">Copy your catches (without photos) to keep them safe or move them between the Netlify app and the backup link.</p>
@@ -2055,17 +2354,18 @@ function rLog() {
   main.querySelectorAll("[data-ph]").forEach(async el => { const id = el.dataset.ph; if (!id) return; const v = await PH.get(id); if (v) el.outerHTML = `<img src="${v}" alt="Catch photo">`; });
   if (state.logForm && !ro) checkCatch();
 }
-const estW = (fid, len) => LW[fid] && len ? LW[fid][0] * Math.pow(len, 3) : null;
+const estW = (fid, len) => LW[fid] && len > 0 ? LW[fid][0] * Math.pow(len, LW[fid][1]) : null;
 const fmtW = g => g == null ? "" : g < 1000 ? "~" + (Math.round(g / 10) * 10) + " g" : "~" + (g / 1000).toFixed(g < 10000 ? 1 : 0) + " kg";
-const rangeW = g => g == null ? "" : `${fmtW(g * 0.8).slice(1)}–${fmtW(g * 1.2).slice(1)}`;
+const rangeW = (g, fid) => { if (g == null) return ""; const k = LW[fid] && LW[fid][3] === "dpi" ? 0.12 : 0.25; return `${fmtW(g * (1 - k)).slice(1)}–${fmtW(g * (1 + k)).slice(1)}`; };
 function sizeCard() {
-  const fid = state.sizeFish || "salmon", f = FISHBY[fid], [a, mx] = LW[fid] || [0.012, 80];
+  const fid = state.sizeFish || "salmon", f = FISHBY[fid], [, , mx, src] = LW[fid] || [0.012, 3, 80, "rough"];
   const len = clamp(+state.sizeLen || Math.round((f.min || 30) * 1.1), 5, mx), g = estW(fid, len), lg = legal(fid, len);
   return `<section class="card" id="sizecard"><h3>Size & weight estimator</h3><p class="small mut" style="margin:4px 0 8px">Pick a fish and slide to its length to see roughly what it weighs and whether it's legal.</p>
     <div class="row"><div class="sp"><label for="sz_fish">Fish</label><select id="sz_fish" data-size="fish">${FISH.filter(x => LW[x.id]).map(x => `<option value="${x.id}" ${x.id === fid ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div><div style="width:96px"><label for="sz_len">${fid === "squid" ? "Body (cm)" : "Length (cm)"}</label><input id="sz_len" data-size="len" type="number" inputmode="decimal" min="5" max="${mx}" step="0.5" value="${len}"></div></div>
     <input id="sz_range" data-size="len" type="range" min="5" max="${mx}" step="0.5" value="${len}" aria-label="Length slider" style="margin-top:10px;padding:0;min-height:36px">
-    <div class="sizeout"><div>${fishSvg(f, 120)}</div><div><b class="fn" style="font-size:38px;color:var(--coral)">${fmtW(g)}</b><div class="small mut">roughly ${rangeW(g)}</div><div class="${lg && lg.ok ? "ok" : lg ? "notok" : "mut"} small" style="margin-top:4px">${lg ? esc(lg.msg) : ""}</div></div></div>
-    <p class="small mut" style="margin:8px 0 0">No ruler? Your hand span is about 20 cm, your phone about 16 cm, and elbow to fingertip about 45 cm. Measure from the tip of the snout to the end of the tail${fid === "squid" ? " (squid: just the body, not the arms)" : ""}.</p></section>`;
+    <div class="sizeout"><div>${fishSvg(f, 120)}</div><div><b class="fn" style="font-size:38px;color:var(--coral)">${fmtW(g)}</b><div class="small mut">usually ${rangeW(g, fid)}</div><div class="${lg && lg.ok ? "ok" : lg ? "notok" : "mut"} small" style="margin-top:4px">${lg ? esc(lg.msg) : ""}</div></div></div>
+    <p class="small mut" style="margin:8px 0 0">No ruler? Your hand span is about 20 cm, your phone about 16 cm, and elbow to fingertip about 45 cm. Measure from the tip of the snout to the end of the tail${fid === "squid" ? " (squid: just the body, not the arms)" : ""}.</p>
+    <p class="small" style="margin:6px 0 0;color:${src === "dpi" ? "var(--teal)" : "var(--mut)"}">${src === "dpi" ? "Based on NSW DPI length-to-weight tables. A skinny or fat fish can be 10–15% either side." : "Rough estimate for this fish's body shape (no official table). Real weights can be 25% either side."}</p></section>`;
 }
 function todOf(t) {
   const ev = ctx(ymdOf(t)).ev;
@@ -2105,11 +2405,11 @@ function checkCatch() {
   const f = $("#c_fish"), l = $("#c_len"), k = $("#c_kept"), out = $("#c_check"); if (!f || !out) return;
   const id = f.value, len = parseFloat(l.value), fi = FISHBY[id];
   if (!fi) { out.innerHTML = ""; return; }
-  const lg = legal(id, len), bag = bagToday(id);
+  const dEl = $("#c_date"), day = dEl && dEl.value ? dEl.value : todayYmd, lg = legal(id, len), bag = bagToday(id, state.editId, day);
   let h = "";
   if (lg) h += `<div class="${lg.ok ? "ok" : "notok"}">${esc(lg.msg)}${estW(id, len) ? ` · weighs ${fmtW(estW(id, len))}` : ""}</div>`;
   else h += `<div class="mut">${fi.min ? `Minimum ${fi.min} cm` : "No size limit"}${fi.max ? `, maximum ${fi.max} cm` : ""}. Bag ${fi.bag}.</div>`;
-  if (bag && k.value === "1") h += `<div class="${bag.n + 1 > bag.bag ? "notok" : "mut"}">This would be ${bag.n + 1} of ${bag.bag} kept today${bag.combined ? " (combined bag)" : ""}${bag.n + 1 > bag.bag ? ": over the bag limit" : ""}.</div>`;
+  if (bag && k.value === "1") h += `<div class="${bag.n + 1 > bag.bag ? "notok" : "mut"}">This would be ${bag.n + 1} of ${bag.bag} kept ${day === todayYmd ? "today" : "that day"}${bag.combined ? " (combined bag)" : ""}${bag.n + 1 > bag.bag ? ": over the bag limit" : ""}.</div>`;
   out.innerHTML = h;
 }
 function compress(file) {
@@ -2158,18 +2458,28 @@ document.addEventListener("click", async e => {
   if (ds.day) { state.day = ds.day; render(); animateIn(); return; }
   if (ds.fish) { e.preventDefault(); state.target = ds.fish; if (isSimple()) return; go("target"); return; }
   if (ds.tfish) { state.target = ds.tfish; if (ds.go) go("target"); else { render(); } return; }
-  if (ds.quick) { const [d, type, title, a, b2] = ds.quick.split("|"), pl = P(d); pl.blocks.push({ id: "q" + Date.now(), type, title, start: a, end: b2 }); savePlan(); const y = window.scrollY; render(); window.scrollTo(0, y); toast(title + " added. Change it by deleting and re-adding with your time."); return; }
+  if (ds.quick) { const [d, type, title, a, b2] = ds.quick.split("|"), pl = P(d); pl.blocks.push({ id: "q" + Date.now(), type, title, start: a, end: b2 }); savePlan(); const y = window.scrollY; render(); window.scrollTo(0, y); toast(title + " added. Tap ✎ to change the time."); return; }
   if (ds.addbait) { const [d, a, b2, bi] = ds.addbait.split("|"), pl = P(d); pl.blocks.push({ id: "g" + Date.now(), type: "fish", title: `Get ${BAITBY[bi].name.toLowerCase()}`, start: a, end: b2, spot: BAITBY[bi].spots[0] }); savePlan(); toast("Added to your plan for " + dayLabel(d)); el.textContent = "In your plan ✓"; el.disabled = true; return; }
   if (ds.addall) { const d = ds.addall, pl = P(d); for (const s2 of sessions(d)) if (!pl.added[s2.key]) { const top = s2.picks.find(p => p.score > 0); pl.added[s2.key] = { spot: top ? top.sp.id : null }; } savePlan(); const y = window.scrollY; render(); window.scrollTo(0, y); toast("Sessions added"); return; }
   if (ds.addtarget) { const [d, a, b, sp, fi] = ds.addtarget.split("|"), pl = P(d); pl.blocks.push({ id: "t" + Date.now(), type: "fish", title: `${FISHBY[fi].name} at ${SPOTBY[sp].name}`, start: a, end: b, spot: sp }); savePlan(); toast("Added to your plan for " + dayLabel(d)); el.textContent = "In your plan ✓"; el.disabled = true; return; }
   if (ds.rig) { e.preventDefault(); state.gsec = "rigs"; state.gq = ""; state.openRig = ds.rig; go("guide"); return; }
   if (ds.addsess) { const pl = P(state.day); if (pl.added[ds.addsess]) delete pl.added[ds.addsess]; else pl.added[ds.addsess] = { spot: ds.spot }; savePlan(); render(); toast(pl.added[ds.addsess] ? "Added to your plan" : "Removed from your plan"); return; }
   if (ds.plantoggle) { const [d, k] = ds.plantoggle.split("|"), pl = P(d); if (pl.added[k]) delete pl.added[k]; else { const s = sessions(d).find(x => x.key === k), top = s && s.picks.find(p => p.score > 0); pl.added[k] = { spot: top ? top.sp.id : null }; } savePlan(); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if ("editblock" in ds) { state.editBlock = ds.editblock || null; const y = window.scrollY; render(); window.scrollTo(0, y); if (state.editBlock) { const n = $("#eb-n"); if (n) n.focus({ preventScroll: true }); } return; }
   if (ds.delblock) { const [d, id] = ds.delblock.split("|"), pl = P(d); pl.blocks = pl.blocks.filter(b => b.id !== id); savePlan(); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+  if (ds.mapgo) { const m = MARK[ds.mapgo]; if (MAP && m && document.getElementById("satmap")) { MAP.setView(m.getLatLng(), 15); setTimeout(() => m.openPopup(), 300); document.getElementById("satmap").scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" }); } else { const dd = document.getElementById("s-" + ds.mapgo); if (dd) { dd.open = true; dd.scrollIntoView({ block: "start" }); } } return; }
+  if (ds.spotopen) { if (MAP) MAP.closePopup(); const dd = document.getElementById("s-" + ds.spotopen); if (dd) { dd.open = true; dd.scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" }); } return; }
   if (ds.area) { state.area = ds.area; render(); return; }
   if (ds.sf) { state.spotFilter = ds.sf; render(); return; }
   if (ds.walk) { state.walkOnly = !state.walkOnly; render(); return; }
   if (ds.gsec) { state.gsec = ds.gsec; render(); return; }
+  if (ds.editcatch) {
+    const c = state.catches.find(x => x.id === ds.editcatch); if (!c) return;
+    const t = new Date(c.time);
+    state.editId = c.id; state.logForm = true;
+    state.draft = { fish: c.fish, len: c.len ? String(c.len) : "", kept: c.kept ? "1" : "0", date: ymdOf(t), time: hhmm(t), spot: c.spot, bait: c.bait || "", notes: c.notes || "" };
+    render(); window.scrollTo(0, 0); return;
+  }
   if (ds.delcatch) {
     if (el.dataset.armed) { const c = state.catches.find(x => x.id === ds.delcatch); state.catches = state.catches.filter(x => x.id !== ds.delcatch); saveCatches(); if (c && c.photo) PH.del(c.id); render(); toast("Catch deleted"); }
     else { el.dataset.armed = 1; el.textContent = "Delete?"; setTimeout(() => { if (el.isConnected) { delete el.dataset.armed; el.textContent = "✕"; } }, 3000); }
@@ -2177,10 +2487,12 @@ document.addEventListener("click", async e => {
   }
   if (el.id === "viewbtn") { state.menu = !state.menu; render(); return; }
   if (el.id === "sunbtn") { state.sun = !state.sun; store.set("ef_sun", state.sun); render(); return; }
-  if (el.id === "simplebtn") { state.simple = !isSimple(); store.set("ef_simple", state.simple); state.menu = false; render(); window.scrollTo(0, 0); toast(state.simple ? "Mum mode on" : "Mum mode off"); return; }
+  if (el.id === "wxbtn") { state.menu = false; $("#viewmenu").hidden = true; loadWx(true); return; }
+  if (el.id === "simplebtn" || el.id === "mumbtn") { state.simple = !isSimple(); store.set("ef_simple", state.simple); state.menu = false; render(); window.scrollTo(0, 0); toast(state.simple ? "Mum mode on" : "Mum mode off"); return; }
   if (el.id === "netbtn") { loadWx(true); return; }
   const act = ds.act;
   if (act === "wx") loadWx(true);
+  if (act === "locate") locateMe();
   if (act === "closeshare") { state.shared = null; try { history.replaceState(null, "", location.pathname + location.hash); } catch (err) {} if (store.get("ef_simple", null) === null) state.simple = null; render(); }
   if (act === "share") { await shareNow(el); }
   if (act === "golive") await makeLive();
@@ -2190,7 +2502,7 @@ document.addEventListener("click", async e => {
   if (act === "copykey") { try { await navigator.clipboard.writeText(state.ownerKey); toast("Key copied"); } catch (err) { toast("Press and hold the key to copy it"); } }
   if (act === "sendlink") { const url = location.origin + location.pathname.replace(/index\.html$/, ""); try { if (navigator.share) { await navigator.share({ title: (state.name ? state.name + "'s" : "My") + " fishing trip", text: "Here's my live fishing plan for Eden:", url }); return; } } catch (err) { if (err && err.name === "AbortError") return; } try { await navigator.clipboard.writeText(url); toast("Link copied: paste it in a message"); } catch (err) { const b = $("#lv_link"); if (b) { b.hidden = false; b.select(); } toast("Copy the link from the box"); } }
   if (act === "quickcatch") { state.logForm = true; go("log"); }
-  if (act === "newcatch") { state.logForm = !state.logForm; if (!state.logForm) state.draft = null; render(); if (state.logForm) $("#c_fish").focus(); }
+  if (act === "newcatch") { state.logForm = !state.logForm; if (!state.logForm || state.editId) { state.draft = null; state.editId = null; } render(); if (state.logForm) $("#c_fish").focus(); if (!state.logForm && safeRender.pending) safeRender(); }
   if (act === "resetcheck") { state.check = {}; store.set("ef_check", state.check); render(); }
   if (act === "copylog") { const txt = JSON.stringify(state.catches.map(c => Object.assign({}, c, { photo: false }))); try { await navigator.clipboard.writeText(txt); toast("Log copied"); } catch (err) { const b = $("#importbox"); b.value = txt; b.select(); toast("Select all and copy the text in the box"); } }
   if (act === "importlog") { try { const arr = JSON.parse($("#importbox").value); if (!Array.isArray(arr)) throw 0; let n = 0; arr.forEach(c => { if (c && c.fish && c.time && !state.catches.some(x => x.id === c.id)) { state.catches.push({ id: String(c.id || Date.now() + Math.random()), fish: String(c.fish), len: +c.len || null, kept: !!c.kept, time: +c.time, spot: String(c.spot || "other"), bait: String(c.bait || ""), notes: String(c.notes || ""), photo: false }); n++; } }); saveCatches(); render(); toast(n + " catches added"); } catch (err) { toast("That doesn't look like a copied log"); } }
@@ -2225,12 +2537,30 @@ document.addEventListener("submit", async e => {
   const f = e.target;
   if (f.dataset.addblock) {
     const d = f.dataset.addblock, fd = new FormData(f), pl = P(d);
-    pl.blocks.push({ id: "b" + Date.now(), type: fd.get("type"), title: String(fd.get("title") || "").slice(0, 60), start: fd.get("start"), end: fd.get("end") || fd.get("start") });
+    pl.blocks.push({ id: "b" + Date.now(), type: fd.get("type"), title: String(fd.get("title") || "").slice(0, 60), start: fd.get("start"), end: endOf(fd.get("start"), fd.get("end")) });
     savePlan(); const y = window.scrollY; render(); window.scrollTo(0, y); toast("Added"); return;
+  }
+  if (f.dataset.saveblock) {
+    const [d, id] = f.dataset.saveblock.split("|"), fd = new FormData(f), b = P(d).blocks.find(x => x.id === id);
+    if (b) { b.type = KIND[fd.get("type")] ? fd.get("type") : "other"; b.title = String(fd.get("title") || b.title).slice(0, 60); b.start = fd.get("start") || b.start; b.end = endOf(b.start, fd.get("end")); b.spot = SPOTBY[fd.get("spot")] ? fd.get("spot") : null; }
+    state.editBlock = null; savePlan(); const y = window.scrollY; render(); window.scrollTo(0, y); toast("Plan updated"); if (safeRender.pending) safeRender(); return;
   }
   if (f.id === "catchform") {
     const fd = new FormData(f);
     if (!fd.get("fish")) { toast("Choose the fish first"); return; }
+    if (state.editId) {
+      const c = state.catches.find(x => x.id === state.editId);
+      if (c) {
+        const t0 = c.time, s0 = c.spot;
+        Object.assign(c, { fish: fd.get("fish"), len: parseFloat(fd.get("len")) || null, kept: fd.get("kept") === "1", time: new Date(`${fd.get("date") || ymdOf(new Date(c.time))}T${fd.get("time") || "12:00"}:00+11:00`).valueOf(), spot: fd.get("spot"), bait: String(fd.get("bait") || "").slice(0, 60), notes: String(fd.get("notes") || "").slice(0, 200) });
+        const file = fd.get("photo");
+        if (file && file.size) { const data = await compress(file); if (data) { const ok = await PH.put(c.id, data); if (ok === c.id) c.photo = true; else toast("Photo couldn't be saved on this phone"); } }
+        if (c.time !== t0 || c.spot !== s0 || !c.cond) c.cond = catchCond(c);
+        c.wt = c.len && estW(c.fish, c.len) ? Math.round(estW(c.fish, c.len)) : undefined;
+        saveCatches();
+      }
+      state.editId = null; state.logForm = false; state.draft = null; render(); toast("Catch updated"); return;
+    }
     const id = "c" + Date.now();
     const c = { id, fish: fd.get("fish"), len: parseFloat(fd.get("len")) || null, kept: fd.get("kept") === "1", time: new Date(`${fd.get("date") || todayYmd}T${fd.get("time") || "12:00"}:00+11:00`).valueOf(), spot: fd.get("spot"), bait: String(fd.get("bait") || "").slice(0, 60), notes: String(fd.get("notes") || "").slice(0, 200), photo: false };
     const file = fd.get("photo");
@@ -2312,12 +2642,12 @@ document.addEventListener("click", () => setTimeout(dodgeBadges, 400));
 
 // keep the view through a page reload in the Claude viewer
 const hot = window.claude && window.claude.hot;
-if (hot) hot.snapshot(() => ({ tab: state.tab, day: state.day, logForm: state.logForm, draft: state.draft, gsec: state.gsec }));
+if (hot) hot.snapshot(() => ({ tab: state.tab, day: state.day, logForm: state.logForm, draft: state.draft, gsec: state.gsec, editId: state.editId }));
 async function start(d) {
   try { const q = new URLSearchParams(location.search).get("s"); if (q) state.shared = cleanShared(await unpack(q)); } catch (e) { state.shared = null; toast("That shared link didn't open properly"); }
   if (d && d.day && DAYS.includes(d.day)) state.day = d.day;
   if (d && d.gsec) state.gsec = d.gsec;
-  if (d && d.logForm) { state.logForm = true; state.draft = d.draft || null; }
+  if (d && d.logForm) { state.logForm = true; state.draft = d.draft || null; if (d.editId && state.catches.some(c => c.id === d.editId)) state.editId = d.editId; }
   const t = location.hash.slice(1) || (d && d.tab);
   if (TABS.includes(t)) state.tab = t;
   if (!state.shared) await refreshLive();
@@ -2326,7 +2656,16 @@ async function start(d) {
   const reLive = async () => { if (document.visibilityState === "visible" && state.shared && state.shared.live) { await refreshLive(); const y = window.scrollY; render(); window.scrollTo(0, y); } };
   setInterval(reLive, 5 * MIN);
   document.addEventListener("visibilitychange", reLive);
-  setInterval(() => { FP = {}; if (state.tab === "today" && state.day === todayYmd) tideChart(state.day); }, 5 * MIN);
+  setInterval(() => { FP = {}; if (state.tab === "today" && state.day === todayYmd && document.getElementById("tchart")) tideChart(state.day); }, 5 * MIN);
+  const checkDay = () => {
+    const t = ymdOf(new Date()); if (t === todayYmd) return;
+    const was = todayYmd; todayYmd = t; FP = {};
+    if (state.day === was && DAYS.includes(t)) state.day = t;
+    state.planScrolled = false; safeRender();
+  };
+  setInterval(checkDay, MIN);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; checkDay(); loadWx(false); loadReport(false); if (safeRender.pending && !busyForm()) safeRender(); });
+  loadReport(true);
 }
 if (hot && hot.ready) hot.ready(start); else start({});
 
