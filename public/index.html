@@ -390,6 +390,16 @@ const TIDES_RAW = [
 // ===== Fish (NSW limits from NSW DPIRD saltwater bag and size limits page) =====
 // shape: torpedo | deep | slender | flat | squid | long
 const FISH = [
+  { id: "portjackson", name: "Port Jackson shark", min: null, max: null, bag: 5, group: null, shape: "torpedo", col: ["#7d6c55", "#d8c8ad"], pat: "none", logOnly: true,
+    id_: "Blunt head with a ridge over each eye, dark harness-shaped bands across a light brown body, and a sharp spine in front of each back fin.",
+    where: "Sandy and weedy bottom around wharves and reefs, mostly at night.",
+    how: "Picks up baits left on the bottom (squid, pilchard, fish strips). Usually released.",
+    eat: 1, fun: 3, note: "Counts toward the combined bag of 5 sharks and rays. Mind the back-fin spines and its crushing jaws: hold it behind the head, support the belly and release it quickly." },
+  { id: "sweep", name: "Silver sweep", min: null, max: null, bag: 20, group: null, shape: "deep", col: ["#7f8f98", "#dfe6ea"], pat: "none", logOnly: true,
+    id_: "Small, deep, silvery-grey body with fine dark lines along the sides and a forked tail.",
+    where: "Wharves, rock walls and reefs, in schools that often mix with yakkas.",
+    how: "Small hooks (#8–#4) with bread, peeled prawn or small fish strips in a berley trail.",
+    eat: 2, fun: 2, note: "No species limit, so the NSW general bag of 20 applies. Strips make good bait for snapper and flathead." },
   { id: "salmon", name: "Australian salmon", min: null, max: null, bag: 5, group: null, shape: "torpedo", col: ["#5d7f86", "#c9d6d6"], pat: "spots",
     id_: "Torpedo-shaped, green-grey back with small bronze spots, silver sides, dark-edged tail.",
     where: "Beach gutters, headlands, wharves. Schools push in at first and last light.",
@@ -1543,6 +1553,24 @@ async function refreshLive() {
   else if (state.shared && state.shared.live) state.shared = null;
 }
 
+// ===================== catches added by Claude (inbox.json) =====================
+async function importInbox() {
+  if (!canLive || state.shared || !navigator.onLine) return;
+  try {
+    const r = await fetch("inbox.json", { cache: "no-store" }); if (!r.ok) return;
+    const j = await r.json(), done = new Set(store.get("ef_inbox", [])); let n = 0;
+    for (const x of (j && Array.isArray(j.catches) ? j.catches : []).slice(0, 50)) {
+      const id = "i" + String(x && x.id || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 40), time = Date.parse(x && x.time);
+      if (id.length < 3 || done.has(id) || state.catches.some(c => c.id === id) || !FISHBY[x.fish] || isNaN(time)) continue;
+      const c = { id, fish: x.fish, len: parseFloat(x.len) || null, kept: !!x.kept, time, spot: SPOTBY[x.spot] ? x.spot : "snugcove", bait: String(x.bait || "").slice(0, 60), notes: String(x.notes || "").slice(0, 200) };
+      c.cond = catchCond(c); const w = c.len && estW(c.fish, c.len); if (w) c.wt = Math.round(w);
+      state.catches.push(c); done.add(id); n++;
+    }
+    store.set("ef_inbox", [...done]);
+    if (n) { saveCatches(); safeRender(); toast(`Added ${n} catch${n > 1 ? "es" : ""} from Claude to your log`); }
+  } catch (e) {}
+}
+
 // ===================== safe background refresh =====================
 function busyForm() {
   if (state.logForm && state.tab === "log") return true;
@@ -2046,8 +2074,8 @@ function sessChance(fid, sp, ses) {
 }
 function fishPlan(fid) { return FP[fid] || (FP[fid] = fishPlan0(fid)); }
 function fishPlan0(fid) {
-  const pf = FISHPREF[fid], spots = fishSpots(fid), now = Date.now(), after = todayYmd > TRIP.end, res = [];
-  if (!pf) return [];
+  const pf = FISHPREF[fid]; if (!pf) return [];
+  const spots = fishSpots(fid), now = Date.now(), after = todayYmd > TRIP.end, res = [];
   const days = DAYS.filter(d => d <= TRIP.end && (after || d >= todayYmd));
   for (const d of days) {
     const sl = daySlots(d);
@@ -2118,7 +2146,7 @@ function chanceHtml(fid, r, big) {
   return `<div class="chance"><div class="when"><b>${esc(relDay(r.d, r.start).replace(/^(\w+day) (\d+) (\w+)$/, "$1 $2"))}</b><span class="small">${fmtT(r.start)}–${fmtT(r.end)}</span></div><div class="sp"><b>${esc(r.sp.name)}</b> <span class="safe ${saf.lvl}">${esc(saf.txt)}</span> <b class="pc">${pct(r.chance)}</b><div class="small mut">${esc(tideLine(r))}</div><div class="why">${whyOf(r).map(x => `<span>${esc(x)}</span>`).join("")}</div><div class="small" style="margin-top:4px">${esc(RIGBY[m.rig].name)}: ${esc(m.bait)}</div><div style="margin-top:6px">${add}</div></div></div>`;
 }
 function pickerHtml(fid) {
-  return `<div class="fishpick scroll" role="group" aria-label="Choose a fish">${FISH.map(x => { const fp = fishPlan(x.id); return `<button type="button" data-tfish="${x.id}" aria-pressed="${x.id === fid}">${fishSvg(x, 64)}${esc(x.name.replace(/ \(.*\)/, ""))}<span class="pc">${fp[0] ? pct(fp[0].chance) : "–"}</span></button>`; }).join("")}</div>
+  return `<div class="fishpick scroll" role="group" aria-label="Choose a fish">${FISH.filter(x => FISHPREF[x.id]).map(x => { const fp = fishPlan(x.id); return `<button type="button" data-tfish="${x.id}" aria-pressed="${x.id === fid}">${fishSvg(x, 64)}${esc(x.name.replace(/ \(.*\)/, ""))}<span class="pc">${fp[0] ? pct(fp[0].chance) : "–"}</span></button>`; }).join("")}</div>
     <div class="mut small" style="margin:10px 0 4px">Bait & prawns</div><div class="fishpick scroll baitpick" role="group" aria-label="Choose a bait">${BAITS.map(x => `<button type="button" data-tfish="${x.id}" aria-pressed="${x.id === fid}">${baitSvg(x, 64)}${esc(x.name.replace(/ \(.*\)/, ""))}</button>`).join("")}</div>`;
 }
 function rTargetBait(b) {
@@ -2161,7 +2189,7 @@ function rTarget() {
       ${meri.length ? `<p class="small" style="margin:10px 0 0"><b>Merimbula:</b> ${meri.map(m => esc(m.name)).join(", ")}</p>` : ""}
     </section>
     <details class="card"><summary><b>Odds for every fish this trip</b><div class="small mut">Best single session for each, highest chance first</div></summary>
-      ${FISH.map(x => ({ x, r: fishPlan(x.id)[0] })).filter(o => o.r).sort((a, b) => b.r.chance - a.r.chance).map(o => `<button type="button" class="oddrow" data-tfish="${o.x.id}"><span class="sp">${esc(o.x.name)}<span class="small mut"> · ${esc(relDay(o.r.d, o.r.start).replace(/^(\w+day) (\d+) (\w+)$/, "$1 $2"))} ${fmtT(o.r.start)}, ${esc(o.r.sp.name)}</span></span><b class="pc">${pct(o.r.chance)}</b></button>`).join("")}
+      ${FISH.filter(x => FISHPREF[x.id]).map(x => ({ x, r: fishPlan(x.id)[0] })).filter(o => o.r).sort((a, b) => b.r.chance - a.r.chance).map(o => `<button type="button" class="oddrow" data-tfish="${o.x.id}"><span class="sp">${esc(o.x.name)}<span class="small mut"> · ${esc(relDay(o.r.d, o.r.start).replace(/^(\w+day) (\d+) (\w+)$/, "$1 $2"))} ${fmtT(o.r.start)}, ${esc(o.r.sp.name)}</span></span><b class="pc">${pct(o.r.chance)}</b></button>`).join("")}
     </details>`;
 }
 
@@ -2665,7 +2693,8 @@ async function start(d) {
   };
   setInterval(checkDay, MIN);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; checkDay(); loadWx(false); loadReport(false); if (safeRender.pending && !busyForm()) safeRender(); });
-  loadReport(true);
+  loadReport(true); importInbox();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") importInbox(); });
 }
 if (hot && hot.ready) hot.ready(start); else start({});
 

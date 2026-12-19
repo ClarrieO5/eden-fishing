@@ -1,0 +1,11 @@
+{
+  "note": "Catches Claude adds for you. The app on your phone imports each one once, then ignores it.",
+  "catches": [
+    { "id": "20261219pj1", "fish": "portjackson", "time": "2026-12-19T21:00:00+11:00", "spot": "snugcove", "kept": false, "notes": "Navy wharf. Added by Claude (time set to 9pm)" },
+    { "id": "20261219tr1", "fish": "trevally", "time": "2026-12-19T21:00:00+11:00", "spot": "snugcove", "kept": false, "notes": "Navy wharf. Added by Claude (time set to 9pm)" },
+    { "id": "20261219tr2", "fish": "trevally", "time": "2026-12-19T21:00:00+11:00", "spot": "snugcove", "kept": false, "notes": "Navy wharf. Added by Claude (time set to 9pm)" },
+    { "id": "20261219tr3", "fish": "trevally", "time": "2026-12-19T21:00:00+11:00", "spot": "snugcove", "kept": false, "notes": "Navy wharf. Added by Claude (time set to 9pm)" },
+    { "id": "20261219sw1", "fish": "sweep", "time": "2026-12-19T21:00:00+11:00", "spot": "snugcove", "kept": false, "notes": "Navy wharf. Added by Claude (time set to 9pm)" },
+    { "id": "20261219sw2", "fish": "sweep", "time": "2026-12-19T21:00:00+11:00", "spot": "snugcove", "kept": false, "notes": "Navy wharf. Added by Claude (time set to 9pm)" }
+  ]
+}
