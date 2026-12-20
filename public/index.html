@@ -482,6 +482,72 @@ main p{line-height:1.5}
 details.card>summary{cursor:pointer}
 details.card>summary::marker{color:var(--coral)}
 .btn:focus-visible,.chip:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+/* ---------- AI chat ---------- */
+body{padding-bottom:calc(150px + var(--lift,0px) + env(safe-area-inset-bottom))}
+#totop{bottom:calc(150px + var(--lift,0px) + env(safe-area-inset-bottom))}
+#askbtn{position:fixed;right:14px;bottom:calc(90px + var(--lift,0px) + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:7px;height:50px;padding:0 18px 0 15px;border-radius:25px;border:0;background:linear-gradient(135deg,var(--coral),#ff9d5c);color:#fff;font:700 16px/1 Barlow,system-ui,sans-serif;letter-spacing:.2px;box-shadow:0 10px 24px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.18);cursor:pointer}
+#askbtn:active{transform:scale(.96)}
+#askbtn svg{flex:none}
+body.sheeton #askbtn,body.chaton #askbtn,body.chaton #totop{display:none}
+body.simple #askbtn{height:56px;padding:0 22px 0 18px;font-size:18px;border-radius:28px}
+body.sun #askbtn,body.simple.sun #askbtn{box-shadow:0 8px 20px rgba(60,40,10,.25)}
+.chat{position:fixed;left:0;right:0;top:0;height:100%;z-index:150;background:var(--bg);display:flex;flex-direction:column;color:var(--ink)}
+.chat[hidden]{display:none}
+body.chaton{overflow:hidden}
+.chead{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));border-bottom:1px solid var(--line);background:var(--bg2);flex:none}
+.chead .sp{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.chead b{font-size:17px}
+.cmode{font-size:12px;font-weight:600;color:var(--mut)}
+.cmode.on{color:var(--teal)}
+.cmode.on::before{content:"● "}
+.cmsgs{flex:1;overflow-y:auto;padding:14px 12px 6px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.cm{display:flex;flex-direction:column;margin:0 0 12px}
+.cm.u{align-items:flex-end}
+.cm.a{align-items:flex-start}
+.cm .bub{max-width:88%;padding:10px 13px;border-radius:18px;line-height:1.45;font-size:15.5px;overflow-wrap:anywhere}
+.cm.u .bub{background:var(--teal);color:#04201d;border-bottom-right-radius:6px;white-space:pre-wrap;font-weight:500}
+.cm.u img{max-width:62%;max-height:260px;border-radius:14px;margin-bottom:6px;border:1px solid var(--line);object-fit:cover}
+.cm.a .bub{background:var(--bg2);border:1px solid var(--line);border-bottom-left-radius:6px}
+.cm.a .bub p{margin:0 0 7px}
+.cm.a .bub p:last-child{margin-bottom:0}
+.cm.a .bub ul,.cm.a .bub ol{margin:4px 0 7px;padding-left:20px}
+.cm.a .bub li{margin:3px 0}
+.cm.a .bub b{color:var(--ink)}
+.cacts{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.cact{text-align:left;padding:11px 13px;border-radius:13px;border:1.5px solid var(--teal);background:color-mix(in srgb,var(--teal) 15%,transparent);color:var(--ink);font:600 14.5px/1.3 Barlow,system-ui,sans-serif;cursor:pointer}
+.cact:active{transform:scale(.98)}
+.cact.done{border-color:var(--line);background:transparent;color:var(--mut)}
+.cnote{font-size:12.5px;color:var(--mut);margin:5px 6px 0;max-width:88%}
+.chello{text-align:center;padding:16px 8px 4px}
+.chello p{margin:8px auto;max-width:340px}
+.cface{font-size:46px;line-height:1}
+.cchips{margin:4px 0 12px;justify-content:flex-start}
+.cchips .chip{font-size:14.5px;min-height:40px;padding:7px 13px}
+.cset{margin:4px 0 12px}
+.cset summary{cursor:pointer}
+.cset ol{padding-left:20px;margin:6px 0 0}
+.cbar{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px;padding:8px 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg2);flex:none}
+.cbar textarea{flex:1;min-width:0;resize:none;height:46px;min-height:46px;max-height:120px;padding:12px 15px;border-radius:23px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.3 Barlow,system-ui,sans-serif;margin:0}
+.cbtn{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg3);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}
+.cbtn.send{background:var(--coral);border-color:var(--coral);color:#fff}
+.cbtn.stop{font-size:15px}
+.cimg{flex-basis:100%;display:flex;align-items:center;gap:8px}
+.cimg img{height:64px;max-width:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.cimg button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg3);color:var(--ink);padding:0}
+.dots{display:inline-flex;gap:4px;padding:4px 2px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:cdot 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}
+.dots i:nth-child(3){animation-delay:.3s}
+@keyframes cdot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+body.simple .cm .bub{font-size:17.5px}
+body.simple .cchips .chip{font-size:16px;min-height:46px}
+.askcard{display:flex;align-items:center;gap:12px;cursor:pointer}
+.askcard .sp{flex:1;min-width:0}
+.askcard i{font-style:normal;font-size:28px}
+#askbtn.mini{width:54px;padding:0;justify-content:center;gap:0}
+#askbtn.mini span{display:none}
+#askbtn.mini svg{width:24px;height:24px}
+body.simple #askbtn.mini{width:58px}
 
 </style>
 </head>
@@ -510,6 +576,8 @@ details.card>summary::marker{color:var(--coral)}
   <a href="#guide" data-tab="guide" class="adv"><svg viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4zM20 4h-6a3 3 0 0 0-1 .2M20 4v13.5h-6.5A2.5 2.5 0 0 0 11 20"/></svg><span>Guide</span></a>
 </nav>
 <button id="totop" type="button" aria-label="Back to top">↑</button>
+<button id="askbtn" type="button" aria-label="Ask the fishing AI"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9zM5 15l.7 1.8 1.8.7-1.8.7L5 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span>Ask AI</span></button>
+<div id="chat" class="chat" hidden role="dialog" aria-modal="true" aria-label="Ask the fishing AI"></div>
 <div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Add to the plan"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script type="application/json" id="report-seed">{"updated":"2026-12-20T04:52:00+11:00","headline":"No new reports have come out since 13 December, so this is still the latest available: whiting and bream are in the shallow beach gutters, salmon are on the deeper beaches, and snapper and flathead are biting outside. Prawns have been running in the Merimbula and Pambula lakes on falling tides at night.","water":"Around 20°C inshore off Tathra (cooler underneath off Merimbula), about 24°C in the backs of the Merimbula and Pambula lakes, up to 27°C in the Bega River, and about 22°C out on the shelf.","sections":[{"area":"Eden & Twofold Bay","items":["Still no Eden-only report. The nearest reef reports are from Long Point and the Haycock reefs just north of Eden, where snapper to about 50 cm and morwong have been biting.","Fishbrain logs for Twofold Bay (undated) are mostly snapper, silver trevally, salmon and kingfish, so a berley trail off the wharf is a good bet."]},{"area":"Beaches","items":["Salmon are on the beaches with deeper gutters: Tathra, Bournda, Dolphin Cove and Tura Beach were the picks.","Merimbula Main Beach and Pambula Beach down to the river mouth have shallower gutters with plenty of 30 cm whiting and the odd bream around half tide. Fresh beach worms work best."]},{"area":"Estuaries","items":["Merimbula front lake has bream, trevally, blackfish (luderick) and whiting. The top lake has tailor, trevally, dusky flathead of about 45–60 cm and the odd mulloway.","Pambula has lots of whiting at the entrance on beach worms and on poppers along the back edges at high tide, plus trevally, bream and dusky flathead up the river on the tide changes.","The Bega River is still closed to the sea and is giving up bream, whiting, the odd trevally and some big dusky flathead.","Prawns have been caught in the Merimbula and Pambula lakes on the falling tide into the night. General tip: prawns run best on dark nights, and the moon is full around Christmas Eve, so try the darkest hours."]},{"area":"Offshore","items":["Sand and tiger flathead around 42–45 cm in 35–50 m, best between Bournda Island and the Wallagoot Lake entrance and off Haycock. Expect the odd gurnard or gummy shark.","Snapper to about 50 cm and morwong on the Long Point and Haycock reefs. A few kingfish were caught off Tathra Wharf in early December.","Game fishing has been quiet locally, but boats out of Batemans Bay found yellowfin, albacore and mahi mahi, and the warmer water was expected to push down to Merimbula before Christmas."]}],"hot":["whiting","bream","salmon","trevally","snapper","dusky","tailor","luderick","morwong","prawns"],"sources":[{"name":"Tackle World Merimbula fishing report","url":"https://tackleworldmerimbula.com.au/fishing-report/","date":"2026-12-13"},{"name":"Merimbula Big Game & Lakes Angling Club report, week 49","url":"https://www.mbglac.com.au/fishing-report-week-49-december-6th-2026/","date":"2026-12-07"},{"name":"Fishbrain: Twofold Bay","url":"https://fishbrain.com/fishing-waters/IkXtPvOk/twofold-bay","date":""}]}</script>
@@ -2686,6 +2754,11 @@ function animateIn() { if (REDUCED) return; main.classList.remove("anim"); void 
 
 // ===================== render: today =====================
 const inText = ms => { const m = Math.round(ms / MIN); if (m < 1) return "now"; if (m < 60) return `in ${m} min`; const h = Math.floor(m / 60), r = m % 60; return `in ${h} h${r ? " " + r + " min" : ""}`; };
+function askCard(mum) {
+  const qs = mum ? ["Where's Clarrie fishing?", "Lunch ideas in Eden"] : ["What should I fish for right now?", "📷 What fish is this?"];
+  return `<section class="card"><div class="askcard" data-askopen=""><i aria-hidden="true">✨</i><div class="sp"><h3 style="margin:0">${mum ? "Ask a question" : "Ask the fishing AI"}</h3><div class="small mut">${mum ? "The plan, where Clarrie is, food, things to do, the weather" : "Tides, spots, rigs, your plan, or a photo of a fish"}</div></div><span class="mut" aria-hidden="true">›</span></div>
+    <div class="chips" style="margin-top:10px">${qs.map(q => `<button type="button" class="chip" data-askopen="${esc(q)}">${esc(q)}</button>`).join("")}</div></section>`;
+}
 function upNext(c) {
   const n = new Date(), td = tideAt(n), b = Math.max(...KINDS.map(k => bite(n, k, c)));
   const nx = TIDES.find(x => x.t > n && !x.est);
@@ -2708,7 +2781,7 @@ function rToday() {
   const approx = c.ext.some(e => e.approx);
   const isToday = ymd === todayYmd;
   let nowHtml = "";
-  if (isToday) nowHtml = upNext(c);
+  if (isToday) nowHtml = upNext(c) + askCard(false);
   if (false) {
     const n = new Date(), td = tideAt(n), b = Math.max(...KINDS.map(k => bite(n, k, c)));
     const nx = TIDES.find(x => x.t > n && !x.est);
@@ -2916,6 +2989,7 @@ function rSimpleToday() {
       <p class="say">${(bw => bw ? `The ${isT ? "next " : ""}best fishing time is <b>${fmtT(bw.start)} to ${fmtT(bw.end)}</b>.` : isT && wins.length ? "The best fishing times today are over." : "Travel day.")(bestWin(ymd))}</p></section>
     ${isT ? simpleNow(who) : ""}
     <section class="card"><h3 class="mh">${MI.cal}${who ? esc(who) + "'s plan" : "The plan"} ${isT ? "today" : "this day"}</h3><button class="btn coral addbig" type="button" data-addopen="1" data-addday="${ymd}">＋ Add to the plan</button>${simplePlanList(ymd)}</section>
+    ${isT ? askCard(true) : ""}
     ${simpleLatest(who)}
     ${w && w.src === "live" ? `<section class="card"><h3 class="mh">${MI.wx}Weather ${isT ? "now" : "at midday"}</h3>
       ${w.temp != null ? `<div class="line"><span>Temperature</span><b>${Math.round(w.temp)}°C</b></div>` : ""}
@@ -3731,7 +3805,7 @@ function dodgeBadges() {
   let lift = 0;
   const kids = [...document.body.children, ...[...document.documentElement.children].filter(x => x !== document.body && x !== document.head)];
   for (const el of kids) {
-    if (el.id === "tabs" || el.id === "toast" || el.id === "viewmenu" || el.id === "sharebar" || el.id === "days" || el.id === "main" || el.id === "totop" || el.id === "sheet" || el.classList.contains("confetti") || el.classList.contains("top") || el.tagName === "SCRIPT") continue;
+    if (el.id === "tabs" || el.id === "toast" || el.id === "viewmenu" || el.id === "sharebar" || el.id === "days" || el.id === "main" || el.id === "totop" || el.id === "sheet" || el.id === "askbtn" || el.id === "chat" || el.classList.contains("confetti") || el.classList.contains("top") || el.tagName === "SCRIPT") continue;
     let cs; try { cs = getComputedStyle(el); } catch (e) { continue; }
     if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") continue;
     const r = el.getBoundingClientRect();
@@ -3781,6 +3855,427 @@ if (hot && hot.ready) hot.ready(start); else start({});
 
 // offline support (works on Netlify; ignored where service workers aren't allowed)
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {} }
+
+
+// ===================== AI chat =====================
+// Three ways to answer, picked automatically:
+//  "claude"   - the Netlify site has an Anthropic API key set: /api/ask streams Claude's answer.
+//  "artifact" - running as the Claude backup link: asks Claude through the page's sample capability.
+//  "helper"   - offline or no AI set up: a built-in helper that answers from the app's own data.
+const CHAT = { open: false, busy: false, mode: null, checked: 0, img: null, abort: null, sample: null, err: null };
+state.chat = (store.get("ef_chat", []) || []).filter(m => m && (m.r === "u" || m.r === "a") && typeof m.t === "string").slice(-40);
+const saveChat = () => { const keep = state.chat.slice(-40).map(m => Object.assign({}, m, { busy: undefined })); if (!store.set("ef_chat", keep)) store.set("ef_chat", keep.map(m => Object.assign({}, m, { img: undefined }))); };
+
+const CHAT_SYS = `You are the AI helper built into a family's fishing and holiday app for Eden, on the far south coast of New South Wales, Australia. The family is staying at Aslings Beach, Eden, from 18 to 27 December 2026 (arriving 5pm on the 18th, leaving 12pm on the 27th). Clarrie made the app and does most of the fishing; Mum and family use it to see the plan and add things.
+Use APP DATA (live from the app) as the truth for times, tides, the plan and the log; don't invent tide times, scores or plan items. This is read on a phone: lead with the answer, keep it short (2 to 6 short lines or a short list), **bold** only the key thing, plain Australian English, metric units, 12-hour times like 6:30pm. Be practical: which spot, when, what rig and bait, where exactly to cast. Use the size and bag limits in APP DATA (NSW DPI); if unsure, say to check the NSW DPI FishSmart app; never suggest keeping undersize or protected fish. Safety first: no rock fishing when the swell or wind is up, lifejacket on rocks, never alone; warn about spiny or venomous catches and that toadfish are deadly to eat. You can't see opening hours or prices, so say to check them. For a fish photo give the likely species, the features you used, how sure you are, and the limits. Stay on fishing, the trip, Eden and the family's plans. If MODE is mum, be warm and simple, no jargon.
+Actions (the app shows these as buttons the person taps to confirm; never say something is already added or logged): offer adding to the plan with a line [[plan|YYYY-MM-DD|HH:MM|minutes|type|title|place]] (type: fish, meal, travel, activity, beach, shop, other; trip dates only; at most 5). Offer logging a catch they tell you about with [[log|fishid|length cm or blank|spotid|kept or released|HH:MM or blank|YYYY-MM-DD or blank]]. Offer opening a page with [[open|target|fishid]], [[open|spots|spotid]], [[open|plan|YYYY-MM-DD]], [[open|guide|]] or [[open|log|]]. Put action lines at the end and don't explain them.`;
+
+// ---------- words the app understands ----------
+const FALIAS = { portjackson: ["port jackson", "pj shark", "shark"], sweep: ["sweep"], salmon: ["salmon"], tailor: ["tailor"], bream: ["bream"], tarwhine: ["tarwhine"], whiting: ["whiting"], dusky: ["dusky", "flathead", "flatty", "flatties"], bluespot: ["bluespot", "sand flathead", "flathead", "flatty", "flatties"], snapper: ["snapper", "pinkie", "pinky"], mulloway: ["mulloway", "jewfish", "jewie"], kingfish: ["kingfish", "kingy", "kingie", "kingies", "kingys"], trevally: ["trevally", "trev"], luderick: ["luderick", "blackfish"], drummer: ["drummer", "rock blackfish"], bonito: ["bonito", "bonnie", "bonitos"], yakka: ["yakka", "yakkas", "scad"], slimy: ["slimy", "slimies", "mackerel"], leatherjacket: ["leatherjacket", "leatherjackets", "leatherie", "leathery"], squid: ["squid", "calamari"], flounder: ["flounder"], morwong: ["morwong"] };
+const SALIAS = { aslings: ["aslings", "asling", "main beach"], curalo: ["curalo", "lake", "boardwalk"], snugcove: ["snug cove", "wharf", "breakwall", "breakwater", "navy wharf", "harbour", "harbor", "snug"], cocora: ["cocora"], quarantine: ["quarantine"], kiah: ["kiah", "towamba", "boydtown"], northhead: ["north head", "eagles claw", "eagle claw"], longbeach: ["long beach"], boydstower: ["boyds tower", "boyd's tower", "boyds", "red point"] };
+const BALIAS = { worms: ["worm", "worms", "beachworm", "beach worm"], pipis: ["pipi", "pipis", "pippi", "pippies", "pippis"], nippers: ["nipper", "nippers", "yabby", "yabbies"], prawns: ["prawn", "prawns", "prawning"] };
+const hasWord = (q, w) => new RegExp("(^|[^a-z])" + w.replace(/[.*+?^${}()|[\]\\']/g, "\\$&") + "([^a-z]|$)", "i").test(q);
+const findIn = (q, map, max) => Object.keys(map).filter(k => map[k].some(w => hasWord(q, w))).slice(0, max);
+
+// ---------- what the AI gets told about right now ----------
+function wxBit(w) {
+  if (!w) return "no live weather";
+  const p = [];
+  if (w.temp != null) p.push(Math.round(w.temp) + "°C");
+  if (w.wind != null) p.push(`wind ${Math.round(w.wind)} km/h ${dirTxt(w.dir)}${w.gust != null ? " gusting " + Math.round(w.gust) : ""}`);
+  const wv = w.wave != null ? w.wave : w.swell; if (wv != null) p.push(`waves ${wv.toFixed(1)} m${w.speriod ? " (" + Math.round(w.speriod) + " s swell)" : ""}`);
+  if (w.sst != null) p.push(`sea ${w.sst.toFixed(0)}°C`);
+  if (w.rain != null) p.push(`rain chance ${Math.round(w.rain)}%`);
+  if (w.cloud != null) p.push(`cloud ${Math.round(w.cloud)}%`);
+  return p.join(", ") || "no live weather";
+}
+const dLab = d => d === todayYmd ? "today" : d === addDays(todayYmd, 1) ? "tomorrow" : dayLabel(d, { weekday: "long", day: "numeric", month: "short" });
+const tLab = t => { const d = ymdOf(t); return `${fmtT(t)}${d === todayYmd ? "" : " " + dLab(d)}`; };
+function aiContext(q, withImg) {
+  const now = new Date(), L = [], ql = String(q || "").toLowerCase();
+  const sh = state.shared, inT = DAYS.includes(todayYmd);
+  L.push(`NOW: ${now.toLocaleString("en-AU", { timeZone: TZ, weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit" })} (Eden time). ${inT ? `Trip day ${DAYS.indexOf(todayYmd) + 1} of ${DAYS.length}.` : todayYmd < TRIP.start ? "The trip hasn't started yet." : "The trip is over."}`);
+  L.push(`APP USER: ${sh ? "family member viewing Clarrie's shared plan" : "Clarrie (owner of the app)"}${isSimple() ? ", Mum mode on" : ""}.`);
+  const tides = TIDES.filter(x => x.t > now - HR && x.t < +now + 40 * HR && !x.est).slice(0, 6);
+  L.push("TIDES: " + (tides.map(x => `${x.type === "H" ? "high" : "low"} ${x.h.toFixed(1)} m ${tLab(x.t)}`).join("; ") || "none in range"));
+  const td = tideAt(now); if (td) L.push(`TIDE NOW: ${td.rising ? "rising" : "falling"}, ${td.h.toFixed(1)} m.`);
+  for (const d of [todayYmd, addDays(todayYmd, 1)]) { const ev = ctx(d).ev; L.push(`SUN & MOON ${dLab(d)}: sunrise ${fmtT(ev.sunrise)}, sunset ${fmtT(ev.sunset)}, moon ${Math.round(ev.illum.fraction * 100)}% lit (${ev.illum.phase < 0.5 ? "waxing" : "waning"}).`); }
+  L.push("WEATHER NOW: " + wxBit(condAt(now)) + (state.useManual ? " (set by hand)" : ""));
+  const nx = []; for (let h = 3; h <= 36; h += 3) { const t = new Date(Math.floor(now / HR) * HR + h * HR), w = condAt(t); if (w && w.src === "live") nx.push(`${tLab(t)}: ${wxBit(w)}`); }
+  if (nx.length) L.push("FORECAST (3-hourly):\n" + nx.join("\n"));
+  const ses = [];
+  for (const d of [todayYmd, addDays(todayYmd, 1), addDays(todayYmd, 2)]) {
+    if (!DAYS.includes(d)) continue;
+    for (const s of sessions(d)) { if (s.end < now) continue; const pk = s.picks.filter(p => p.score > 0).slice(0, 3); ses.push(`${dLab(d)} ${s.label} ${fmtT(s.start)}–${fmtT(s.end)}: ` + (pk.map(p => `${p.sp.name} score ${p.score}/100, ${p.saf.txt.toLowerCase()} (${p.play.title}: ${p.play.bait}; rig ${p.play.rig})`).join(" | ") || "nothing worth it")); }
+    L.push(`DAY RATING ${dLab(d)}: ${dayScore(d)}/100 (${WORD[stars(dayScore(d))]}).`);
+  }
+  if (ses.length) L.push("BEST SESSIONS & SPOTS:\n" + ses.join("\n"));
+  if (inT || todayYmd < TRIP.start) L.push("SPOTS RIGHT NOW (bite score, safety): " + spotRows(now).filter(r => r.s.area === "eden").map(r => `${r.s.name} ${r.sc} ${r.saf.txt}`).join("; "));
+  const odds = FISH.filter(f => !f.logOnly && FISHPREF[f.id]).map(f => { const fd = fishDays(f.id), t = fd.find(x => x.d === todayYmd), b = fd.slice().sort((a, c) => c.chance - a.chance)[0]; return b ? { f, t, b } : null; }).filter(Boolean).sort((a, b) => (b.t ? b.t.chance : 0) - (a.t ? a.t.chance : 0));
+  if (odds.length) L.push("CATCH CHANCES (best window left today | best day of the trip):\n" + odds.map(o => `${o.f.name} [${o.f.id}]: ${o.t ? `${Math.round(o.t.chance * 100)}% at ${o.t.sp.name} ${fmtT(o.t.start)}–${fmtT(o.t.end)}` : "none left today"} | ${Math.round(o.b.chance * 100)}% ${dLab(o.b.d)} at ${o.b.sp.name} ${fmtT(o.b.start)}`).join("\n"));
+  const bw = []; for (const d of [todayYmd, addDays(todayYmd, 1)]) for (const w of baitWindows(d)) if (!w.none && w.end > now && w.score >= 40) bw.push(`${w.b.name} ${dLab(d)} ${fmtT(w.start)}–${fmtT(w.end)} (${baitWord(w.score).toLowerCase()})`);
+  if (bw.length) L.push("BAIT GATHERING WINDOWS: " + bw.join("; "));
+  const pl = [];
+  for (const d of DAYS.filter(x => x >= todayYmd && x <= TRIP.end).slice(0, 4)) {
+    const it = planItems(d).filter(i => !(i.sug && i.end <= now));
+    pl.push(`${dLab(d)} (${d}): ` + (it.map(i => `${fmtT(i.start)}–${fmtT(i.end)} ${i.title}${i.sug ? " (suggested fishing time, not added)" : ""}${i.spot ? " at " + spotName(i.spot) : i.place ? " at " + i.place : ""}${i.fam ? ` [added by ${i.by || "family"}]` : ""}`).join("; ") || "nothing planned"));
+  }
+  if (pl.length) L.push("PLAN:\n" + pl.join("\n"));
+  const fsh = sh ? sh.fishing : state.fishing;
+  if (fsh) L.push(`FISHING NOW: Clarrie has been fishing at ${spotName(fsh.spot)} since ${fmtT(new Date(fsh.start))}.`);
+  const cs = catchesOf().slice().sort((a, b) => a.time - b.time);
+  if (cs.length) {
+    const by = {}; cs.forEach(c => { by[c.fish] = (by[c.fish] || 0) + 1; });
+    L.push(`CATCH LOG: ${cs.length} fish, ${cs.filter(c => c.kept).length} kept. ` + Object.entries(by).map(([f, n]) => `${n} ${shortFish(f)}`).join(", ") + ".\nRecent: " + cs.slice(-12).map(c => `${tLab(new Date(c.time))} ${shortFish(c.fish)}${c.len ? " " + c.len + " cm" : ""} ${c.kept ? "kept" : "released"} at ${spotName(c.spot) || c.spot}${c.bait ? " on " + c.bait : ""}`).join("; "));
+  } else L.push("CATCH LOG: nothing logged yet.");
+  const r = state.report; if (r) L.push(`LOCAL FISHING REPORT (updated ${new Date(r.updated).toLocaleDateString("en-AU", { timeZone: TZ, day: "numeric", month: "short" })}): ${r.headline}${r.water ? " " + r.water : ""}${(r.sections || []).map(s => ` ${s.area}: ${s.items.join(" ")}`).join("")}`);
+  L.push("FISH (id = name: min size, max size, bag):\n" + FISH.map(f => `${f.id} = ${f.name}: ${f.min ? "min " + f.min + " cm" : "no min"}${f.max ? ", max " + f.max + " cm" : ""}, bag ${f.bag || "none"}`).join("; "));
+  L.push("SPOTS (id = name, type, how to get there): " + SPOTS.map(s => `${s.id} = ${s.name} (${s.area === "eden" ? "" : s.area + ", "}${s.type}, ${s.time})`).join("; "));
+  let fids = findIn(ql, FALIAS, 3), sids = findIn(ql, SALIAS, 2), bids = findIn(ql, BALIAS, 2);
+  if (!fids.length && !withImg && /fish|catch|bite|biting|rig|cast/.test(ql) && odds[0]) fids = odds.slice(0, 2).map(o => o.f.id);
+  if (!sids.length && /where|spot|cast|go/.test(ql) && ses.length) { const t = sessions(todayYmd).concat(sessions(addDays(todayYmd, 1))).find(s => s.end > now); const p = t && t.picks.find(x => x.score > 0); if (p) sids = [p.sp.id]; }
+  for (const id of fids) { const D = DETAIL[id], f = FISHBY[id]; if (D) L.push(`GUIDE ${f.name}: Find them: ${D.find} Where to cast: ${D.cast} Bait: ${D.bait} Steps: ${(D.steps || []).join(" ")} Landing: ${D.land} Mistakes: ${D.mistakes}`); }
+  for (const id of sids) { const S = SATREAD[id], sp = SPOTBY[id]; if (sp) L.push(`SPOT ${sp.name}: ${sp.about} Best: ${sp.best}${sp.getthere ? " Getting there: " + sp.getthere : ""}${S ? ` Satellite read: ${S.read} Pinpoints: ${S.hs.map(h => `${h[3]}: ${h[4]}`).join(" ")}` : ""}`); }
+  for (const id of bids) { const B = BAITDETAIL[id]; if (B) L.push(`BAIT GUIDE ${id}: ${B.find} Where: ${B.where} Steps: ${(B.steps || []).join(" ")} Mistakes: ${B.mistakes} Rule: ${B.rule}`); }
+  if (withImg) L.push("LOCAL SPECIES ID NOTES:\n" + FISH.map(f => `${f.id} = ${f.name}: ${f.id_ || ""}`).join("\n"));
+  return L.join("\n").slice(0, 38000);
+}
+
+// ---------- actions in answers ----------
+function parseActs(raw) {
+  const acts = [];
+  const clean = String(raw || "").replace(/\[\[(plan|log|open)\|([^\]\n]*)\]\]/g, (m, kind, rest) => {
+    const p = rest.split("|").map(x => x.trim());
+    if (kind === "plan") {
+      const [d, start, mins, type, title, place] = p;
+      if (DAYS.includes(d) && /^\d\d:\d\d$/.test(start) && title) acts.push({ kind, d, start, mins: clamp(parseInt(mins) || 60, 15, 600), type: KIND[type] ? type : "other", title: title.slice(0, 80), place: (place || "").slice(0, 80) });
+    } else if (kind === "log") {
+      const [fish, len, spot, kept, time, d] = p;
+      if (FISHBY[fish]) acts.push({ kind, fish, len: parseFloat(len) > 0 && parseFloat(len) < 300 ? Math.round(parseFloat(len) * 10) / 10 : null, spot: SPOTBY[spot] ? spot : null, kept: /^(kept|keep|yes|y|true)$/i.test(kept || ""), time: /^\d\d:\d\d$/.test(time || "") ? time : null, d: /^\d{4}-\d\d-\d\d$/.test(d || "") ? d : null });
+    } else {
+      const [tab, arg] = p;
+      if (["target", "spots", "plan", "guide", "log", "today"].includes(tab)) acts.push({ kind, tab, arg: arg || "" });
+    }
+    return "";
+  }).replace(/\[\[[^\]]*$/, "").replace(/\n{3,}/g, "\n\n").trim();
+  return { clean, acts: acts.slice(0, 8) };
+}
+function actLabel(a) {
+  if (a.kind === "plan") return `${TICON[a.type] || "➕"} Add to plan: ${a.title}, ${dLab(a.d)} ${fmtT(hm(a.d, a.start))}`;
+  if (a.kind === "log") return `🐟 Log: ${shortFish(a.fish)}${a.len ? " " + a.len + " cm" : ""}${a.kept ? ", kept" : ", released"}`;
+  const nm = { target: "How to catch " + (FISHBY[a.arg] ? shortFish(a.arg) : "it"), spots: "Open " + (SPOTBY[a.arg] ? SPOTBY[a.arg].name : "the spots map"), plan: "Open the plan" + (DAYS.includes(a.arg) ? " for " + dLab(a.arg) : ""), guide: "Open the guide", log: "Open the catch log", today: "Open Today" };
+  return "↗ " + nm[a.tab];
+}
+function runAct(a) {
+  if (a.kind === "plan") {
+    if (!DAYS.includes(a.d) || a.d > TRIP.end) { toast("That day isn't part of the trip"); return false; }
+    const end = addMins(a.start, a.mins || 60), pl = a.place.toLowerCase();
+    const spot = pl ? SPOTS.find(s => s.id === pl || s.name.toLowerCase() === pl || (SHORT[s.id] || "").toLowerCase() === pl) : null;
+    if (canOwn() && !state.shared) { P(a.d).blocks.push({ id: "a" + Date.now() + Math.random().toString(36).slice(2, 5), type: a.type, title: a.title, start: a.start, end, spot: spot ? spot.id : null, place: spot ? "" : a.place }); savePlan(); }
+    else famOp({ op: "add", item: { id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), d: a.d, type: a.type, title: a.title, start: a.start, end, place: spot ? spot.name : a.place, by: store.get("ef_byname", "") || "Family", at: Date.now() } });
+    toast(`Added to ${dLab(a.d) === "today" ? "today's" : dLab(a.d) === "tomorrow" ? "tomorrow's" : dLab(a.d) + "'s"} plan${canLive ? " · family can see it" : ""}`);
+    return true;
+  }
+  if (a.kind === "log") {
+    if (state.shared) { toast("Only Clarrie's phone can log catches"); return false; }
+    const d = a.d && DAYS.includes(a.d) ? a.d : todayYmd, t = a.time ? new Date(`${d}T${a.time}:00+11:00`).valueOf() : Date.now();
+    const c = { id: "c" + Date.now(), fish: a.fish, len: a.len, kept: a.kept, time: Math.min(t, Date.now()), spot: a.spot || (state.fishing ? state.fishing.spot : "aslings"), bait: "", notes: "Logged from the AI chat" };
+    c.cond = catchCond(c); if (c.len && estW(c.fish, c.len)) c.wt = Math.round(estW(c.fish, c.len));
+    state.catches.push(c); saveCatches();
+    const lg = legal(c.fish, c.len); toast(lg && !lg.ok && c.kept ? lg.msg : `${shortFish(c.fish)} logged`);
+    return true;
+  }
+  closeChat(true);
+  if (a.tab === "target" && FISHBY[a.arg]) state.target = a.arg;
+  if (a.tab === "plan" && DAYS.includes(a.arg)) state.day = a.arg;
+  go(a.tab);
+  return true;
+}
+
+// ---------- the built-in helper (works offline, no AI) ----------
+function helperAnswer(q, hadImg) {
+  const ql = q.toLowerCase(), now = new Date(), out = [], acts = [];
+  const fids = findIn(ql, FALIAS, 2), sids = findIn(ql, SALIAS, 1), bids = findIn(ql, BALIAS, 1);
+  const tomorrow = /tomorrow/.test(ql), dd = tomorrow ? addDays(todayYmd, 1) : todayYmd;
+  const sh = state.shared;
+  if (hadImg) out.push("I can't identify fish from photos without the AI switched on. Compare it with the fish pictures in the Guide, and check the NSW DPI FishSmart app before you keep it.");
+  // add something to the plan: "add dinner at 6:30 tonight"
+  const am = q.match(/\b(?:add|book|put)\b\s+(.{2,40}?)\s+(?:at|for)\s+(\d{1,2})(?::|\.)?(\d\d)?\s*(am|pm)?\b/i);
+  if (am) {
+    let h = +am[2]; const m = am[3] ? +am[3] : 0, ap = (am[4] || "").toLowerCase() || (/tonight|dinner|tea\b|evening/.test(ql) ? "pm" : ""); if (ap === "pm" && h < 12) h += 12; if (ap === "am" && h === 12) h = 0;
+    if (!ap && h >= 1 && h <= 7) h += 12;
+    const title = am[1].replace(/\b(a|an|the|our|my|some)\b/gi, "").replace(/\b(today|tonight|tomorrow)\b/gi, "").replace(/\s+/g, " ").trim().replace(/^./, c => c.toUpperCase());
+    const type = /dinner|lunch|breakfast|tea\b|brunch|coffee|cafe|fish and chips|eat|pub|restaurant|ice ?cream/.test(ql) ? "meal" : /drive|travel|leave|arrive/.test(ql) ? "travel" : /swim|beach|snorkel/.test(ql) ? "beach" : /shop|buy|groceries|tackle/.test(ql) ? "shop" : /fish/.test(ql) ? "fish" : "activity";
+    if (h < 24 && m < 60 && title) { const st = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0"); out.push(`Tap below to add **${title}** at ${fmtT(hm(dd, st))} ${dLab(dd)}.`); acts.push(`[[plan|${dd}|${st}|60|${type}|${title}|]]`); }
+  }
+  if (!out.length || (out.length === 1 && hadImg && q.trim())) {
+    if (/where('?s| is| are)?\s+(clarrie|he|she|they)\b|\bclarrie\b.*\bfishing\b|fishing now|\bis (clarrie|he|she) fishing/.test(ql)) {
+      const f = sh ? sh.fishing : state.fishing;
+      out.push(f ? `**${sh ? "Clarrie is" : "You're"} fishing at ${spotName(f.spot)}** (since ${fmtT(new Date(f.start))}).` : `${sh ? "Clarrie isn't" : "You're not"} marked as fishing right now.`);
+      const nx = planItems(todayYmd).find(i => i.end > now && i.type === "fish" && !i.sug); if (nx) out.push(`Next planned fishing: ${nx.title} ${fmtT(nx.start)}–${fmtT(nx.end)}${nx.spot ? " at " + spotName(nx.spot) : ""}.`);
+    } else if (bids.length) {
+      const B = BAITDETAIL[bids[0]], bw = [todayYmd, addDays(todayYmd, 1)].flatMap(d => baitWindows(d)).find(w => !w.none && w.end > now && w.b.id === bids[0]);
+      if (bw) out.push(`**Next good time:** ${dLab(bw.ymd)} ${fmtT(bw.start)}–${fmtT(bw.end)} (${baitWord(bw.score).toLowerCase()}).`);
+      out.push(B.where, ...(B.steps || []).slice(0, 4).map((s, i) => `${i + 1}. ${s}`));
+      if (B.rule) out.push("**Rule:** " + B.rule);
+      acts.push("[[open|guide|]]");
+    } else if (fids.length && /size|limit|bag|legal|keep|how (big|many)|minimum|undersize/.test(ql)) {
+      fids.forEach(id => { const f = FISHBY[id]; out.push(`**${f.name}:** ${f.min ? "min " + f.min + " cm" : "no minimum size"}${f.max ? ", max " + f.max + " cm" : ""}, bag limit ${f.bag || "none"} a day.`); });
+      out.push("Measure from the tip of the snout to the end of the tail. Rules can change: check the NSW DPI FishSmart app.");
+    } else if (fids.length) {
+      const id = fids[0], f = FISHBY[id], D = DETAIL[id], fd = fishDays(id), t = fd.find(x => x.d === dd) || fd[0];
+      if (t) out.push(`**Best ${t.d === todayYmd ? "today" : dLab(t.d)}:** ${t.sp.name}, ${fmtT(t.start)}–${fmtT(t.end)} (about ${Math.round(t.chance * 100)}% chance).`);
+      if (D) { out.push("**Where to cast:** " + D.cast, "**Bait:** " + D.bait); (D.steps || []).slice(0, 3).forEach((s, i) => out.push(`${i + 1}. ${s}`)); }
+      if (!state.shared || !isSimple()) acts.push(`[[open|target|${id}]]`);
+    } else if (/tide/.test(ql)) {
+      const td = tideAt(now); if (td) out.push(`**Tide is ${td.rising ? "rising" : "falling"}** (${td.h.toFixed(1)} m now).`);
+      TIDES.filter(x => x.t > now && !x.est).slice(0, 4).forEach(x => out.push(`- ${x.type === "H" ? "High" : "Low"} ${x.h.toFixed(1)} m at ${tLab(x.t)}`));
+    } else if (/weather|wind|swell|wave|rain|hot|cold|temperature|storm/.test(ql)) {
+      out.push("**Now:** " + wxBit(condAt(now)) + ".");
+      [3, 6, 9, 12].forEach(h => { const t = new Date(+now + h * HR), w = condAt(t); if (w && w.src === "live") out.push(`- ${fmtT(t)}: ${wxBit(w)}`); });
+      if (!state.wx) out.push("Tap the dot at the top to update the weather when you have signal.");
+    } else if (/safe|rocks?\b|dangerous|rough/.test(ql)) {
+      spotRows(now).filter(r => r.s.area === "eden").slice(0, 9).forEach(r => out.push(`- ${r.s.name}: **${r.saf.txt}**. ${r.saf.why}`));
+      out.push("Always look at the water for 15 minutes before going onto rocks, wear a lifejacket and never fish rocks alone.");
+    } else if (/plan.*fish|fish.*plan/.test(ql) && DAYS.includes(dd)) {
+      const ss = sessions(dd).filter(x => x.end > now);
+      out.push(ss.length ? `**Fishing plan for ${dLab(dd)}:**` : `No more good fishing sessions ${dLab(dd)}.`);
+      ss.forEach(x => { const p = x.picks.find(y => y.score > 0); if (!p) return; out.push(`- **${fmtT(x.start)}–${fmtT(x.end)} ${x.label}:** ${p.sp.name} for ${p.play.fish.map(fishLow).join(", ")}. ${p.play.bait}.`); if (!sh) acts.push(`[[plan|${dd}|${fmtT0(x.start)}|${Math.round((x.end - x.start) / MIN)}|fish|${x.label}|${p.sp.name}]]`); });
+    } else if (/plan|what'?s on|today|tonight|schedule|doing/.test(ql) && !/fish for|catch|best time|where should/.test(ql)) {
+      const it = planItems(dd).filter(i => !i.sug && i.end > (dd === todayYmd ? now : 0));
+      out.push(it.length ? `**${dLab(dd) === "today" ? "Today" : "Tomorrow"}:**` : `Nothing planned ${dLab(dd)} yet.`);
+      it.forEach(i => out.push(`- ${fmtT(i.start)} ${TICON[i.type] || ""} ${i.title}${i.spot ? " at " + spotName(i.spot) : i.place ? " at " + i.place : ""}${i.fam ? ` (added by ${i.by || "family"})` : ""}`));
+      acts.push(`[[open|plan|${dd}]]`);
+    } else if (/caught|catches|my log|how many/.test(ql)) {
+      const cs = catchesOf(); out.push(cs.length ? `**${cs.length} fish logged**, ${cs.filter(c => c.kept).length} kept.` : "No catches logged yet.");
+      cs.slice().sort((a, b) => b.time - a.time).slice(0, 5).forEach(c => out.push(`- ${shortFish(c.fish)}${c.len ? " " + c.len + " cm" : ""} at ${spotName(c.spot) || c.spot}, ${tLab(new Date(c.time))}`));
+      if (!sh) acts.push("[[open|log|]]");
+    } else if (/eat|lunch|dinner|breakfast|food|cafe|restaurant|rain|do today|activities|things to do|kids|bored/.test(ql)) {
+      const ideas = (typeof TRIPIDEAS !== "undefined" ? TRIPIDEAS : []).filter(x => /eat|lunch|dinner|food|cafe|breakfast/.test(ql) ? x[0] === "meal" : /rain/.test(ql) ? x[0] !== "beach" : true).slice(0, 5);
+      out.push(ideas.length ? "**Some ideas around Eden** (check opening hours first):" : "Have a look at the trip ideas on the Plan page.");
+      ideas.forEach(x => out.push(`- ${TICON[x[0]] || ""} **${x[1]}** (${x[2]}): ${x[4]}`));
+      acts.push(`[[open|plan|${dd}]]`);
+    } else if (/where|what should|best|fish for|go fishing|now|right now|tonight|morning|catch/.test(ql) || !q.trim()) {
+      let nxt = null; for (const d of [todayYmd, addDays(todayYmd, 1)]) { if (tomorrow && d === todayYmd) continue; for (const s of sessions(d)) if (s.end > now && !nxt) nxt = s; }
+      const p = nxt && nxt.picks.find(x => x.score > 0);
+      if (p) {
+        out.push(`**${nxt.start > now ? "Next" : "On now"}: ${nxt.label}, ${fmtT(nxt.start)}–${fmtT(nxt.end)}${ymdOf(nxt.start) === todayYmd ? "" : " " + dLab(ymdOf(nxt.start))}**`);
+        out.push(`Go to **${p.sp.name}** for ${p.play.fish.map(fishLow).join(", ")} (${p.saf.txt.toLowerCase()}).`);
+        out.push(`**Bait:** ${p.play.bait}.`, `**Tip:** ${p.play.tip}`);
+        const alt = nxt.picks.filter(x => x.score > 0)[1]; if (alt) out.push(`Backup: ${alt.sp.name} (${alt.play.title.toLowerCase()}).`);
+        if (!sh) acts.push(`[[plan|${ymdOf(nxt.start)}|${fmtT0(nxt.start)}|${Math.round((nxt.end - nxt.start) / MIN)}|fish|${nxt.label}|${p.sp.name}]]`, `[[open|spots|${p.sp.id}]]`);
+      } else out.push("No more good fishing sessions in the next day or so.");
+    } else {
+      out.push("I'm the built-in helper, so I can only answer from the app's own info. Try asking about the best time to fish, tides, weather, a fish (like bream or salmon), bait like pipis or worms, today's plan, or say “add dinner at 6:30pm”.");
+    }
+  }
+  return out.join("\n") + (acts.length ? "\n" + acts.join("\n") : "");
+}
+const fishLow = id => shortFish(id).replace(/^(?!Australian|Port Jackson)\S/, c => c.toLowerCase());
+const fmtT0 = t => t.toLocaleTimeString("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false });
+
+// ---------- talking to Claude ----------
+async function chatMode(force) {
+  if (!force && CHAT.mode && Date.now() - CHAT.checked < 10 * MIN) return CHAT.mode;
+  let mode = "helper";
+  if (canLive && navigator.onLine) {
+    try {
+      const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 6000);
+      const r = await fetch("/api/ask", { cache: "no-store", signal: ctl.signal }); clearTimeout(tm);
+      if (r.ok && (r.headers.get("content-type") || "").includes("json")) { const j = await r.json(); if (j && j.ai) mode = "claude"; }
+    } catch (e) {}
+  }
+  if (mode === "helper" && window.claude && typeof window.claude.use === "function") {
+    try { if (!CHAT.sample) CHAT.sample = await Promise.race([window.claude.use("sample"), new Promise(r => setTimeout(() => r(null), 9000))]); } catch (e) { CHAT.sample = null; }
+    if (CHAT.sample) mode = "artifact";
+  }
+  CHAT.mode = mode; CHAT.checked = Date.now();
+  return mode;
+}
+function convo(upTo) {
+  const h = state.chat.slice(0, upTo).filter(m => !m.err && (m.t || m.img)).slice(-12);
+  while (h.length && h[0].r !== "u") h.shift();
+  return h;
+}
+async function askClaude(hist, q, img, onDelta) {
+  const msgs = hist.map(m => ({ role: m.r === "u" ? "user" : "assistant", text: m.t || (m.img ? "What fish is this?" : "") }));
+  if (img) msgs[msgs.length - 1].image = { type: "image/jpeg", data: img.data };
+  const ctl = new AbortController(); CHAT.abort = ctl;
+  const r = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: msgs, context: aiContext(q, !!img), mum: isSimple() }), signal: ctl.signal });
+  if (!r.ok || !r.body) { let j = {}; try { j = await r.json(); } catch (e) {} const er = new Error(j.error || "upstream"); er.code = j.error || "upstream"; er.which = j.which; throw er; }
+  const rd = r.body.getReader(), dec = new TextDecoder(); let txt = "";
+  for (;;) { const { value, done } = await rd.read(); if (done) break; txt += dec.decode(value, { stream: true }); onDelta(txt); }
+  return txt;
+}
+async function askArtifact(hist, q, img, onDelta) {
+  const msgs = hist.map(m => ({ role: m.r === "u" ? "user" : "assistant", content: m.t || "What fish is this?" }));
+  msgs[0] = { role: "user", content: `${CHAT_SYS}\n\nMODE: ${isSimple() ? "mum" : "full"}\n\nAPP DATA:\n${aiContext(q, !!img)}\n\n---\n\n${msgs[0].content}` };
+  const ctl = new AbortController(); CHAT.abort = ctl;
+  const opts = { onText: ({ text }) => onDelta(text === "Thinking..." ? "" : text), signal: ctl.signal, cache: false, modelTier: "default" };
+  if (img) { try { const lim = await CHAT.sample.limits(); if (lim && lim.images) opts.images = [img.blob]; } catch (e) {} }
+  const res = await CHAT.sample(msgs, opts);
+  return res && res.text || "";
+}
+const CHATERR = {
+  off: "The AI isn't switched on for this app yet, so the built-in helper answered.",
+  limit: "The app has used its AI messages for today, so the built-in helper answered.",
+  key: "The AI key set up on Netlify isn't working, so the built-in helper answered.",
+  credit: "The AI account is out of credit, so the built-in helper answered.",
+  busy: "The AI is busy right now, so the built-in helper answered. Try again in a minute.",
+  rate_limited: "Claude is busy for you right now, so the built-in helper answered. Try again shortly.",
+  not_granted: "Claude wasn't allowed to answer here, so the built-in helper answered."
+};
+async function sendChat(text) {
+  if (CHAT.busy) return;
+  const q = String(text || "").trim().slice(0, 1500), img = CHAT.img;
+  if (!q && !img) return;
+  state.chat.push({ r: "u", t: q, img: img ? img.thumb : undefined, at: Date.now() });
+  CHAT.img = null;
+  const a = { r: "a", t: "", at: Date.now(), busy: true }; state.chat.push(a);
+  CHAT.busy = true; renderChat(); scrollChat(true);
+  const idx = state.chat.length - 1, hist = convo(idx);
+  const mode = await chatMode();
+  let note = "";
+  const onDelta = txt => { a.t = txt; paintMsg(idx); scrollChat(); };
+  try {
+    if (mode === "claude") { a.src = "ai"; a.t = await askClaude(hist, q, img, onDelta); }
+    else if (mode === "artifact") { a.src = "ai"; a.t = await askArtifact(hist, q, img, onDelta); }
+    else { a.src = "helper"; a.t = helperAnswer(q, !!img); }
+    if (!a.t.trim()) throw Object.assign(new Error("empty"), { code: "empty" });
+  } catch (e) {
+    if (e && e.name === "AbortError") { a.t = a.t || "(Stopped.)"; }
+    else {
+      const code = (e && e.code) || "net";
+      if (code === "off") { CHAT.mode = "helper"; CHAT.checked = Date.now(); }
+      if (code === "not_granted") { CHAT.sample = null; CHAT.mode = "helper"; CHAT.checked = Date.now(); }
+      note = CHATERR[code] || (navigator.onLine ? "The AI didn't answer, so the built-in helper did." : "You're offline, so the built-in helper answered.");
+      a.src = "helper"; a.t = (a.t && a.t.length > 40 ? a.t + "\n\n" : "") + helperAnswer(q, !!img);
+    }
+  }
+  a.busy = false; a.note = note || undefined; CHAT.busy = false; CHAT.abort = null;
+  saveChat(); renderChat(); scrollChat(true);
+}
+
+// ---------- drawing the chat ----------
+function mdLite(s) {
+  const lines = esc(s).split("\n"), out = []; let list = null;
+  const inl = x => x.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])\*(?!\s)(.+?)\*(?=[\s).,!?]|$)/g, "$1<i>$2</i>");
+  for (const ln of lines) {
+    const m = ln.match(/^\s*(?:[-•*]|(\d+)[.)])\s+(.*)$/);
+    if (m) { const tag = m[1] ? "ol" : "ul"; if (!list || list.tag !== tag) { if (list) out.push(`</${list.tag}>`); list = { tag }; out.push(`<${tag}>`); } out.push(`<li>${inl(m[2])}</li>`); continue; }
+    if (list) { out.push(`</${list.tag}>`); list = null; }
+    const h = ln.match(/^\s*#{1,4}\s+(.*)$/);
+    if (h) out.push(`<p><b>${inl(h[1])}</b></p>`); else if (ln.trim()) out.push(`<p>${inl(ln)}</p>`);
+  }
+  if (list) out.push(`</${list.tag}>`);
+  return out.join("");
+}
+function msgHtml(m, i) {
+  if (m.r === "u") return `<div class="cm u">${m.img ? `<img src="${esc(m.img)}" alt="Your photo">` : ""}${m.t ? `<div class="bub">${esc(m.t)}</div>` : ""}</div>`;
+  const { clean, acts } = parseActs(m.t);
+  const body = clean ? mdLite(clean) : m.busy ? `<span class="dots" aria-label="Thinking"><i></i><i></i><i></i></span>` : "";
+  const done = m.done || {};
+  return `<div class="cm a" data-mi="${i}"><div class="bub">${body}${acts.length && !m.busy ? `<div class="cacts">${acts.map((a, j) => `<button type="button" class="cact ${done[j] ? "done" : ""}" data-chatact="${i}|${j}" ${done[j] ? "disabled" : ""}>${done[j] ? "✓ Done: " : ""}${esc(actLabel(a))}</button>`).join("")}</div>` : ""}</div>${m.note ? `<div class="cnote">${esc(m.note)}</div>` : ""}</div>`;
+}
+function chatChips() {
+  const mum = isSimple(), sh = state.shared;
+  return mum ? ["Where's Clarrie fishing?", "What's on today?", "Lunch ideas in Eden", "Things to do if it rains", "Add dinner at 6:30pm tonight", "What's the weather doing?"]
+    : ["What should I fish for right now?", "Plan tomorrow's fishing for me", "Where exactly do I cast at Aslings?", "How do I catch bream here?", "Is it safe on the rocks today?", "When can I get pipis?", "📷 What fish is this?"].filter(x => !sh || !/Plan tomorrow/.test(x));
+}
+function modeLine() {
+  const m = CHAT.mode;
+  return m === "claude" || m === "artifact" ? `<span class="cmode on">Claude AI</span>` : m === "helper" ? `<span class="cmode">Built-in helper</span>` : `<span class="cmode">Checking…</span>`;
+}
+function renderChat() {
+  const el = $("#chat"); if (!el) return;
+  el.hidden = !CHAT.open; document.body.classList.toggle("chaton", CHAT.open);
+  if (!CHAT.open) { el.innerHTML = ""; return; }
+  const empty = !state.chat.length, mum = isSimple();
+  const hi = mum ? "Hi! Ask me anything about the trip: the plan, where Clarrie is, food and things to do, or the weather." : "Ask me anything about fishing here. I can see the tides, weather, your plan and your catches.";
+  const keepVal = $("#chatin") ? $("#chatin").value : "";
+  el.innerHTML = `<div class="chead"><button type="button" class="btn ghost sm" data-chatclose="1" aria-label="Close chat">‹ Back</button><div class="sp"><b>Ask the fishing AI</b>${modeLine()}</div>${state.chat.length ? `<button type="button" class="btn ghost sm" data-chatclear="1">New chat</button>` : ""}</div>
+    <div class="cmsgs" id="cmsgs">${empty ? `<div class="chello"><div class="cface" aria-hidden="true">🎣</div><p>${esc(hi)}</p>${CHAT.mode === "helper" ? `<p class="small mut">${canLive ? (state.shared ? "The full AI isn't switched on yet, so a built-in helper answers from the app's info." : "The full AI isn't switched on yet, so a built-in helper answers from the app's info. To switch on Claude, see “Turn on the AI” below.") : "No AI here right now, so a built-in helper answers from the app's info."}</p>` : ""}</div>` : state.chat.map(msgHtml).join("")}
+      ${!CHAT.busy ? `<div class="chips cchips">${(empty ? chatChips() : chatChips().filter(c => !state.chat.some(m => m.r === "u" && m.t === c)).slice(0, 3)).map(c => `<button type="button" class="chip" data-chatq="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
+      ${empty && CHAT.mode === "helper" && canLive && !state.shared ? `<details class="card cset"><summary><b>Turn on the AI</b></summary><p class="small">The chat uses Claude once an Anthropic API key is added to this app's Netlify site. The key stays on Netlify and never goes on the phone. Costs are tiny (Claude Haiku 5.5 is about a tenth of a cent a question), and the app caps use at ${400} messages a day.</p><ol class="small"><li>Get an API key at console.anthropic.com (needs an account with billing).</li><li>In Netlify, open this site, then Site configuration › Environment variables › Add a variable.</li><li>Key: <b>ANTHROPIC_API_KEY</b>, value: the key. Save.</li><li>Deploys › Trigger deploy › Deploy site, so the change takes effect.</li></ol></details>` : ""}
+    </div>
+    <div class="cbar">${CHAT.img ? `<div class="cimg"><img src="${esc(CHAT.img.thumb)}" alt="Photo to send"><button type="button" data-chatimgx="1" aria-label="Remove photo">✕</button></div>` : ""}
+      <button type="button" class="cbtn" data-chatphoto="1" aria-label="Add a photo of a fish"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+      <textarea id="chatin" rows="1" maxlength="1500" placeholder="${mum ? "Type a question…" : "Ask anything…"}" enterkeyhint="send" aria-label="Your question">${esc(keepVal)}</textarea>
+      ${CHAT.busy ? `<button type="button" class="cbtn send stop" data-chatstop="1" aria-label="Stop">■</button>` : `<button type="button" class="cbtn send" data-chatsend="1" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 20l18-8L3 4l2 7 9 1-9 1z"/></svg></button>`}
+      <input type="file" id="chatfile" accept="image/*" hidden></div>`;
+  fitChat();
+}
+function paintMsg(i) {
+  const el = document.querySelector(`#cmsgs .cm[data-mi="${i}"]`); if (!el) { renderChat(); return; }
+  const tmp = document.createElement("div"); tmp.innerHTML = msgHtml(state.chat[i], i); el.replaceWith(tmp.firstElementChild);
+}
+function scrollChat(force) {
+  const box = $("#cmsgs"); if (!box) return;
+  if (force || box.scrollHeight - box.scrollTop - box.clientHeight < 160) box.scrollTop = box.scrollHeight;
+}
+function fitChat() {
+  const el = $("#chat"), vv = window.visualViewport; if (!el || el.hidden) return;
+  if (vv) { el.style.height = vv.height + "px"; el.style.top = vv.offsetTop + "px"; } else { el.style.height = ""; el.style.top = ""; }
+}
+if (window.visualViewport) { visualViewport.addEventListener("resize", () => { fitChat(); scrollChat(); }); visualViewport.addEventListener("scroll", fitChat); }
+function openChat(q) {
+  if (CHAT.open) return;
+  CHAT.open = true; state.menu = false;
+  try { history.pushState({ chat: 1 }, ""); } catch (e) {}
+  renderChat(); scrollChat(true);
+  chatMode().then(() => { if (CHAT.open && !CHAT.busy) { const v = $("#chatin") ? $("#chatin").value : ""; renderChat(); if ($("#chatin")) $("#chatin").value = v; scrollChat(true); } });
+  if (q) sendChat(q);
+}
+function closeChat(fromAct) {
+  if (!CHAT.open) return;
+  CHAT.open = false; renderChat();
+  if (history.state && history.state.chat && !fromAct) { try { history.back(); } catch (e) {} }
+  else if (history.state && history.state.chat) { try { history.replaceState(null, ""); } catch (e) {} }
+}
+window.addEventListener("popstate", () => { if (CHAT.open) { CHAT.open = false; if (CHAT.abort) try { CHAT.abort.abort(); } catch (e) {} renderChat(); } });
+function chatPhoto(file) {
+  if (!file || !/^image\//.test(file.type || "image/")) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const mk = (mx, qual) => { const s = Math.min(1, mx / Math.max(im.width, im.height)), cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(im.width * s)); cv.height = Math.max(1, Math.round(im.height * s)); cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); return cv; };
+      const big = mk(1280, 0.82), url = big.toDataURL("image/jpeg", 0.82), thumb = mk(320).toDataURL("image/jpeg", 0.7);
+      big.toBlob(b => { CHAT.img = { data: url.split(",")[1], thumb, blob: b }; renderChat(); const t = $("#chatin"); if (t && !t.value) t.value = "What fish is this?"; }, "image/jpeg", 0.82);
+    };
+    im.onerror = () => toast("Couldn't read that photo");
+    im.src = r.result;
+  };
+  r.readAsDataURL(file);
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-chatq],[data-chatsend],[data-chatstop],[data-chatclose],[data-chatclear],[data-chatact],[data-chatphoto],[data-chatimgx],#askbtn,[data-askopen]");
+  if (!el) return;
+  e.preventDefault(); e.stopPropagation();
+  const ds = el.dataset;
+  if (el.id === "askbtn" || ds.askopen != null) { const q = ds.askopen || ""; if (/📷/.test(q)) { openChat(""); const f = $("#chatfile"); if (f) f.click(); } else openChat(q); return; }
+  if (ds.chatclose) { closeChat(); return; }
+  if (ds.chatstop) { if (CHAT.abort) try { CHAT.abort.abort(); } catch (er) {} return; }
+  if (ds.chatclear) { if (CHAT.busy) return; state.chat = []; CHAT.img = null; saveChat(); renderChat(); return; }
+  if (ds.chatphoto) { const f = $("#chatfile"); if (f) f.click(); return; }
+  if (ds.chatimgx) { CHAT.img = null; renderChat(); return; }
+  if (ds.chatq != null) { if (/📷/.test(ds.chatq)) { const f = $("#chatfile"); if (f) f.click(); return; } sendChat(ds.chatq); return; }
+  if (ds.chatsend) { const t = $("#chatin"); const v = t ? t.value : ""; if (t) t.value = ""; sendChat(v); return; }
+  if (ds.chatact) {
+    const [i, j] = ds.chatact.split("|").map(Number), m = state.chat[i]; if (!m) return;
+    const a = parseActs(m.t).acts[j]; if (!a) return;
+    if (runAct(a) && a.kind !== "open") { m.done = Object.assign({}, m.done, { [j]: 1 }); saveChat(); if (CHAT.open) paintMsg(i); }
+  }
+}, true);
+document.addEventListener("change", e => { if (e.target && e.target.id === "chatfile") { chatPhoto(e.target.files && e.target.files[0]); e.target.value = ""; } });
+document.addEventListener("keydown", e => {
+  if (e.target && e.target.id === "chatin" && e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); const v = e.target.value; e.target.value = ""; sendChat(v); }
+  if (e.key === "Escape" && CHAT.open) closeChat();
+});
+document.addEventListener("input", e => { if (e.target && e.target.id === "chatin") { e.target.style.height = "auto"; e.target.style.height = Math.min(120, e.target.scrollHeight) + "px"; } });
+
+window.addEventListener("scroll", () => { const b = $("#askbtn"); if (b) b.classList.toggle("mini", window.scrollY > 260); }, { passive: true });
+
 }
 
 </script>
