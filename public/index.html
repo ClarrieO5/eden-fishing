@@ -281,7 +281,7 @@ body{padding-bottom:calc(100px + var(--lift,0px) + env(safe-area-inset-bottom))}
 .sizeout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}
 input[type=range]{accent-color:var(--coral);background:none;border:0}
 .simp .hero-card .skywrap{margin-bottom:12px}
-@media (max-width:390px){.brand{font-size:19px;gap:6px}.brand svg{width:22px}.net{padding:6px 9px;font-size:12px}.sunbtn{width:38px;height:38px}}
+@media (max-width:390px){.brand{font-size:19px;gap:6px}.brand svg{width:24px;height:24px}.net{padding:6px 9px;font-size:12px}.sunbtn{width:38px;height:38px}}
 
 /* ===== patch 7: Mum mode look, map, report, edit forms ===== */
 .mumpill{display:flex;align-items:center;gap:5px;flex:none;border:2px solid var(--coral);background:transparent;color:var(--coral);border-radius:99px;padding:5px 11px 5px 9px;min-height:38px;font:700 15px/1 Barlow,system-ui,sans-serif;white-space:nowrap}
@@ -400,7 +400,7 @@ body.sheeton{overflow:hidden}
 .shsteps i.on{background:var(--coral)}
 .ttiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ttiles button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:96px;border-radius:18px;border:2px solid var(--line);background:var(--bg3);color:var(--ink);font-size:18px;font-weight:700}
-.ttiles button span{font-size:34px;line-height:1}
+.ttiles button span{font-size:34px;line-height:1;display:flex}
 .ttiles button.on{border-color:var(--coral)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:2px solid var(--line);background:var(--bg3);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;font-size:16px;font-weight:600}
@@ -598,11 +598,41 @@ body.sun .idstat.warn{color:#8a5a00}
 .lureg ol{padding-left:20px;margin:0 0 6px}
 .chips .chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#04201d}
 
+.brand .logo{flex:none;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+
+/* icon set */
+.ico{display:inline-block;vertical-align:middle;flex:none}
+.chip .ico,.btn .ico{margin:-3px 2px -3px -2px}
+.ctabs button{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.ctabs button .ico{margin:-2px 0}
+.cact{display:flex;align-items:center;gap:8px}
+.cact .cgo{width:20px;text-align:center;font-weight:800;color:var(--teal);flex:none}
+.ititle{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ititle .ico{margin-right:1px}
+.ticon{display:inline-flex;align-items:center;justify-content:center}
+.ttiles button span .ico{display:block;margin:0 auto}
+.iddanger{display:flex;gap:8px;align-items:flex-start}
+.iddanger .ico{margin-top:1px}
+.askcard i .ico{display:block}
+.idbig .ico,.cface .ico{display:block;margin:0 auto}
+.lic .ico{display:block}
+
+/* map pins */
+.pin b{position:relative}
+.pin .pt{position:absolute;right:-7px;top:-7px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5);font-style:normal}
+.pin .t-beach{background:#3a8dde}.pin .t-estuary{background:#2e9d6a}.pin .t-wharf{background:#c98d1a}.pin .t-rocks{background:#6f7d86}
+.pin.best .pt{right:-6px;top:-6px}
+.hs{width:20px;height:20px;transform:translate(-10px,-10px);border-radius:50%;display:none;place-items:center}
+.satmap.hsz .hs{display:grid}
+.hs svg{display:block}
+.hsdot{display:inline-grid!important;place-items:center;width:17px;height:17px;border-radius:50%!important;transform:none!important;margin-right:5px;border:1.5px solid rgba(255,255,255,.85)}
+.hsdot svg{display:block}
+
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M3 20c4-4 8-4 12 0s8 4 14 0" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round"/><path d="M8 13c3-4 9-5 13-1l4-3v8l-4-3c-4 4-10 3-13-1z" fill="var(--coral)"/></svg><span>Eden<span class="bx"> Fishing</span></span></div>
+  <div class="brand"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" class="logo"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5468"/><stop offset=".6" stop-color="#e0865f"/><stop offset=".63" stop-color="#1a7f7c"/><stop offset="1" stop-color="#073039"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36e"/><stop offset="1" stop-color="#ff6b4d"/></linearGradient><clipPath id="lgc"><rect width="32" height="32" rx="8"/></clipPath></defs><g clip-path="url(#lgc)"><rect width="32" height="32" fill="url(#lg1)"/><path d="M9 20.2a7 7 0 0 1 14 0z" fill="url(#lg2)"/><path d="M11.5 22.6h9M13.2 24.6h5.6" stroke="#ffbe66" stroke-width="1.1" stroke-linecap="round" opacity=".85"/><g transform="translate(17.2 13.4) rotate(-28) scale(1.2)"><path d="M8.3 0C5.4-2.7-1.3-3.1-5.3-1L-6.1-.5C-7.2-1.4-8.3-2.9-9.8-3.8-9.3-2.1-8.6-.8-7.9 0-8.6.8-9.3 2.1-9.8 3.8-8.3 2.9-7.2 1.4-6.1.5L-5.3 1C-1.3 3 5.4 2.6 8.3 0Z" fill="#0b2a37" stroke="#ffb06a" stroke-width=".7"/><circle cx="5.9" cy="-.7" r=".6" fill="#ffd890"/></g></g></svg><span>Eden<span class="bx"> Fishing</span></span></div>
   <button id="netbtn" class="net" type="button" aria-label="Weather status"><i></i><span id="nettxt">Offline</span></button>
   <button id="mumbtn" class="mumpill" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Mum mode</span></button>
   <button id="viewbtn" class="sunbtn" type="button" aria-label="Mum mode and display options" aria-expanded="false" aria-controls="viewmenu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
@@ -1517,6 +1547,244 @@ const BAITKIT = [
 ];
 const BAITKITBY = Object.fromEntries(BAITKIT.map(b => [b.id, b]));
 
+
+// ===================== Fish art =====================
+// Each species is drawn from its real proportions: body depth and where it's deepest, head shape,
+// fins (spiny/soft/falcate/finlets), tail type, colours and markings. Head faces left.
+const FART = {
+  salmon: { D: .27, dpos: .36, ua: .8, la: .85, p: .2, tail: ["fork", .22, 1.25, .45], fins: [["d", .3, .54, .42, "spiny"], ["d", .55, .71, .36, "soft"], ["a", .6, .75, .3, "soft"]], pel: .34, pec: [.2, 24, "#e3c25e"],
+    col: ["#3d6a6c", "#9db6b2", "#eef2ee"], fin: "#9aa794", tcol: "#5e7468", iris: "#cbb56a", marks: [["spots", 30, "#3a2e18", .55, 1.5, .02, .52, .24, .97]] },
+  tailor: { D: .24, dpos: .42, ua: .95, la: .9, p: .17, tail: ["fork", .22, 1.3, .5], fins: [["d", .26, .44, .26, "spiny"], ["d", .5, .74, .34, "soft"], ["a", .55, .78, .32, "soft"]], pel: .36, pec: [.17, 22, "#7d9a98"],
+    col: ["#3a6c7e", "#a6c3c5", "#f1f5f3"], fin: "#88a4a6", tcol: "#577a80", iris: "#e1c35a", mouth: .13, marks: [["pecspot", "#1d3238"]] },
+  bream: { D: .42, dpos: .38, ua: .6, la: .85, p: .17, ku: 1.1, hump: .08, tail: ["fork", .2, 1.12, .35], fins: [["d", .29, .62, .38, "spiny"], ["d", .63, .8, .3, "soft"], ["a", .62, .8, .32, "spiny", "#e6c548"]], pel: .33, pelc: "#e6c548", pec: [.22, 28, "#d9c788"],
+    col: ["#6c705a", "#b8baa0", "#eceee0"], fin: "#8f9178", tcol: "#8a8c70", iris: "#b8a86a", marks: [["pecspot", "#1f2219"]] },
+  tarwhine: { D: .4, dpos: .37, ua: .5, la: .85, p: .17, ku: 1.1, hump: .12, tail: ["fork", .2, 1.1, .35], fins: [["d", .29, .62, .36, "spiny"], ["d", .63, .8, .3, "soft"], ["a", .62, .8, .3, "spiny", "#dcbf4c"]], pel: .33, pelc: "#dcbf4c", pec: [.21, 28, "#d8c27a"],
+    col: ["#8a8550", "#d2cea4", "#f2f0de"], fin: "#b3a967", tcol: "#a89e60", iris: "#c9b25a", marks: [["hstripes", 9, "#c39d30", .7, .12, .78]] },
+  whiting: { D: .2, dpos: .38, ua: 1.15, la: 1, p: .15, tail: ["fork", .17, 1.05, .2], fins: [["d", .28, .47, .32, "spiny"], ["d", .5, .86, .25, "soft"], ["a", .5, .86, .2, "soft"]], pel: .34, pec: [.15, 20, "#e2d6a8"],
+    col: ["#b5a57c", "#e0d6b6", "#f7f3e6"], fin: "#d6c99a", tcol: "#c4b585", iris: "#bda96a", marks: [["pecspot", "#3a3224"]] },
+  dusky: { D: .15, dpos: .2, ua: .5, la: .95, p: .15, ku: .85, kl: 1.15, eyeY: .78, eyeT: .1, eyeR: .14, tail: ["round", .16, .95], fins: [["d", .27, .36, .3, "spiny"], ["d", .41, .85, .22, "soft"], ["a", .42, .85, .18, "soft"]], pel: .22, pec: [.16, 18, "#9a8a6a"],
+    col: ["#6b5c45", "#b6a686", "#efe6d2"], fin: "#8a7a5c", tcol: "#7d6c50", iris: "#c8b27a", mouth: .14, lat: .3, marks: [["mottle", 16, "#4a3e2c", .45], ["spots", 40, "#3b3022", .5, .9, .02, .6, .12, .98]] },
+  bluespot: { D: .15, dpos: .2, ua: .5, la: .95, p: .15, ku: .85, kl: 1.15, eyeY: .78, eyeT: .1, eyeR: .14, tail: ["round", .16, .95], fins: [["d", .27, .36, .3, "spiny"], ["d", .41, .85, .22, "soft"], ["a", .42, .85, .18, "soft"]], pel: .22, pec: [.16, 18, "#b4a27e"],
+    col: ["#958566", "#d7caa8", "#f3ecda"], fin: "#a99a78", tcol: "#9c8c6c", iris: "#c8b27a", mouth: .14, lat: .3, marks: [["spots", 46, "#5a4a30", .55, .9, .02, .62, .12, .98], ["spots", 12, "#4fa3e8", .9, 1.3, .1, .6, .55, .99]] },
+  snapper: { D: .42, dpos: .36, ua: .5, la: .9, p: .16, ku: 1.12, hump: .2, tail: ["fork", .2, 1.2, .35], fins: [["d", .3, .66, .36, "spiny"], ["d", .67, .83, .3, "soft"], ["a", .64, .8, .3, "soft"]], pel: .33, pec: [.23, 28, "#e9a7a4"],
+    col: ["#c46774", "#eaa6a8", "#f8e3df"], fin: "#d98e95", tcol: "#cf828a", iris: "#d9a35a", marks: [["spots", 26, "#69c2ff", .95, 1.35, .04, .55, .2, .9]] },
+  mulloway: { D: .25, dpos: .38, ua: .85, la: .95, p: .2, eyeR: .21, tail: ["spade", .17, 1], fins: [["d", .3, .47, .38, "spiny"], ["d", .48, .86, .28, "soft"], ["a", .62, .74, .3, "soft"]], pel: .33, pec: [.18, 24, "#a49b78"],
+    col: ["#7a7866", "#c3c0b0", "#efede5"], fin: "#9a9070", tcol: "#8c8466", iris: "#d4b35e", mouth: .12, marks: [["latspots", 11, "#f4f0dc"]] },
+  kingfish: { D: .25, dpos: .4, ua: .95, la: .95, p: .1, tail: ["lunate", .23, 1.42, .62], fins: [["d", .3, .4, .14, "spiny"], ["d", .45, .76, .3, "falcate"], ["a", .6, .76, .24, "falcate"]], pel: .36, pec: [.15, 22, "#d8c26a"],
+    col: ["#36678c", "#b6cbd5", "#f3f6f7"], fin: "#c9b45c", tcol: "#f0c230", iris: "#c9a54a", marks: [["band", "#f0c230", .43, .085, .1, 1.04, .95]] },
+  trevally: { D: .36, dpos: .42, ua: .75, la: .9, p: .1, tail: ["lunate", .22, 1.35, .6], fins: [["d", .32, .45, .2, "spiny"], ["d", .47, .82, .28, "falcate"], ["a", .55, .82, .24, "falcate"]], pel: .36, pec: [.3, 14, "#c9bd86", "long"],
+    col: ["#7c99a2", "#d5e0e2", "#f4f7f7"], fin: "#c4b578", tcol: "#c3ae66", iris: "#c4b580", marks: [["band", "#e6cf72", .46, .06, .12, 1, .5], ["scutes", .66, .97, .46, "#8fa2a6"], ["opspot", "#1b1f22"]] },
+  luderick: { D: .4, dpos: .42, ua: .6, la: .8, p: .2, mouth: .05, tail: ["fork", .18, 1.05, .25], fins: [["d", .3, .62, .3, "spiny"], ["d", .63, .8, .28, "soft"], ["a", .64, .8, .27, "soft"]], pel: .35, pec: [.18, 26, "#6c7765"],
+    col: ["#3c483a", "#8b9885", "#c6cec0"], fin: "#56614f", tcol: "#4b5646", iris: "#9aa08a", scale: .6, marks: [["vbars", 10, "#202a1e", .6, .0, .72, .22, .94]] },
+  drummer: { D: .4, dpos: .42, ua: .55, la: .82, p: .22, mouth: .05, tail: ["fork", .17, 1.1, .2], fins: [["d", .3, .62, .3, "spiny"], ["d", .63, .8, .3, "soft"], ["a", .64, .8, .3, "soft"]], pel: .35, pec: [.18, 26, "#4a5256"],
+    col: ["#22282a", "#3c4347", "#5d656a"], fin: "#2e3437", tcol: "#2a3033", iris: "#8a6a50", outline: .45, scale: .4, gloss: .08, marks: [["sheen", "#8fa0a8", .1]] },
+  bonito: { D: .26, dpos: .45, ua: .9, la: .95, p: .08, tail: ["lunate", .24, 1.45, .7], fins: [["d", .29, .54, .24, "spiny"], ["d", .57, .63, .17, "falcate"], ["dl", .67, .95, 5], ["a", .62, .67, .15, "falcate"], ["al", .7, .95, 5]], pel: .37, pec: [.13, 18, "#3f5e7a"],
+    col: ["#2c4e6d", "#a8bbca", "#eef2f5"], fin: "#3a5672", tcol: "#2d4862", iris: "#9aa8b4", marks: [["obl", 9, "#1c3250", .75]] },
+  yakka: { D: .23, dpos: .42, ua: .95, la: .95, p: .1, eyeR: .19, tail: ["fork", .2, 1.25, .5], fins: [["d", .3, .45, .3, "spiny"], ["d", .48, .86, .2, "soft"], ["a", .55, .86, .18, "soft"]], pel: .36, pec: [.17, 20, "#b6c2a6"],
+    col: ["#4d7275", "#b8cac8", "#eff4f2"], fin: "#a9b48c", tcol: "#e6c64a", iris: "#c9b67a", lat: .4, marks: [["scutes", .22, .98, .4, "#8da3a3", true], ["opspot", "#1a2224"]] },
+  slimy: { D: .24, dpos: .42, ua: .9, la: .95, p: .09, eyeR: .19, tail: ["fork", .22, 1.3, .55], fins: [["d", .3, .45, .25, "spiny"], ["d", .58, .67, .2, "soft"], ["dl", .7, .95, 5], ["a", .62, .68, .18, "soft"], ["al", .71, .95, 5]], pel: .36, pec: [.15, 20, "#5c7268"],
+    col: ["#2e5c4e", "#a6bfb4", "#f0f4ef"], fin: "#4c6458", tcol: "#465e55", iris: "#b5b090", marks: [["wavy", 12, "#16362c", .8]] },
+  leatherjacket: { D: .46, dpos: .46, ua: .7, la: .75, p: .2, mouth: .04, tail: ["round", .17, 1], fins: [["d", .56, .86, .24, "soft"], ["a", .56, .86, .24, "soft"]], pel: 0, pec: [.12, 20, "#b3ab84"], spike: .3,
+    col: ["#7b7454", "#bcb595", "#e6e2cc"], fin: "#a69d73", tcol: "#8e865f", iris: "#b9aa6a", lat: 0, marks: [["mottle", 10, "#5c5638", .3]] },
+  morwong: { D: .36, dpos: .38, ua: .6, la: .9, p: .17, lips: 1, tail: ["fork", .2, 1.2, .45], fins: [["d", .28, .6, .42, "spiny"], ["d", .6, .85, .3, "soft"], ["a", .62, .78, .3, "soft"]], pel: .33, pec: [.28, 38, "#d58c72", "long"],
+    col: ["#a8482f", "#d9896e", "#f3cfc1"], fin: "#c46a52", tcol: "#b45c47", iris: "#d9533a", marks: [["vbars", 5, "#f6e2d8", .28, .1, .62, .3, .8]] },
+  sweep: { D: .42, dpos: .42, ua: .6, la: .82, p: .17, mouth: .05, tail: ["fork", .2, 1.2, .45], fins: [["d", .32, .6, .34, "spiny"], ["d", .6, .82, .4, "soft"], ["a", .62, .82, .38, "soft"]], pel: .36, pec: [.19, 26, "#a9b7be"],
+    col: ["#637682", "#c1cdd3", "#eef2f4"], fin: "#7f8f98", tcol: "#748690", iris: "#a8b0b4", marks: [["hstripes", 12, "#4a5c66", .35, .08, .8]] },
+  portjackson: { shark: 1, D: .25, dpos: .25, ua: .42, la: .85, p: .22, ku: 1.1, kl: .9, eyeY: .55, eyeT: .1, eyeR: .1, tail: ["shark", .3, 1], fins: [["d", .29, .42, .55, "shark"], ["d", .55, .66, .42, "shark"], ["a", .68, .76, .18, "soft"]], pel: .5, pec: [.28, 32, "#b09c7c", "shark"],
+    col: ["#7b6950", "#b9a78c", "#e9dfc9"], fin: "#9e8b6c", tcol: "#8e7b5e", iris: "#3a3020", lat: 0, marks: [["harness", "#3b2f22"]] }
+};
+let FARTN = 0;
+const r1 = n => Math.round(n * 10) / 10;
+function crPath(P, close) {
+  const n = P.length; let d = `M${r1(P[0][0])} ${r1(P[0][1])}`;
+  for (let i = 0; i < (close ? n : n - 1); i++) {
+    const p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n];
+    const q0 = close || i > 0 ? p0 : p1, q3 = close || i < n - 2 ? p3 : p2;
+    d += `C${r1(p1[0] + (p2[0] - q0[0]) / 6)} ${r1(p1[1] + (p2[1] - q0[1]) / 6)} ${r1(p2[0] - (q3[0] - p1[0]) / 6)} ${r1(p2[1] - (q3[1] - p1[1]) / 6)} ${r1(p2[0])} ${r1(p2[1])}`;
+  }
+  return d + (close ? "Z" : "");
+}
+function seeded(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+function fishArt(f, w) {
+  if (f.id === "squid" || f.shape === "squid") return squidArt(f, w);
+  if (f.id === "flounder") return flounderArt(f, w);
+  const A = FART[f.id] || genericArt(f), id = "fa" + (FARTN++), rnd = seeded(f.id || "fish");
+  const x0 = 8, TL = A.tail[1], BL = 182 / (1 + TL), cy = 50, H = A.D * BL / 2, ku = A.ku || 1, kl = A.kl || (2 - ku);
+  const prof = (t, a) => t <= 0 ? 0 : t < A.dpos ? Math.pow(Math.sin(t / A.dpos * Math.PI / 2), a) : A.p + (1 - A.p) * Math.pow(Math.cos(Math.min(1, (t - A.dpos) / (1 - A.dpos)) * Math.PI / 2), 1.1);
+  const X = t => x0 + t * BL;
+  const U = t => cy - H * ku * prof(t, A.ua) * (1 + (A.hump || 0) * Math.exp(-Math.pow((t - .2) / .12, 2)));
+  const Lo = t => cy + H * kl * prof(t, A.la);
+  const Y = (t, fr) => U(t) + (Lo(t) - U(t)) * fr;
+  const ts = [...Array(41)].map((_, i) => Math.pow(i / 40, 1.25));
+  const up = ts.map(t => [X(t), U(t)]), lo = ts.slice(1, -1).reverse().map(t => [X(t), Lo(t)]);
+  const body = crPath(up.concat([[X(1), Lo(1)]], lo), true);
+  const out = [], over = [], clip = [], ext = [cy - H * ku, cy + H * kl], gx = y => { if (y < ext[0]) ext[0] = y; if (y > ext[1]) ext[1] = y; };
+  // ---- tail ----
+  const xt = X(1) - 1, xe = x0 + 182, S = H * A.tail[2], tu = U(1) + .6, tl = Lo(1) - .6, T = xe - xt, kind = A.tail[0], nd = A.tail[3] || .4;
+  let tp;
+  if (kind === "round") tp = `M${r1(xt)} ${r1(tu)}C${r1(xt + T * .45)} ${r1(cy - S)} ${r1(xe)} ${r1(cy - S * .75)} ${r1(xe)} ${cy}C${r1(xe)} ${r1(cy + S * .75)} ${r1(xt + T * .45)} ${r1(cy + S)} ${r1(xt)} ${r1(tl)}Z`;
+  else if (kind === "spade") tp = `M${r1(xt)} ${r1(tu)}C${r1(xt + T * .4)} ${r1(cy - S)} ${r1(xe - T * .2)} ${r1(cy - S * .8)} ${r1(xe)} ${cy}C${r1(xe - T * .2)} ${r1(cy + S * .8)} ${r1(xt + T * .4)} ${r1(cy + S)} ${r1(xt)} ${r1(tl)}Z`;
+  else if (kind === "shark") tp = `M${r1(xt)} ${r1(tu)}C${r1(xt + T * .4)} ${r1(cy - S * .5)} ${r1(xe - T * .25)} ${r1(cy - S * 1.1)} ${r1(xe)} ${r1(cy - S * 1.35)}C${r1(xe - T * .05)} ${r1(cy - S * .9)} ${r1(xe - T * .2)} ${r1(cy - S * .2)} ${r1(xe - T * .35)} ${r1(cy + S * .05)}C${r1(xt + T * .45)} ${r1(cy + S * .55)} ${r1(xt + T * .25)} ${r1(cy + S * .7)} ${r1(xt + T * .12)} ${r1(cy + S * .5)}C${r1(xt + T * .06)} ${r1(cy + S * .3)} ${r1(xt)} ${r1(tl)} ${r1(xt)} ${r1(tl)}Z`;
+  else {
+    const xn = xt + T * (1 - nd), thin = kind === "lunate" ? .55 : 1;
+    tp = `M${r1(xt)} ${r1(tu)}C${r1(xt + T * .35)} ${r1(tu - S * .25)} ${r1(xe - T * .25)} ${r1(cy - S * .8)} ${r1(xe)} ${r1(cy - S)}C${r1(xe - T * .18 * thin)} ${r1(cy - S * .55)} ${r1(xn + T * .1)} ${r1(cy - S * .2 * thin)} ${r1(xn)} ${cy}C${r1(xn + T * .1)} ${r1(cy + S * .2 * thin)} ${r1(xe - T * .18 * thin)} ${r1(cy + S * .55)} ${r1(xe)} ${r1(cy + S)}C${r1(xe - T * .25)} ${r1(cy + S * .8)} ${r1(xt + T * .35)} ${r1(tl + S * .25)} ${r1(xt)} ${r1(tl)}Z`;
+  }
+  gx(kind === "shark" ? cy - S * 1.35 : cy - S); gx(cy + S);
+  const rays = [...Array(7)].map((_, i) => { const a = (i / 6 - .5) * 2; return `M${r1(xt + 1)} ${r1(cy + a * (tl - tu) * .4)}L${r1(xe - T * (kind === "round" || kind === "spade" ? .08 : .25 + .25 * (1 - Math.abs(a))))} ${r1(cy + a * S * .85)}`; }).join("");
+  out.push(`<clipPath id="tc${id}"><path d="${tp}"/></clipPath><path d="${tp}" fill="url(#t${id})"/><path d="${rays}" stroke="rgba(0,0,0,.18)" stroke-width=".7" fill="none" clip-path="url(#tc${id})"/>`);
+  // ---- dorsal and anal fins (behind the body) ----
+  for (const fn of A.fins) {
+    const [where, t1, t2, h, kind2, colr] = fn, top = where[0] === "d";
+    if (where === "dl" || where === "al") { // finlets
+      const n = h; let d = "";
+      for (let i = 0; i < n; i++) { const t = t1 + (t2 - t1) * i / n, t3 = t + (t2 - t1) / n * .8, b1 = top ? U(t) : Lo(t), b2 = top ? U(t3) : Lo(t3), s = top ? -1 : 1, hh = H * .22; d += `M${r1(X(t))} ${r1(b1 - s)}L${r1(X(t3) + 1.2)} ${r1(b2 + s * hh)}L${r1(X(t3))} ${r1(b2 - s)}Z`; }
+      out.push(`<path d="${d}" fill="${A.fin}"/>`); continue;
+    }
+    const n = 9, base = [], tip = [], hh = H * h * (A.shark ? 2 : 1.75);
+    for (let i = 0; i <= n; i++) {
+      const u = i / n, t = t1 + (t2 - t1) * u, bx = X(t), by = top ? U(t) : Lo(t);
+      let fh = kind2 === "spiny" ? Math.min(1, u / .14) * (1 - .45 * u) : kind2 === "falcate" ? Math.min(1, u / .1) * Math.pow(1 - u, .85) * 1.15 : kind2 === "shark" ? Math.min(1, u / .5) * (1 - Math.max(0, (u - .5) / .5)) : Math.pow(Math.sin(Math.PI * Math.min(.999, Math.max(.001, u))), .55);
+      if (kind2 === "spiny" && i % 2 === 1) fh *= .78;
+      const sweep = kind2 === "shark" ? hh * .55 : hh * .32;
+      base.push([bx, by + (top ? 1.2 : -1.2)]); tip.push([bx + sweep * fh, by + (top ? -1 : 1) * hh * fh]); gx(by + (top ? -1 : 1) * hh * fh);
+    }
+    let d = `M${r1(base[0][0])} ${r1(base[0][1])}`;
+    d += kind2 === "spiny" ? tip.map(p => `L${r1(p[0])} ${r1(p[1])}`).join("") : crPath([base[0]].concat(tip.slice(1, -1), [base[n]]), false).replace(/^M[^C]*/, "");
+    d += `L${r1(base[n][0])} ${r1(base[n][1])}Z`;
+    const rl = tip.slice(1, -1).map((p, i) => `M${r1(base[i + 1][0])} ${r1(base[i + 1][1])}L${r1(p[0])} ${r1(p[1])}`).join("");
+    out.push(`<path d="${d}" fill="${colr || A.fin}" opacity="${kind2 === "spiny" ? .92 : 1}"/><path d="${rl}" stroke="rgba(0,0,0,.2)" stroke-width=".6"/>`);
+    if (kind2 === "shark") { const tm = tip[Math.round(n / 2)], b0 = base[0]; out.push(`<path d="M${r1(b0[0] + 1)} ${r1(b0[1])}L${r1(b0[0] + (tm[0] - b0[0]) * 1.08)} ${r1(b0[1] + (tm[1] - b0[1]) * 1.08)}" stroke="#efe6d2" stroke-width="1.5" stroke-linecap="round"/>`); }
+  }
+  if (A.spike) { const t = A.spike, bx = X(t), by = U(t); gx(by - H * .9); out.push(`<path d="M${r1(bx - 2)} ${r1(by + 1)}L${r1(bx + 3)} ${r1(by - H * .9)}L${r1(bx + 3.5)} ${r1(by + 1)}Z" fill="${A.fin}" stroke="rgba(0,0,0,.3)" stroke-width=".5"/>`); }
+  // pelvic fin
+  if (A.pel) { const t = A.pel, bx = X(t), by = Lo(t) - 1, L = H * (A.shark ? .9 : .75); gx(by + L * .75); out.push(`<path d="M${r1(bx - 2)} ${r1(by - 1)}C${r1(bx + L * .3)} ${r1(by + L * .5)} ${r1(bx + L * .8)} ${r1(by + L * .7)} ${r1(bx + L)} ${r1(by + L * .75)}C${r1(bx + L * .7)} ${r1(by + L * .35)} ${r1(bx + L * .5)} ${r1(by)} ${r1(bx + L * .35)} ${r1(by - 1)}Z" fill="${A.pelc || A.fin}"/>`); }
+  // ---- body ----
+  out.push(`<path d="${body}" fill="url(#b${id})"/>`);
+  // ---- markings, clipped to the body ----
+  for (const m of A.marks || []) {
+    const k = m[0];
+    if (k === "spots") { const [, n, c, op, r, y0, y1, t0, t1] = m; for (let i = 0; i < n; i++) { const t = t0 + (t1 - t0) * rnd(), fr = y0 + (y1 - y0) * rnd(); clip.push(`<circle cx="${r1(X(t))}" cy="${r1(Y(t, fr))}" r="${r1(r * (.7 + .6 * rnd()))}" fill="${c}" opacity="${op}"/>`); } }
+    else if (k === "hstripes") { const [, n, c, op, y0, y1] = m; for (let i = 0; i < n; i++) { const fr = y0 + (y1 - y0) * i / (n - 1); clip.push(`<path d="${crPath([.1, .3, .5, .7, .9, 1.05].map(t => [X(t), Y(Math.min(t, 1), fr)]), false)}" stroke="${c}" stroke-width="1.1" fill="none" opacity="${op}"/>`); } }
+    else if (k === "vbars") { const [, n, c, op, y0, y1, t0, t1] = m; for (let i = 0; i < n; i++) { const t = t0 + (t1 - t0) * i / (n - 1); clip.push(`<path d="M${r1(X(t))} ${r1(Y(t, y0) - 2)}L${r1(X(t) + 1)} ${r1(Y(t, y1))}" stroke="${c}" stroke-width="${r1(H * .09)}" stroke-linecap="round" opacity="${op}"/>`); } }
+    else if (k === "band") { const [, c, fr, wd, t0, t1, op] = m; const tsb = [...Array(9)].map((_, i) => t0 + (t1 - t0) * i / 8).map(t => Math.min(t, 1)); clip.push(`<path d="${crPath(tsb.map(t => [X(t), Y(t, fr - wd / 2)]).concat(tsb.slice().reverse().map(t => [X(t), Y(t, fr + wd / 2)])), true)}" fill="${c}" opacity="${op}"/>`); }
+    else if (k === "obl") { const [, n, c, op] = m; for (let i = 0; i < n; i++) { const t = .32 + .6 * i / (n - 1); clip.push(`<path d="M${r1(X(t))} ${r1(U(t) - 2)}L${r1(X(t + .1))} ${r1(Y(t + .1, .36))}" stroke="${c}" stroke-width="${r1(H * .12)}" stroke-linecap="round" opacity="${op}"/>`); } }
+    else if (k === "wavy") { const [, n, c, op] = m; for (let i = 0; i < n; i++) { const t = .2 + .75 * i / (n - 1), a = X(t), b = U(t) - 1, e = Y(t, .38); clip.push(`<path d="M${r1(a)} ${r1(b)}q${r1(H * .25)} ${r1((e - b) * .3)} 0 ${r1((e - b) * .55)}t${r1(H * .2)} ${r1((e - b) * .45)}" stroke="${c}" stroke-width="1.3" fill="none" opacity="${op}"/>`); } }
+    else if (k === "mottle") { const [, n, c, op] = m; for (let i = 0; i < n; i++) { const t = .08 + .9 * rnd(), fr = .05 + .5 * rnd(); clip.push(`<ellipse cx="${r1(X(t))}" cy="${r1(Y(t, fr))}" rx="${r1(H * (.35 + .4 * rnd()))}" ry="${r1(H * (.18 + .2 * rnd()))}" fill="${c}" opacity="${op}"/>`); } }
+    else if (k === "latspots") { const [, n, c] = m; for (let i = 0; i < n; i++) { const t = .3 + .62 * i / (n - 1); clip.push(`<circle cx="${r1(X(t))}" cy="${r1(Y(t, A.lat != null ? A.lat : .38))}" r="${r1(H * .07)}" fill="${c}" opacity=".85"/>`); } }
+    else if (k === "scutes") { const [, t0, t1, fr, c, curve] = m; let d = ""; for (let t = t0; t <= t1; t += .022) { const yy = curve ? Y(t, fr + .12 * Math.exp(-Math.pow((t - .3) / .15, 2)) * -1) : Y(t, fr); d += `M${r1(X(t))} ${r1(yy - 1.3)}l1.4 1.3l-1.4 1.3`; } clip.push(`<path d="${d}" stroke="${c}" stroke-width=".7" fill="none"/>`); }
+    else if (k === "pecspot") { const t = (A.eyeT || .11) + (A.mouth || .1) + .1; clip.push(`<ellipse cx="${r1(X(t) + 1)}" cy="${r1(Y(t, .5))}" rx="${r1(H * .07)}" ry="${r1(H * .1)}" fill="${m[1]}" opacity=".75"/>`); }
+    else if (k === "opspot") { const t = (A.eyeT || .13) + .1; clip.push(`<circle cx="${r1(X(t))}" cy="${r1(Y(t, .24))}" r="${r1(H * .07)}" fill="${m[1]}" opacity=".85"/>`); }
+    else if (k === "sheen") { clip.push(`<path d="${crPath([.12, .3, .5, .7, .9].map(t => [X(t), Y(t, .3)]), false)}" stroke="${m[1]}" stroke-width="${r1(H * .25)}" stroke-linecap="round" fill="none" opacity="${m[2]}"/>`); }
+    else if (k === "harness") { const c = m[1]; clip.push(`<path d="M${r1(X(.07))} ${r1(U(.07) - 3)}L${r1(X(.13))} ${r1(Lo(.13))}L${r1(X(.17))} ${r1(Lo(.17))}L${r1(X(.11))} ${r1(U(.11) - 3)}Z" fill="${c}" opacity=".75"/><path d="M${r1(X(.24))} ${r1(U(.24) - 3)}C${r1(X(.3))} ${r1(Y(.3, .4))} ${r1(X(.36))} ${r1(Y(.36, .7))} ${r1(X(.42))} ${r1(Lo(.42) + 2)}L${r1(X(.47))} ${r1(Lo(.47) + 2)}C${r1(X(.42))} ${r1(Y(.4, .6))} ${r1(X(.36))} ${r1(Y(.32, .3))} ${r1(X(.31))} ${r1(U(.3) - 3)}Z" fill="${c}" opacity=".75"/><path d="M${r1(X(.42))} ${r1(U(.42) - 3)}C${r1(X(.55))} ${r1(Y(.55, .35))} ${r1(X(.75))} ${r1(Y(.75, .35))} ${r1(X(1.02))} ${r1(Y(1, .45))}L${r1(X(1.02))} ${r1(Y(1, .1))}C${r1(X(.75))} ${r1(Y(.75, .12))} ${r1(X(.6))} ${r1(Y(.55, .1))} ${r1(X(.5))} ${r1(U(.5) - 3)}Z" fill="${c}" opacity=".6"/>`); }
+  }
+  // lateral line, scale texture and shine
+  if (A.lat !== 0) clip.push(`<path d="${crPath([.18, .35, .55, .75, .95, 1.03].map(t => [X(t), Y(Math.min(t, 1), A.lat || .36)]), false)}" stroke="rgba(255,255,255,.4)" stroke-width=".8" fill="none"/>`);
+  if (!A.shark) clip.push(`<rect x="0" y="-40" width="200" height="180" fill="url(#s${id})" opacity="${A.scale != null ? A.scale : 1}"/>`);
+  clip.push(`<path d="${crPath([.12, .3, .5, .72, .92].map(t => [X(t), Y(t, .2)]), false)}" stroke="rgba(255,255,255,${A.gloss != null ? A.gloss : .22})" stroke-width="${r1(H * .22)}" stroke-linecap="round" fill="none"/>`);
+  out.push(`<g clip-path="url(#c${id})">${clip.join("")}</g>`);
+  out.push(`<path d="${body}" fill="none" stroke="rgba(0,0,0,${A.outline || .3})" stroke-width=".9"/>`);
+  // ---- head details ----
+  const et = A.eyeT || .11, ex = X(et), ey = Y(et, 1 - (A.eyeY || .62)) , er = H * (A.eyeR || .17);
+  if (A.shark) { over.push([.2, .22, .24, .26, .28].map(t => `<path d="M${r1(X(t))} ${r1(Y(t, .35))}l1 ${r1(H * .45)}" stroke="rgba(0,0,0,.35)" stroke-width=".9" stroke-linecap="round"/>`).join("")); over.push(`<path d="M${r1(ex - er * 1.6)} ${r1(ey - er * 1.2)}q${r1(er * 1.6)} ${r1(-er * 1.1)} ${r1(er * 3.2)} 0" stroke="rgba(0,0,0,.35)" stroke-width="1.2" fill="none"/>`); }
+  else { const gt = et + (A.mouth || .1) * .9 + .07, gx = X(gt); over.push(`<path d="M${r1(gx - 1)} ${r1(Y(gt, .08))}C${r1(gx + H * .35)} ${r1(Y(gt, .35))} ${r1(gx + H * .35)} ${r1(Y(gt, .7))} ${r1(gx - 2)} ${r1(Y(gt, .92))}" stroke="rgba(0,0,0,.28)" stroke-width="1.1" fill="none"/>`); }
+  const ml = BL * (A.mouth || .07), my = Y(.02, .55);
+  over.push(`<path d="M${r1(x0 + 1)} ${r1(my)}q${r1(ml * .5)} ${r1(H * .1)} ${r1(ml)} ${r1(H * .14)}" stroke="rgba(0,0,0,.5)" stroke-width="${A.lips ? 2.2 : 1.1}" fill="none" stroke-linecap="round"/>`);
+  over.push(`<circle cx="${r1(ex)}" cy="${r1(ey)}" r="${r1(er)}" fill="${A.iris}"/><circle cx="${r1(ex)}" cy="${r1(ey)}" r="${r1(er * .58)}" fill="#0d0f10"/><circle cx="${r1(ex - er * .28)}" cy="${r1(ey - er * .3)}" r="${r1(er * .22)}" fill="#fff" opacity=".9"/>`);
+  // pectoral fin (over the body)
+  if (A.pec) { const [pl, ang, pc, style] = A.pec, pt = et + (A.mouth || .1) + .1, px = X(pt), py = Y(pt, style === "shark" ? .75 : .55), L = BL * pl, W = style === "long" ? .16 : style === "shark" ? .3 : .26;
+    over.push(`<g transform="translate(${r1(px)} ${r1(py)}) rotate(${ang})"><path d="M0 0C${r1(L * .25)} ${r1(-L * W)} ${r1(L * .8)} ${r1(-L * W * .7)} ${r1(L)} 0C${r1(L * .8)} ${r1(L * W * .5)} ${r1(L * .3)} ${r1(L * W * .7)} 0 0Z" fill="${pc}" opacity=".88"/><path d="M1 0L${r1(L * .9)} ${r1(-L * W * .25)}M1 0L${r1(L * .95)} 0M1 0L${r1(L * .85)} ${r1(L * W * .25)}" stroke="rgba(0,0,0,.18)" stroke-width=".6"/></g>`); }
+  const [c1, c2, c3] = A.col, span = ext[1] - ext[0], sc = span > 94 ? 94 / span : 1, ty = 50 - sc * (ext[0] + ext[1]) / 2, tx = 100 - sc * 100;
+  const g0 = sc < 1 || Math.abs(ty) > .5 ? `<g transform="translate(${r1(tx)} ${r1(ty)}) scale(${Math.round(sc * 1000) / 1000})">` : "<g>";
+  return `<svg viewBox="0 0 200 100" width="${w}" aria-hidden="true" class="fishart"><defs><linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".42" stop-color="${c2}"/><stop offset=".62" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient><linearGradient id="t${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${A.tcol}"/><stop offset="1" stop-color="${A.tcol}" stop-opacity=".82"/></linearGradient><clipPath id="c${id}"><path d="${body}"/></clipPath><pattern id="s${id}" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M0 4a2.5 2.5 0 0 1 5 0" fill="none" stroke="rgba(255,255,255,.13)" stroke-width=".5"/></pattern></defs>${g0}${out.join("")}${over.join("")}</g></svg>`;
+}
+function genericArt(f) {
+  const [c1, c2] = f.col || ["#6f8790", "#dfe6e8"];
+  return { D: f.shape === "deep" ? .4 : f.shape === "slender" ? .2 : .26, dpos: .4, ua: .8, la: .9, p: .16, tail: ["fork", .2, 1.2, .4], fins: [["d", .3, .55, .35, "spiny"], ["d", .56, .78, .3, "soft"], ["a", .6, .78, .28, "soft"]], pel: .34, pec: [.18, 24, c2], col: [c1, c2, "#f3f5f4"], fin: c1, tcol: c1, iris: "#c8b27a", marks: [] };
+}
+function squidArt(f, w) {
+  const id = "sq" + (FARTN++), rnd = seeded("squid");
+  const dots = [...Array(70)].map(() => { const x = 64 + 118 * rnd(), y = 50 + (rnd() - .5) * 30 * (1 - (x - 64) / 160); return `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(.6 + rnd() * 1.4)}" fill="#8a3f52" opacity="${r1(.25 + rnd() * .45)}"/>`; }).join("");
+  const arms = [[-14, 5], [-8, 3], [-3, 2], [3, 2], [8, 3], [14, 5]].map(([dy, wd], i) => `<path d="M58 ${50 + dy * .35}C42 ${50 + dy * .6} 30 ${50 + dy * 1.1} ${18 + (i % 2) * 4} ${50 + dy * 1.5}" stroke="url(#a${id})" stroke-width="${wd}" stroke-linecap="round" fill="none"/>`).join("");
+  const tent = `<path d="M58 49C40 47 24 40 8 41" stroke="#c99aa8" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="9" cy="41" rx="4" ry="2.4" fill="#c99aa8"/><path d="M58 52C40 55 26 60 10 60" stroke="#c99aa8" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="11" cy="60" rx="4" ry="2.4" fill="#c99aa8"/>`;
+  const mantle = "M62 42C90 34 150 36 188 50C150 64 90 66 62 58C58 55 58 45 62 42Z";
+  const fins = "M120 40C140 18 172 26 190 50C172 74 140 82 120 60C135 56 135 44 120 40Z";
+  return `<svg viewBox="0 0 200 100" width="${w}" aria-hidden="true" class="fishart"><defs><linearGradient id="m${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c78a9c"/><stop offset=".5" stop-color="#ecd3da"/><stop offset="1" stop-color="#f6ebee"/></linearGradient><linearGradient id="a${id}" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#d9b0bc"/><stop offset="1" stop-color="#e8cdd5"/></linearGradient><clipPath id="c${id}"><path d="${mantle}"/></clipPath></defs>
+    ${tent}${arms}<path d="${fins}" fill="#e3c3cc" opacity=".85" stroke="rgba(120,60,80,.3)" stroke-width=".8"/><path d="M52 44C58 40 66 41 68 45L68 55C66 59 58 60 52 56C49 53 49 47 52 44Z" fill="#e2bcc8"/><path d="${mantle}" fill="url(#m${id})"/><g clip-path="url(#c${id})">${dots}<path d="M66 45C110 40 160 44 186 50" stroke="rgba(255,255,255,.35)" stroke-width="3" fill="none"/></g><path d="${mantle}" fill="none" stroke="rgba(100,40,60,.35)" stroke-width=".9"/>
+    <circle cx="58" cy="49" r="5.2" fill="#2c4a5e"/><circle cx="58" cy="49" r="3" fill="#0b1115"/><circle cx="56.6" cy="47.4" r="1.2" fill="#fff" opacity=".9"/></svg>`;
+}
+function flounderArt(f, w) {
+  const id = "fl" + (FARTN++), rnd = seeded("flounder");
+  const body = "M20 50C22 30 60 18 100 20C140 22 164 34 166 50C164 66 140 78 100 80C60 82 22 70 20 50Z";
+  const fringe = "M26 40C40 16 80 6 112 10C146 14 168 30 172 46L172 54C168 70 146 86 112 90C80 94 40 84 26 60Z";
+  const rays = [...Array(34)].map((_, i) => { const a = Math.PI * (.08 + .84 * i / 33); const up = i < 17; const t = up ? i / 16 : (i - 17) / 16; const x = 32 + 136 * t, y1 = up ? 50 - 28 * Math.sin(Math.PI * (.08 + .84 * t)) : 50 + 28 * Math.sin(Math.PI * (.08 + .84 * t)), y2 = up ? y1 - 9 : y1 + 9; return `M${r1(x)} ${r1(y1)}L${r1(x + 2)} ${r1(y2)}`; }).join("");
+  const spots = [...Array(26)].map(() => `<circle cx="${r1(40 + 115 * rnd())}" cy="${r1(30 + 40 * rnd())}" r="${r1(1.2 + 2.6 * rnd())}" fill="${rnd() > .7 ? "#efe3c8" : "#4e4130"}" opacity="${r1(.35 + .4 * rnd())}"/>`).join("");
+  return `<svg viewBox="0 0 200 100" width="${w}" aria-hidden="true" class="fishart"><defs><radialGradient id="g${id}" cx=".45" cy=".45" r=".7"><stop offset="0" stop-color="#b7a481"/><stop offset="1" stop-color="#7f6e52"/></radialGradient><clipPath id="c${id}"><path d="${body}"/></clipPath></defs>
+    <path d="M164 50C172 40 186 36 194 40C192 46 192 54 194 60C186 64 172 60 164 50Z" fill="#8d7c5e"/><path d="${fringe}" fill="#9d8b6c"/><path d="${rays}" stroke="rgba(60,45,25,.3)" stroke-width=".7"/>
+    <path d="${body}" fill="url(#g${id})"/><g clip-path="url(#c${id})">${spots}<ellipse cx="96" cy="40" rx="60" ry="10" fill="rgba(255,255,255,.08)"/></g><path d="${body}" fill="none" stroke="rgba(0,0,0,.3)" stroke-width=".9"/>
+    <path d="M56 40C64 46 64 56 56 62" stroke="rgba(0,0,0,.25)" stroke-width="1.1" fill="none"/><path d="M21 52q6 4 12 3" stroke="rgba(0,0,0,.5)" stroke-width="1.3" fill="none"/>
+    <circle cx="38" cy="40" r="3.6" fill="#d8c48a"/><circle cx="38" cy="40" r="2.1" fill="#0d0f10"/><circle cx="46" cy="34" r="3.6" fill="#d8c48a"/><circle cx="46" cy="34" r="2.1" fill="#0d0f10"/><circle cx="37.2" cy="39" r=".8" fill="#fff"/><circle cx="45.2" cy="33" r=".8" fill="#fff"/></svg>`;
+}
+
+// ===================== Icon set (replaces emoji in the interface) =====================
+const ICONS = {
+  // plan types
+  t_fish: '<path d="M4.5 27.5L21 5.5" stroke="#a9bcc6" stroke-width="2.4" stroke-linecap="round"/><path d="M21 5.5C25 8 23 15 18.6 21.2" stroke="#d7e6ea" stroke-width="1" fill="none"/><circle cx="7.4" cy="23.6" r="2.6" fill="#3cc7b6"/><path d="M18 22c3-4.2 8-4.2 10.5 0-2.5 4.2-7.5 4.2-10.5 0z" fill="#ff7a59"/><path d="M28 22l3-3.2v6.4z" fill="#ff7a59"/><circle cx="20.6" cy="21.3" r="1" fill="#0f2c38"/>',
+  t_meal: '<circle cx="16" cy="17" r="10" fill="#e6eef1"/><circle cx="16" cy="17" r="6.4" fill="#ffc94d"/><path d="M13.5 16.5c1.4-2 4.2-2 5.4 0-1.2 2-4 2-5.4 0z" fill="#ff7a59"/><path d="M3 4v6.5c0 1.5 3 1.5 3 0V4M4.5 4v24" stroke="#9fb3bd" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M28.5 4c-2.6 2.6-2.6 8 0 10v14" stroke="#9fb3bd" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
+  t_travel: '<path d="M5 19l2.6-6.6A3 3 0 0 1 10.4 10.5h11.2a3 3 0 0 1 2.8 1.9L27 19v5a1.5 1.5 0 0 1-1.5 1.5h-19A1.5 1.5 0 0 1 5 24z" fill="#ff7a59"/><path d="M8.6 18l1.8-4.6c.2-.6.8-.9 1.4-.9h8.4c.6 0 1.2.3 1.4.9l1.8 4.6z" fill="#bff0e8"/><circle cx="10" cy="25" r="3" fill="#22363f"/><circle cx="22" cy="25" r="3" fill="#22363f"/><circle cx="10" cy="25" r="1.2" fill="#a9bcc6"/><circle cx="22" cy="25" r="1.2" fill="#a9bcc6"/><rect x="6" y="20" width="3.2" height="1.8" rx=".9" fill="#ffe08a"/><rect x="22.8" y="20" width="3.2" height="1.8" rx=".9" fill="#ffe08a"/>',
+  t_activity: '<path d="M4 9.5A1.5 1.5 0 0 1 5.5 8h21A1.5 1.5 0 0 1 28 9.5v3.6a3 3 0 0 0 0 5.8v3.6a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 4 22.5v-3.6a3 3 0 0 0 0-5.8z" fill="#3cc7b6"/><path d="M21 9v14" stroke="#0f2c38" stroke-width="1.2" stroke-dasharray="1.6 1.6" opacity=".5"/><path d="M12.5 11.2l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z" fill="#ffc94d"/>',
+  t_beach: '<circle cx="25" cy="7" r="3.4" fill="#ffc94d"/><path d="M3 27.5c4-2 22-2 26 0V30H3z" fill="#e9d5a8"/><path d="M15 9.5l3.6 18" stroke="#c9b48a" stroke-width="1.6" stroke-linecap="round"/><path d="M3.5 13.5C6 6.5 15.5 3.8 22 8.6z" fill="#ff7a59"/><path d="M9 10.6C10.4 7 13.6 5.4 16 5.6L22 8.6z" fill="#fff4ea"/>',
+  t_shop: '<path d="M6.5 11h19l-1.6 15.2A2 2 0 0 1 21.9 28H10.1a2 2 0 0 1-2-1.8z" fill="#ffc94d"/><path d="M11.5 13.5V9a4.5 4.5 0 0 1 9 0v4.5" stroke="#c98d3a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M6.5 11h19l-.4 3.6H6.9z" fill="#e8a838"/><path d="M13 19.5c1.6-2.2 4.4-2.2 6 0-1.6 2.2-4.4 2.2-6 0z" fill="#3cc7b6"/>',
+  t_other: '<path d="M6 4.5h15l5 5V27a1.5 1.5 0 0 1-1.5 1.5h-18A1.5 1.5 0 0 1 5 27V6a1.5 1.5 0 0 1 1-1.5z" fill="#e9eef0"/><path d="M21 4.5v5h5" fill="#bccbd2"/><path d="M9.5 14h12M9.5 18.5h12M9.5 23h7" stroke="#7f98a3" stroke-width="1.8" stroke-linecap="round"/>',
+  // lures
+  l_metal: '<defs><linearGradient id="ilm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9c7ce"/><stop offset="1" stop-color="#6f8590"/></linearGradient></defs><path d="M6.5 8.5C12 5 20 9 24.5 17.5c1.8 3.4.4 5.6-2.8 4.4C14 19 8 15 6.5 8.5z" fill="url(#ilm)"/><path d="M9 9.6c4.6 1.6 9 5.2 11.8 10" stroke="#fff" stroke-width="1.2" opacity=".8" fill="none"/><circle cx="5.6" cy="7.2" r="1.8" fill="none" stroke="#9fb3bd" stroke-width="1.3"/><path d="M24.2 22.4l1.6 3.2m0 0c.6 2-1.4 3.4-3 2.2m3-2.2l1.8-.6" stroke="#9fb3bd" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
+  l_plastic: '<circle cx="8" cy="11" r="4.2" fill="#ff5d5d"/><circle cx="7" cy="10" r="1.2" fill="#fff"/><circle cx="7" cy="10" r=".6" fill="#111"/><path d="M5 9c-1-3 0-6 2-7" stroke="#9fb3bd" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M11.5 12.5c5 1 9 4 11 8.4 1 2.2 3 3.2 5 2.6l-.6 3.4c-3.6.6-6.4-1-7.8-4-1.4-3.2-4.4-5.6-8.4-6.6z" fill="#7bd389"/><path d="M27.4 23.5c1.8-.2 3 .8 3 2.4-.2 1.6-1.8 2.2-3.6 1z" fill="#5fbf6e"/><path d="M14 13.8l.8 2.6M17 15.2l.6 2.8M20 17.4l.2 2.8" stroke="#4aa259" stroke-width="1"/>',
+  l_surface: '<path d="M3 24c3-1.6 5-1.6 8 0s5 1.6 8 0 5-1.6 8 0" stroke="#3cc7b6" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="5" cy="17" r="1.2" fill="#7fe0d3"/><circle cx="3.6" cy="20.6" r=".9" fill="#7fe0d3"/><circle cx="7.6" cy="14.6" r=".8" fill="#7fe0d3"/><path d="M9 14.5c0-2.4 2-3.5 3.6-3.5H24c3.4 0 5 2.4 5 5s-1.6 5-5 5H12.6C11 21 9 19.9 9 17.5z" fill="#fff4ea"/><path d="M9 14.5c1.6.6 1.6 2.4 0 3z" fill="#ff7a59"/><path d="M17 11h7c3.4 0 5 2.4 5 5H17z" fill="#ff7a59"/><circle cx="13" cy="14.6" r="1.3" fill="#111"/><path d="M19 21l-.6 3.4M25 21l.6 3.4" stroke="#9fb3bd" stroke-width="1.3" stroke-linecap="round"/>',
+  l_hardbody: '<path d="M3.5 15.5l5.5-2.2.6 4.6z" fill="#cfeff7" opacity=".85"/><path d="M8.6 12.6C12 9.6 22 9 27.5 14.2c.6.6.6 1.4 0 2C22 21 12 20.6 8.6 17.6c-1-1.4-1-3.6 0-5z" fill="#e8f1f3"/><path d="M8.6 12.6C12 9.6 22 9 27.5 14.2H9z" fill="#3e8f6e"/><path d="M27.5 14.2l2.8-2v6l-2.8-2z" fill="#3e8f6e"/><circle cx="11.6" cy="13.6" r="1.6" fill="#ffc94d"/><circle cx="11.6" cy="13.6" r=".8" fill="#111"/><path d="M14 19v3.2m0 0c-.8 1.2.2 2.4 1.4 1.6m-1.4-1.6c.8 1.2-.2 2.4-1.4 1.6M22 19.4v3m0 0c-.8 1.2.2 2.4 1.4 1.6m-1.4-1.6c.8 1.2-.2 2.4-1.4 1.6" stroke="#9fb3bd" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+  l_vibe: '<defs><linearGradient id="ilv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#c98d3a"/></linearGradient></defs><path d="M6 17c2-7 10-10 18-8.6 3 .6 3.8 2 3 4C25 18 15 22 8.4 21 6.4 20.6 5.6 19 6 17z" fill="url(#ilv)"/><circle cx="10" cy="15.8" r="1.6" fill="#111"/><path d="M14 10.6l2-4.2 1.4.4-1 4" fill="#9fb3bd"/><circle cx="15.4" cy="5.6" r="1.6" fill="none" stroke="#9fb3bd" stroke-width="1.3"/><path d="M16 20.6v3.4m0 0c-.8 1.2.2 2.4 1.4 1.6m-1.4-1.6c.8 1.2-.2 2.4-1.4 1.6" stroke="#9fb3bd" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+  l_squidjig: '<path d="M4 15.5c0-2 2-3.4 4-3.4h11.6c2.4 0 4 1.6 4 3.4s-1.6 3.4-4 3.4H8c-2 0-4-1.4-4-3.4z" fill="#ff9a3c"/><path d="M8.6 12.6l9-.4M8.6 18.4l9 .4" stroke="#ffd08a" stroke-width="1.1"/><circle cx="7.4" cy="14.6" r="1.4" fill="#111"/><path d="M4 15.5l-2.2-1.8" stroke="#9fb3bd" stroke-width="1.3" stroke-linecap="round"/><g stroke="#cfd9de" stroke-width="1.2" stroke-linecap="round"><path d="M23.6 15.5h6M23.4 13l5.4-3M23.4 18l5.4 3M23 11l3.4-4.6M23 20l3.4 4.6"/></g><path d="M12 12.4l-2.4-4.2M15 12.2l-.8-4.4" stroke="#ff9a3c" stroke-width="1.2" stroke-linecap="round"/>',
+  l_microjig: '<defs><linearGradient id="ilj" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4a6b8"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#8fa2ab"/></linearGradient></defs><path d="M9.5 6c1.6-1 3.4-.6 4.4.8l9.6 16.6c.8 1.6.4 3.4-1.2 4.2-1.6.8-3.4.2-4.2-1.4L8.4 10c-.8-1.4-.4-3 1.1-4z" fill="url(#ilj)"/><path d="M10.8 6.2l2.2 3.8" stroke="#fff" stroke-width="1" opacity=".8"/><circle cx="8" cy="3.8" r="1.6" fill="none" stroke="#9fb3bd" stroke-width="1.3"/><path d="M7 5L5.2 9.2c-.6 1.8 1.6 2.8 2.4 1.2" stroke="#9fb3bd" stroke-width="1.3" fill="none" stroke-linecap="round"/>',
+  l_spinner: '<path d="M3 16h7" stroke="#9fb3bd" stroke-width="1.3" stroke-linecap="round"/><circle cx="2.6" cy="16" r="1.4" fill="none" stroke="#9fb3bd" stroke-width="1.2"/><defs><linearGradient id="ils" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#d99a2a"/></linearGradient></defs><ellipse cx="13" cy="12" rx="4.4" ry="7.4" transform="rotate(-24 13 12)" fill="url(#ils)"/><path d="M10 16h12" stroke="#b7c5cc" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="16" r="1.8" fill="#ff5d5d"/><circle cx="20.6" cy="16" r="1.5" fill="#ffc94d"/><path d="M23 16h2.6m0 0v4m0 0c-.8 1.4.2 2.6 1.6 1.8m-1.6-1.8c.8 1.4-.2 2.6-1.6 1.8" stroke="#9fb3bd" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M25.6 16l2-1.6" stroke="#ff7a59" stroke-width="1.6" stroke-linecap="round"/>',
+  l_sabiki: '<path d="M16 2v28" stroke="#cfd9de" stroke-width="1"/><g stroke="#9fb3bd" stroke-width="1.2" fill="none" stroke-linecap="round"><path d="M16 6h3.4v3c0 1.4-1.8 1.6-2 .4M16 13h3.4v3c0 1.4-1.8 1.6-2 .4M16 20h3.4v3c0 1.4-1.8 1.6-2 .4"/></g><path d="M19.4 6l4.2 1.6-4.2 1.4zM19.4 13l4.2 1.6-4.2 1.4zM19.4 20l4.2 1.6-4.2 1.4z" fill="#f4a6b8"/><path d="M19.6 7.5l3.4 .2M19.6 14.5l3.4 .2M19.6 21.5l3.4.2" stroke="#7fe0d3" stroke-width=".9"/><rect x="13.8" y="27" width="4.4" height="3.4" rx="1.2" fill="#9fb3bd"/>',
+  // baits
+  b_pilchards: '<path d="M4 16c4-5.6 14-6.4 20-1l4-3.4v8.8l-4-3.4c-6 5.4-16 4.6-20-1z" fill="#e6eef1"/><path d="M4 16c4-5.6 14-6.4 20-1H4.6z" fill="#3e6f9a"/><path d="M24 15l4-3.4v4.4z" fill="#3e6f9a"/><circle cx="8.4" cy="14.6" r="1.4" fill="#111"/><g fill="#26476a"><circle cx="13" cy="15.6" r=".8"/><circle cx="16" cy="15.8" r=".8"/><circle cx="19" cy="15.8" r=".8"/></g>',
+  b_squid: '<path d="M14 9.6C18.6 6.6 26 7 30 11c-4 4.4-11.6 4.6-16 1.6z" fill="#f4a6b8"/><path d="M22 8.4c2.6-3 6-3.6 8-2.6-.2 2-1.6 4-4.4 5.2zM22 13.8c2.6 3 6 3.6 8 2.6-.2-2-1.6-4-4.4-5.2z" fill="#f7c2cf"/><path d="M14 10.4C10 11 6.6 13.6 3 13M14 11.6c-4 1.2-7.2 4-10 4.4M14 12.2c-3.6 1.8-6 5-8.4 6.2" stroke="#f4a6b8" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="14.6" cy="11" r="1.5" fill="#22363f"/>',
+  b_prawns: '<path d="M8 10c5-5 15-4.4 18 2.4 1.6 3.8-.6 8-4.8 9.4-3 1-6.4.2-8-1.4l3-1.4c1.4.8 3 .8 4.2.2 2-1 3-3.2 2-5.2C20.6 10 13.6 9.6 10 13z" fill="#ff8a6a"/><path d="M13.6 20.4c-1.8 2-4.4 3.2-7.2 3.2l1.8-3-3-1.8c2.8-.6 5.6.2 7.4 1.6z" fill="#ff6b4d"/><path d="M14.6 8.6l1 3M18.6 8.4l.4 3.2M22.4 9.6l-.6 3M24.8 13.4l-2.8 1" stroke="#ffc0a8" stroke-width="1.1" stroke-linecap="round"/><path d="M8 10C5 8 3 4 4 2M9 9.4C7.4 6.4 7.6 3.6 9 2" stroke="#ff8a6a" stroke-width=".9" fill="none" stroke-linecap="round"/><circle cx="9.6" cy="11.8" r="1" fill="#111"/>',
+  b_pipis: '<path d="M3.5 22C3 13 9.5 6.5 16 6.5S29 13 28.5 22c-3 1.6-22 1.6-25 0z" fill="#f2e6cf"/><path d="M16 7.2v15.6M11.4 8.4l-2.4 14.2M20.6 8.4l2.4 14.2M7.6 11.4L5.2 22M24.4 11.4l2.4 10.6" stroke="#cdb98e" stroke-width="1.1"/><path d="M3.5 22c3 1.6 22 1.6 25 0v2.2c-3 1.6-22 1.6-25 0z" fill="#b89d6c"/><circle cx="16" cy="7.4" r="1.6" fill="#d9c49a"/>',
+  b_worms: '<path d="M4 22c3-6 6 4 9-2s5-8 8-3 3 6 6 2 2-6 2-6" stroke="#d98a7a" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.6 19.6l-1 1.8M12.4 20.4l1.4 1.2M17 14.6l1.4-.6M22.6 18.6l1 1.4" stroke="#b5615a" stroke-width="1" stroke-linecap="round"/><circle cx="29" cy="13.2" r="1.8" fill="#e8a296"/>',
+  b_nippers: '<path d="M10 16c3-3 11-3.4 15-1.2 2 1.2 2 3.2 0 4.4-4 2.2-12 1.8-15-1.2z" fill="#f3c9a3"/><path d="M25.4 15.4l4-2.2v6.8l-4-2.2z" fill="#eab48a"/><path d="M14 14.8l.6 3.6M17.6 14.4l.4 4.2M21.2 14.6l.2 4" stroke="#d99a6e" stroke-width="1"/><path d="M10 16L7 12.6M10.6 15l-1-4.4" stroke="#e8b08a" stroke-width="1.2" stroke-linecap="round"/><path d="M7 12.6C3.4 12 2 9.4 3 7.6c2.4 0 4.6 1.6 5 3.6z" fill="#ff9a6a"/><path d="M9 11.4C7.6 8 8.4 5.4 10.4 4.6c1.4 1.6 1.4 4.2 0 6.4z" fill="#f3c9a3"/><circle cx="11.8" cy="15.4" r=".9" fill="#111"/>',
+  b_bread: '<path d="M6 13.6C4 13 3 11 3.6 9 4.6 5.6 9.6 4 16 4s11.4 1.6 12.4 5c.6 2-.4 4-2.4 4.6V26a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="#c98d5a"/><path d="M8.4 14.2C6.8 13.6 6 12.4 6.4 11c.8-2.6 4.8-4 9.6-4s8.8 1.4 9.6 4c.4 1.4-.4 2.6-2 3.2V25H8.4z" fill="#fbe7c2"/><g fill="#e9cf9c"><circle cx="12" cy="15" r=".8"/><circle cx="18" cy="18" r=".8"/><circle cx="14" cy="21" r=".8"/><circle cx="20" cy="13" r=".8"/></g>',
+  b_slimy: '<path d="M4 16c4-5.6 14-6.4 20-1l4-3.4v8.8l-4-3.4c-6 5.4-16 4.6-20-1z" fill="#e8f0ea"/><path d="M4 16c4-5.6 14-6.4 20-1H4.6z" fill="#2f6d58"/><path d="M24 15l4-3.4v4.4z" fill="#2f6d58"/><path d="M11 11.4q1.4 1.6 0 3.2M14.4 10.8q1.4 1.8 0 3.6M17.8 11q1.4 1.8 0 3.6M21 12q1.2 1.4 0 3" stroke="#163d30" stroke-width="1" fill="none"/><circle cx="8.2" cy="14.6" r="1.5" fill="#111"/>',
+  b_fishstrip: '<path d="M4.5 18.5c6-6 16-9 24-7.4l-1 3.6c-7-.8-15 1.8-20.6 7z" fill="#f6d7cf"/><path d="M4.5 18.5c6-6 16-9 24-7.4l-.4 1.4c-8-1.2-16.4 1.8-22.6 7.4z" fill="#7a8f99"/><path d="M28 11c2.4 1 2.6 4.4.4 5.6M28.4 16.6c-1.4.8-2.8 0-3-1.4" stroke="#9fb3bd" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
+  b_weed: '<path d="M16 29c-1-6 1-10 0-15S12 7 13 3" stroke="#4aa36a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M15.6 20c-3-1-6-.4-8.6 2 3 1.4 6 1 8.6-.6zM16.2 14c3-1.6 6-1.4 8.6.6-2.6 1.8-5.6 2-8.6.6zM14.4 8.4C12 6.6 9.4 6.4 7 7.6c2 2 4.6 2.6 7.4 1.6zM16.4 24.4c3-1 6-.2 8.4 2.2-3 1.2-6 .8-8.4-.8z" fill="#6cc48a"/>',
+  b_lures: '<path d="M16 3v14.5a6 6 0 0 1-12 0v-2" stroke="#b7c5cc" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M4 15.5l-1.4 3.4 3.6-.6z" fill="#b7c5cc"/><circle cx="16" cy="3.4" r="2" fill="none" stroke="#b7c5cc" stroke-width="1.6"/><path d="M24 9l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#ffc94d"/>',
+  // interface
+  chat: '<path d="M5 7.5A3.5 3.5 0 0 1 8.5 4h15A3.5 3.5 0 0 1 27 7.5v10a3.5 3.5 0 0 1-3.5 3.5H14l-6 5v-5h.5A3.5 3.5 0 0 1 5 17.5z" fill="#3cc7b6"/><g fill="#0f2c38"><circle cx="11" cy="12.5" r="1.6"/><circle cx="16" cy="12.5" r="1.6"/><circle cx="21" cy="12.5" r="1.6"/></g>',
+  camera: '<path d="M4 11a2.5 2.5 0 0 1 2.5-2.5h3.4l2-3h8.2l2 3h3.4A2.5 2.5 0 0 1 28 11v13a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 4 24z" fill="#9fb3bd"/><circle cx="16" cy="17.2" r="6" fill="#22363f"/><circle cx="16" cy="17.2" r="4" fill="#3cc7b6"/><circle cx="14.6" cy="15.8" r="1.3" fill="#e8fffb"/><rect x="22.6" y="10.6" width="3" height="1.8" rx=".9" fill="#ffc94d"/>',
+  hook: '<path d="M18 3v15a7 7 0 0 1-14 0v-2.5" stroke="#b7c5cc" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M4 15.2l-1.6 4 4.2-.8z" fill="#b7c5cc"/><circle cx="18" cy="3.6" r="2.2" fill="none" stroke="#b7c5cc" stroke-width="1.6"/><path d="M18 9c5 0 8 3 8 7" stroke="#3cc7b6" stroke-width="1.4" stroke-dasharray="2 2" fill="none"/>',
+  spark: '<path d="M14 3l2.6 7.4L24 13l-7.4 2.6L14 23l-2.6-7.4L4 13l7.4-2.6z" fill="#ffc94d"/><path d="M25 19l1.2 3.3 3.3 1.2-3.3 1.2L25 28l-1.2-3.3-3.3-1.2 3.3-1.2z" fill="#ff9a6a"/><path d="M6.5 22l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#7fe0d3"/>',
+  warn: '<path d="M14.3 5.2a2 2 0 0 1 3.4 0l10.6 18.4a2 2 0 0 1-1.7 3H5.4a2 2 0 0 1-1.7-3z" fill="#ffc94d"/><path d="M16 12v6.4" stroke="#3a2a00" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="22.6" r="1.6" fill="#3a2a00"/>',
+  rain: '<path d="M8 15a6 6 0 0 1 1-11.9A7.5 7.5 0 0 1 23.2 6 5 5 0 0 1 24 15z" fill="#bccbd2"/><path d="M11 19l-2 4.5M17 19l-2 4.5M23 19l-2 4.5" stroke="#5fa8ff" stroke-width="2" stroke-linecap="round"/>'
+};
+let ICN = 0;
+const ico = (name, size, cls) => { let g = ICONS[name]; if (!g) return ""; if (g.includes('id="')) { const u = "_" + (ICN++); g = g.replace(/id="(\w+)"/g, `id="$1${u}"`).replace(/url\(#(\w+)\)/g, `url(#$1${u})`); } return `<svg viewBox="0 0 32 32" width="${size || 22}" height="${size || 22}" class="ico${cls ? " " + cls : ""}" aria-hidden="true">${g}</svg>`; };
+
+// map glyphs: small white line icons for spot types and satellite pinpoints
+const MGLYPH = {
+  beach: '<path d="M1.5 10.5c2-2 4-2 6.5 0s4.5 2 6.5 0M1.5 13.5c2-1.6 4-1.6 6.5 0s4.5 1.6 6.5 0"/><circle cx="11.5" cy="4.5" r="2.2"/>',
+  estuary: '<path d="M4 14V7M7 14V4M10 14V6M13 14V8M2.5 14h12"/>',
+  wharf: '<path d="M8 2.5v11M5 5.5h6M2.5 10c1 3.5 10 3.5 11 0"/><circle cx="8" cy="2.5" r="1"/>',
+  rocks: '<path d="M1.5 13.5l3-5.5 2.6 2 2.2-4.5 5.2 8z"/>',
+  reef: '<path d="M8 14V8M8 10.5L4.5 7M8 9l3.5-3.5M4.5 7V4M11.5 5.5V3"/>',
+  drop: '<path d="M1.5 4.5h5.5v7h7.5"/><path d="M10 9.5l2 2-2 2" />',
+  gutter: '<path d="M1.5 8c2-2.2 4.2-2.2 6.5 0s4.5 2.2 6.5 0"/><path d="M1.5 12c2-2.2 4.2-2.2 6.5 0s4.5 2.2 6.5 0" opacity=".6"/>',
+  channel: '<path d="M2.5 5.5h10l-2.5-2.5M13.5 10.5h-10l2.5 2.5"/>',
+  flats: '<path d="M1.5 6.5h13M3.5 9.5h9M5.5 12.5h5"/>',
+  mouth: '<path d="M2 3c4 0 6 4 6 9.5M14 3c-4 0-6 4-6 9.5"/>',
+  access: '<path d="M5 13.5V2.5h4a3.2 3.2 0 0 1 0 6.4H5"/>',
+  danger: '<path d="M8 3v6.5M8 12.6v.4"/>'
+};
+const mglyph = (k, sz) => MGLYPH[k] ? `<svg viewBox="0 0 16 16" width="${sz || 12}" height="${sz || 12}" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MGLYPH[k]}</svg>` : "";
+
 </script>
 <script>
 // ===== Sun and moon maths (after the SunCalc formulas by V. Agafonkin, BSD licence) =====
@@ -1933,23 +2201,7 @@ const FISHSHAPE = {
   squid: ["M28 30C44 19 92 22 110 30C92 38 44 41 28 30Z", "M86 30L113 17L105 30L113 43Z"]
 };
 let fid = 0;
-function fishSvg(f, w) {
-  const id = "f" + (fid++), [body, tail] = FISHSHAPE[f.shape] || FISHSHAPE.torpedo, [c1, c2] = f.col;
-  const pat = {
-    spots: [...Array(14)].map((_, i) => `<circle cx="${20 + (i * 37) % 70}" cy="${19 + (i * 13) % 14}" r="1.6" fill="rgba(60,40,10,.55)"/>`).join(""),
-    bluedots: [...Array(16)].map((_, i) => `<circle cx="${18 + (i * 29) % 72}" cy="${16 + (i * 17) % 26}" r="1.5" fill="#5fb7ff"/>`).join(""),
-    bars: [...Array(9)].map((_, i) => `<rect x="${22 + i * 8}" y="8" width="2.4" height="44" fill="rgba(0,0,0,.35)"/>`).join(""),
-    stripes: [...Array(5)].map((_, i) => `<rect x="10" y="${20 + i * 5}" width="90" height="1.4" fill="rgba(${f.shape === "torpedo" ? "20,30,60,.55" : "190,150,40,.8"})"/>`).join(""),
-    yband: `<rect x="10" y="27" width="90" height="4" fill="#f2c230"/>`,
-    mottle: [...Array(12)].map((_, i) => `<ellipse cx="${14 + (i * 31) % 80}" cy="${28 + (i * 7) % 8}" rx="4" ry="2" fill="rgba(60,40,20,.4)"/>`).join(""),
-    wavy: [...Array(6)].map((_, i) => `<path d="M${30 + i * 10} 14q4 6 0 12" stroke="rgba(0,30,20,.6)" fill="none" stroke-width="1.4"/>`).join(""),
-    none: ""
-  }[f.pat] || "";
-  const eye = f.shape === "squid" ? "" : `<circle cx="${f.shape === "flat" ? 16 : 20}" cy="${f.shape === "flat" ? 29 : 27}" r="2.8" fill="#fff"/><circle cx="${f.shape === "flat" ? 16 : 20}" cy="${f.shape === "flat" ? 29 : 27}" r="1.5" fill="#111"/>`;
-  const arms = f.shape === "squid" ? `<path d="M28 27L4 22M28 29L3 28M28 31L3 33M28 33L5 38M28 30L8 30" stroke="${c1}" stroke-width="2" stroke-linecap="round"/>` : "";
-  const fin = f.fins ? `<path d="M55 44L62 54L70 45Z" fill="${f.fins}"/><path d="M40 45L44 53L50 46Z" fill="${f.fins}"/>` : "";
-  return `<svg viewBox="0 0 116 60" width="${w}" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c2}"/></linearGradient><clipPath id="c${id}"><path d="${body}"/></clipPath></defs>${arms}<path d="${tail}" fill="${f.fins || c1}"/>${fin}<path d="${body}" fill="url(#g${id})"/><g clip-path="url(#c${id})">${pat}</g>${eye}</svg>`;
-}
+function fishSvg(f, w) { return fishArt(f, w); }
 const FISHICON = (on) => `<svg viewBox="0 0 26 16" aria-hidden="true"><path d="M2 8C6 2 15 1 19 7L24 3V13L19 9C15 15 6 14 2 8Z" fill="${on ? "var(--coral)" : "none"}" stroke="${on ? "var(--coral)" : "var(--line)"}" stroke-width="1.6"/></svg>`;
 const fishes = n => `<div class="fishes" role="img" aria-label="${n} out of 5">${[1, 2, 3, 4, 5].map(i => FISHICON(i <= n)).join("")}</div>`;
 
@@ -2084,14 +2336,8 @@ function baitWindows(ymd) {
   return (BW[ymd] = out.sort((a, b) => a.start - b.start));
 }
 function baitSvg(b, w) {
-  const [c1, c2] = b.col;
-  const art = {
-    worms: `<path d="M10 34c10-14 18 10 28-4s18 10 28-4 18 10 28-4" fill="none" stroke="${c1}" stroke-width="7" stroke-linecap="round"/>`,
-    pipis: `<path d="M30 46C26 30 40 14 58 14s32 16 28 32z" fill="${c2}" stroke="${c1}" stroke-width="2.5"/><path d="M58 16v28M46 18l-4 26M70 18l4 26" stroke="${c1}" stroke-width="1.5"/><path d="M62 46C60 34 72 22 86 24s22 14 18 26z" fill="${c2}" stroke="${c1}" stroke-width="2.5" opacity=".9"/>`,
-    nippers: `<path d="M20 34c8-10 30-12 50-6s26 4 30-2l6 6c-6 8-20 10-36 8s-38-2-50-6z" fill="${c1}"/><path d="M70 26l18-12 6 4-14 12M70 40l18 10 6-4-14-10" fill="${c2}" stroke="${c1}" stroke-width="1.5"/><path d="M20 32l-12-8M20 34L6 34" stroke="${c1}" stroke-width="1.5"/>`,
-    prawns: `<path d="M26 22c16-8 44-6 60 10 6 6 4 14-4 16-16 4-36 0-50-8l-12 8 2-12-10-6 12-2z" fill="${c2}" stroke="${c1}" stroke-width="2"/><path d="M44 22c-2 8-2 16 2 24M58 24c-2 8-2 14 2 22M72 28c-2 6-2 12 2 18" stroke="${c1}" stroke-width="1.5" fill="none"/><path d="M86 30c10-6 18-14 22-24M84 28c6-8 10-16 12-24" stroke="${c1}" stroke-width="1.2" fill="none"/><circle cx="82" cy="34" r="2" fill="#111"/>`
-  }[b.id] || "";
-  return `<svg viewBox="0 0 116 60" width="${w}" aria-hidden="true">${art}</svg>`;
+  const g = ICONS["b_" + b.id];
+  return g ? `<svg viewBox="0 0 116 60" width="${w}" aria-hidden="true"><g transform="translate(29 1) scale(1.82)">${g}</g></svg>` : "";
 }
 function rBaitCard(ymd) {
   const ws = baitWindows(ymd).filter(w => w.none || inTrip(ymd, w.start));
@@ -2465,18 +2711,19 @@ function rStats(cs) {
 state.night = store.get("ef_night", false);
 // weather icons from the WMO weather code
 function wxGlyph(code, night) {
-  const sun = night ? `<path d="M15 4a7 7 0 1 0 5 12 6 6 0 0 1-5-12z" fill="#e8e4c9"/>` : `<circle cx="12" cy="12" r="5" fill="#ffc94d"/><g stroke="#ffc94d" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></g>`;
-  const cloud = (y = 0, c = "#c9d6dd") => `<path d="M7 ${19 + y}h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.4A3.3 3.3 0 0 0 7 ${19 + y}z" fill="${c}"/>`;
-  const drops = `<g stroke="#6aa8ff" stroke-width="2" stroke-linecap="round"><path d="M9 21l-1 2M13 21l-1 2M17 21l-1 2"/></g>`;
+  const sun = night ? `<path d="M15.5 3.5a7.5 7.5 0 1 0 5.2 12.8A6.2 6.2 0 0 1 15.5 3.5z" fill="#efe9c8"/><circle cx="11" cy="13.5" r="1.1" fill="#d4ccA0"/><circle cx="14" cy="17" r=".8" fill="#d4cca0"/>`
+    : `<g stroke="#ffc23d" stroke-width="2" stroke-linecap="round"><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g><circle cx="12" cy="12" r="5.4" fill="#ffc23d"/><circle cx="11" cy="11" r="3.4" fill="#ffe08a"/>`;
+  const cloud = (y = 0, c = "#dfe8ec", sh = "#aebcc4") => `<path d="M6.2 ${19.5 + y}h11.4a4.3 4.3 0 0 0 .5-8.6 5.8 5.8 0 0 0-11.2 1.6A3.5 3.5 0 0 0 6.2 ${19.5 + y}z" fill="${c}"/><path d="M4.4 ${17.4 + y}a3.5 3.5 0 0 0 1.8 2.1h11.4a4.3 4.3 0 0 0 3.8-2.6" fill="none" stroke="${sh}" stroke-width="1.6" stroke-linecap="round"/>`;
+  const drops = `<g fill="#5ea6ff"><path d="M8.5 21.2l-1.2 2.4a1.1 1.1 0 1 0 2 .2z"/><path d="M12.7 21.2l-1.2 2.4a1.1 1.1 0 1 0 2 .2z"/><path d="M16.9 21.2l-1.2 2.4a1.1 1.1 0 1 0 2 .2z"/></g>`;
   let g;
   if (code == null) g = cloud();
   else if (code === 0) g = sun;
-  else if (code <= 2) g = `<g transform="translate(-3 -3) scale(.8)">${sun}</g>` + cloud(1);
-  else if (code === 3) g = cloud(0, "#aab8bf");
-  else if (code <= 48) g = cloud(-2, "#aab8bf") + `<path d="M4 20h16M6 23h12" stroke="#aab8bf" stroke-width="2" stroke-linecap="round"/>`;
-  else if (code <= 67 || (code >= 80 && code <= 82)) g = cloud(-3, "#9fb0b8") + drops;
-  else if (code <= 77) g = cloud(-3) + `<g fill="#fff"><circle cx="9" cy="22" r="1.2"/><circle cx="14" cy="22" r="1.2"/></g>`;
-  else g = cloud(-3, "#8d9aa1") + `<path d="M12 17l-2 4h3l-2 4" stroke="#ffd34d" stroke-width="2" fill="none" stroke-linejoin="round"/>`;
+  else if (code <= 2) g = `<g transform="translate(-3.5 -4) scale(.78)">${sun}</g>` + cloud(1.5);
+  else if (code === 3) g = `<g transform="translate(3 -4) scale(.7)">${cloud(0, "#b9c7ce", "#8fa0a8")}</g>` + cloud(1, "#cdd8dd", "#98a8b0");
+  else if (code <= 48) g = cloud(-2, "#c3cfd5", "#98a8b0") + `<path d="M4 20.5h16M6.5 23.5h11" stroke="#b5c2c8" stroke-width="2" stroke-linecap="round"/>`;
+  else if (code <= 67 || (code >= 80 && code <= 82)) g = cloud(-3, "#c3cfd5", "#8d9da6") + drops;
+  else if (code <= 77) g = cloud(-3) + `<g fill="#fff"><circle cx="9" cy="22" r="1.3"/><circle cx="13" cy="23.5" r="1.3"/><circle cx="17" cy="22" r="1.3"/></g>`;
+  else g = cloud(-3, "#9fafb7", "#77878f") + `<path d="M13 15.5l-3.6 5.4h3l-1.6 4.6 4.8-6.4h-3l1.6-3.6z" fill="#ffd34d"/>`;
   return `<svg viewBox="0 0 24 26" width="26" height="28" aria-hidden="true">${g}</svg>`;
 }
 const windArrow = (dir, sp) => `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" style="transform:rotate(${(dir + 180) % 360}deg)"><path d="M10 2l5 9h-3.5v7h-3v-7H5z" fill="${sp > 30 ? "var(--bad)" : sp > 20 ? "var(--warn)" : "var(--teal)"}"/></svg>`;
@@ -2650,8 +2897,8 @@ function renderSheet() {
   if (!a) { el.innerHTML = ""; return; }
   const head = (title) => `<div class="shhead">${a.step > 1 ? `<button class="btn ghost sm" type="button" data-addback="1">‹ Back</button>` : "<span></span>"}<b>${esc(title)}</b><button class="btn ghost sm" type="button" data-addclose="1" aria-label="Close">✕</button></div><div class="shsteps">${[1, 2, 3, 4].map(i => `<i class="${i <= a.step ? "on" : ""}"></i>`).join("")}</div>`;
   let body = "";
-  if (a.step === 1) body = head(a.famEdit || a.ownEdit ? "Change this" : "What are you adding?") + `<div class="ttiles">${Object.keys(KIND).map(k => `<button type="button" data-addtype="${k}" class="${a.type === k ? "on" : ""}"><span>${TICON[k]}</span>${esc(KIND[k])}</button>`).join("")}</div>`;
-  if (a.step === 2) body = head(`${TICON[a.type]} ${KIND[a.type]}: what is it?`) + `<input id="add_title" class="big" value="${esc(a.title)}" placeholder="Type it here" maxlength="80" enterkeyhint="next" autocomplete="off">
+  if (a.step === 1) body = head(a.famEdit || a.ownEdit ? "Change this" : "What are you adding?") + `<div class="ttiles">${Object.keys(KIND).map(k => `<button type="button" data-addtype="${k}" class="${a.type === k ? "on" : ""}"><span>${ico("t_" + k, 40)}</span>${esc(KIND[k])}</button>`).join("")}</div>`;
+  if (a.step === 2) body = head(`${ico("t_" + a.type, 24)} ${KIND[a.type]}: what is it?`) + `<input id="add_title" class="big" value="${esc(a.title)}" placeholder="Type it here" maxlength="80" enterkeyhint="next" autocomplete="off">
     <div class="small mut" style="margin:10px 0 6px">Or tap one:</div><div class="chips">${(TSUG[a.type] || []).map(([t], i) => `<button type="button" class="chip ${a.title === t ? "on" : ""}" data-addsug="${i}">${esc(t)}</button>`).join("")}</div>
     <button class="btn big" type="button" data-addnext="1">Next</button>`;
   if (a.step === 3) body = head("When?") + `<div class="small mut" style="margin:4px 0 6px">Day</div><div class="chips">${DAYS.filter(d => d <= TRIP.end && (d >= todayYmd || todayYmd > TRIP.end || d === a.d)).map(d => `<button type="button" class="chip ${a.d === d ? "on" : ""}" data-addd="${d}">${d === todayYmd ? "Today" : d === addDays(todayYmd, 1) ? "Tomorrow" : esc(dayLabel(d))}</button>`).join("")}</div>
@@ -2665,7 +2912,7 @@ function renderSheet() {
     body = head("Where? (you can skip this)") + `<input id="add_place" class="big" value="${esc(a.place)}" placeholder="Place (optional)" maxlength="80" autocomplete="off">
       <div class="chips" style="margin-top:10px">${places.map((pl, i) => `<button type="button" class="chip ${a.place === pl ? "on" : ""}" data-addplace="${i}">${esc(pl)}</button>`).join("")}</div>
       ${fam ? `<label for="add_by" class="small" style="margin-top:12px">Your name</label><input id="add_by" class="big" value="${esc(a.by)}" placeholder="e.g. Mum" maxlength="30">` : ""}
-      <div class="shsum">${TICON[a.type]} <b>${esc(a.title)}</b><br>${esc(a.d === todayYmd ? "Today" : dayLabel(a.d, { weekday: "long", day: "numeric", month: "long" }))}, ${a.start ? esc(fmtT(hm(a.d, a.start))) + "–" + esc(fmtT(hm(a.d, addMins(a.start, a.dur || 60)))) : "no time yet"}</div>
+      <div class="shsum">${ico("t_" + a.type, 22)} <b>${esc(a.title)}</b><br>${esc(a.d === todayYmd ? "Today" : dayLabel(a.d, { weekday: "long", day: "numeric", month: "long" }))}, ${a.start ? esc(fmtT(hm(a.d, a.start))) + "–" + esc(fmtT(hm(a.d, addMins(a.start, a.dur || 60)))) : "no time yet"}</div>
       <button class="btn coral big" type="button" data-addsave="1">${a.famEdit || a.ownEdit ? "Save changes" : "Add to the plan"}</button>
       ${a.famEdit ? `<button class="btn ghost big" type="button" data-famdel="${a.famEdit}" style="margin-top:8px">Delete this</button>` : ""}`;
     el._places = places;
@@ -2677,7 +2924,7 @@ function ideasCard(mum) {
   const rainDays = DAYS.filter(d => d >= todayYmd && d <= TRIP.end && (dayWx(d) || {}).rain >= 60);
   return `<details class="card ideas" ${mum ? "" : ""}><summary><b>${mum ? "Need ideas? Things to do around Eden" : "Ideas for the trip"}</b></summary>
     ${rainDays.length ? `<p class="small" style="color:var(--warn);margin:8px 0 0">Rain looks likely on ${esc(rainDays.map(d => dayLabel(d, { weekday: "long", day: undefined, month: undefined })).join(", "))}. The ones marked ☔ are good on a rainy day.</p>` : ""}
-    ${TRIPIDEAS.map(([type, title, place, mins, note, rainy], i) => `<div class="idea"><span class="ticon">${TICON[type]}</span><div class="sp"><b>${esc(title)}</b>${rainy ? " ☔" : ""}<div class="small mut">${esc(note)}</div></div><button class="btn ghost sm" type="button" data-addidea="${i}">Add</button></div>`).join("")}
+    ${TRIPIDEAS.map(([type, title, place, mins, note, rainy], i) => `<div class="idea"><span class="ticon">${ico("t_" + type, 26)}</span><div class="sp"><b>${esc(title)}</b>${rainy ? " " + ico("rain", 16) : ""}<div class="small mut">${esc(note)}</div></div><button class="btn ghost sm" type="button" data-addidea="${i}">Add</button></div>`).join("")}
     <p class="small mut" style="margin:8px 0 0">Opening hours change around Christmas, so check before you go. Drive times are from Eden.</p></details>`;
 }
 
@@ -2843,31 +3090,52 @@ function render() {
 
 // ===================== motion & atmosphere =====================
 const REDUCED = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } })();
+let SKYN = 0;
 function skyScene(ymd) {
-  const c = ctx(ymd), ev = c.ev, isT = ymd === todayYmd, wins = windows(ymd);
+  const c = ctx(ymd), ev = c.ev, isT = ymd === todayYmd, wins = windows(ymd), id = "sk" + (SKYN++);
   const t = isT ? new Date() : (wins[0] ? wins[0].pt : new Date(dayStart(ymd).valueOf() + 18 * HR));
-  const sa = AST.sunAlt(t, PLACE.lat, PLACE.lng), morning = hourOf(t) < 12;
-  let sky, sea;
-  if (sa < -8) { sky = ["#040b17", "#0c2a44"]; sea = ["#0a3a4a", "#072a36"]; }
-  else if (sa < 3) { sky = morning ? ["#27386a", "#ff9e7a"] : ["#2a2152", "#ff7a52"]; sea = ["#1d5a6e", "#123f4f"]; }
-  else if (sa < 14) { sky = morning ? ["#5aa6d8", "#ffd6a6"] : ["#4b7db6", "#ffb37c"]; sea = ["#1e7c8a", "#14606d"]; }
-  else { sky = ["#3a98de", "#c2e8f8"]; sea = ["#1f8f9a", "#167280"]; }
-  const hz = 104, wave = y => { let d = `M0 ${y}`; for (let x = 0; x < 800; x += 50) d += ` q25 -7 50 0`; return d + " V150 H0Z"; };
-  let body = "";
+  const sa = AST.sunAlt(t, PLACE.lat, PLACE.lng), morning = hourOf(t) < 12, w = condAt(t) || {};
+  const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), mix = (a, b, f) => "#" + hx(a).map((v, i) => Math.round(v + (hx(b)[i] - v) * f).toString(16).padStart(2, "0")).join("");
+  let sky, sea, far, near, phase;
+  if (sa < -8) { phase = "night"; sky = ["#030914", "#0a1f36", "#163a58"]; sea = ["#0d3243", "#061d29"]; far = "#0f2238"; near = "#071320"; }
+  else if (sa < 0) { phase = "twilight"; sky = morning ? ["#1b2958", "#7c5c8c", "#ffad7a"] : ["#1d1946", "#8b4a78", "#ff8a58"]; sea = ["#2a4a6a", "#142c42"]; far = "#3a3458"; near = "#1a1830"; }
+  else if (sa < 10) { phase = "golden"; sky = morning ? ["#3f7fc0", "#f6bf8c", "#ffe2b4"] : ["#3a5c9e", "#f09868", "#ffd08a"]; sea = ["#2b7a8c", "#175868"]; far = morning ? "#7b88a8" : "#7a6c8e"; near = "#2c4652"; }
+  else { phase = "day"; sky = sa > 30 ? ["#2a7fd0", "#6ab8ee", "#c4e8fa"] : ["#2f86d0", "#7cc0ec", "#d2ecf8"]; sea = ["#1f8f9a", "#126a78"]; far = "#8fb3c8"; near = "#3f6b62"; }
+  const cloud = w.cloud != null ? w.cloud : 30, grey = clamp((cloud - 55) / 45, 0, 1) * .55, rain = w.rain != null && w.rain >= 50 && w.src === "live";
+  if (grey) { const g = phase === "night" ? "#1a2026" : "#8a99a4"; sky = sky.map(x => mix(x, g, grey)); sea = sea.map(x => mix(x, "#3d5560", grey * .6)); }
+  const hz = 100, wave = y => { let d = `M0 ${y}`; for (let x = 0; x < 800; x += 50) d += ` q25 -7 50 0`; return d + " V150 H0Z"; };
   const up = ev.sunrise && ev.sunset && t >= ev.sunrise && t <= ev.sunset;
+  let body = "", glints = "";
   if (up) {
-    const f = (t - ev.sunrise) / (ev.sunset - ev.sunrise), x = 40 + f * 320, y = hz - 312 * f * (1 - f);
-    body = `<path d="M40 ${hz} Q200 ${hz - 156} 360 ${hz}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.2" stroke-dasharray="3 5"/><circle cx="${x}" cy="${y}" r="22" fill="#ffd76a" opacity=".22" class="glow"/><circle cx="${x}" cy="${y}" r="11" fill="#ffe28f"/>`;
+    const f = (t - ev.sunrise) / (ev.sunset - ev.sunrise), x = 40 + f * 320, y = hz + 4 - 300 * f * (1 - f), low = y > hz - 40;
+    body = `<path d="M40 ${hz + 4} Q200 ${hz - 146} 360 ${hz + 4}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.1" stroke-dasharray="3 5"/>
+      <circle cx="${x}" cy="${y}" r="${low ? 46 : 34}" fill="url(#sg${id})" class="glow"/><circle cx="${x}" cy="${y}" r="${low ? 13 : 11}" fill="${low ? "#ffd27a" : "#fff1b8"}"/>`;
+    if (low) glints = [0, 1, 2, 3, 4].map(i => `<rect x="${x - (26 - i * 5)}" y="${hz + 4 + i * 6}" width="${(26 - i * 5) * 2}" height="1.8" rx=".9" fill="#ffd27a" opacity="${.75 - i * .13}"/>`).join("");
   } else {
-    body = [...Array(28)].map((_, i) => `<circle cx="${(i * 97 + 13) % 400}" cy="${(i * 53) % 84 + 6}" r="${i % 3 ? 0.9 : 1.5}" fill="#fff" class="tw" style="animation-delay:${(i % 7) * 0.45}s"/>`).join("")
-      + `<g transform="translate(318 14)">${AST.moonSvg(ev.illum.phase, 34)}</g>`;
+    body = [...Array(34)].map((_, i) => `<circle cx="${(i * 97 + 13) % 400}" cy="${(i * 53) % 80 + 6}" r="${i % 3 ? 0.8 : 1.4}" fill="#fff" class="tw" style="animation-delay:${(i % 7) * 0.45}s" opacity="${1 - grey * 1.4}"/>`).join("")
+      + `<g transform="translate(318 12)">${AST.moonSvg(ev.illum.phase, 34)}</g>`;
+    if (ev.illum.fraction > .25) glints = [0, 1, 2, 3].map(i => `<rect x="${335 - (14 - i * 3)}" y="${hz + 4 + i * 6}" width="${(14 - i * 3) * 2}" height="1.4" rx=".7" fill="#e8f0ff" opacity="${(.55 - i * .12) * ev.illum.fraction}"/>`).join("");
   }
+  // clouds from the live cloud cover
+  const ccol = phase === "night" ? "#2a3644" : phase === "twilight" ? "#c58aa0" : phase === "golden" ? "#ffe0c4" : "#ffffff";
+  const puff = (x, y, s, op) => `<g opacity="${op}" fill="${ccol}"><ellipse cx="${x}" cy="${y}" rx="${22 * s}" ry="${8 * s}"/><ellipse cx="${x - 12 * s}" cy="${y - 3 * s}" rx="${11 * s}" ry="${8 * s}"/><ellipse cx="${x + 6 * s}" cy="${y - 7 * s}" rx="${13 * s}" ry="${10 * s}"/><ellipse cx="${x + 18 * s}" cy="${y - 1 * s}" rx="${10 * s}" ry="${6 * s}"/></g>`;
+  const nC = cloud < 15 ? 0 : cloud < 40 ? 1 : cloud < 70 ? 2 : 4, spots = [[90, 30, 1], [250, 22, .8], [175, 48, 1.2], [345, 52, .9]];
+  const clouds = spots.slice(0, nC).map(([x, y, s2]) => puff(x, y, s2, phase === "night" ? .55 : .85)).join("");
+  const rainL = rain ? `<g stroke="rgba(200,225,240,.45)" stroke-width="1" stroke-linecap="round">${[...Array(40)].map((_, i) => { const x = (i * 37) % 410, y = (i * 23) % 70 + 20; return `<path d="M${x} ${y}l-4 10"/>`; }).join("")}</g>` : "";
+  const birds = phase === "day" || phase === "golden" ? `<g stroke="${phase === "day" ? "#1f3a4a" : "#3a2a3a"}" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".7"><path d="M120 44q4-4 8 0q4-4 8 0"/><path d="M146 36q3-3 6 0q3-3 6 0"/><path d="M232 52q3-3 6 0q3-3 6 0"/></g>` : "";
+  // Mt Imlay and the far hills on the left, the Boyds Tower headland on the right, Aslings sand in front
+  const farHills = `<path d="M-10 ${hz}L-10 86C10 84 26 80 40 78C52 70 62 58 72 52C80 58 88 68 100 74C116 72 128 78 142 80C156 84 170 90 186 ${hz}Z" fill="${far}" opacity="${phase === "night" ? .95 : .78}"/>`;
+  const head = `<path d="M268 ${hz}C290 96 304 88 322 84C338 80 352 76 372 76C386 76 398 78 412 80V${hz}Z" fill="${near}"/><g fill="${phase === "night" ? "#1a2836" : phase === "day" ? "#e0cfa8" : "#c9a98a"}"><rect x="356" y="62" width="7" height="15" rx="1"/><rect x="355" y="61" width="9" height="2.4" rx=".6"/></g><circle cx="359.5" cy="66" r=".9" fill="${phase === "night" ? "#ffd27a" : "#5a4a3a"}"/>`;
+  const sand = `<path d="M-10 150V136C40 130 90 132 130 140C150 144 160 150 160 150Z" fill="${phase === "night" ? "#2e3a3e" : phase === "twilight" ? "#a58a80" : "#e8d3a6"}"/><path d="M-10 136C40 130 90 132 130 140" stroke="rgba(255,255,255,.55)" stroke-width="1.4" fill="none"/>`;
   const label = isT ? `Now ${fmtT(t)}${up && ev.sunset ? " · sunset " + inText(ev.sunset - t) : !up && ev.sunrise && t < ev.sunrise ? " · sunrise " + inText(ev.sunrise - t) : ""}` : wins[0] ? `Best time ${fmtT(wins[0].start)}` : "";
   return `<div class="skywrap"><svg class="sky" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
-    <rect width="400" height="150" fill="url(#skyg)"/>${body}
+    <defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset=".62" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}"/></linearGradient>
+    <radialGradient id="sg${id}"><stop offset="0" stop-color="#ffe08a" stop-opacity=".75"/><stop offset=".4" stop-color="#ffc06a" stop-opacity=".28"/><stop offset="1" stop-color="#ffc06a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="w${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sea[0]}"/><stop offset="1" stop-color="${sea[1]}"/></linearGradient></defs>
+    <rect width="400" height="150" fill="url(#g${id})"/>${body}${clouds}${birds}${farHills}${head}
+    <rect y="${hz}" width="400" height="50" fill="url(#w${id})"/>${glints}
     <g class="jump"><path d="M-9 0c4-6 12-6 17 0l6-4.5v9L8 0c-5 6-13 6-17 0z" fill="#ff6b4d"/></g>
-    <path class="wv wv1" d="${wave(hz)}" fill="${sea[0]}"/><path class="wv wv2" d="${wave(hz + 12)}" fill="${sea[1]}"/>
+    <path class="wv wv1" d="${wave(hz + 14)}" fill="${sea[0]}" opacity=".55"/><path class="wv wv2" d="${wave(hz + 24)}" fill="${sea[1]}" opacity=".7"/>${sand}${rainL}
   </svg>${label ? `<span class="skylabel">${esc(label)}</span>` : ""}</div>`;
 }
 function countUp() {
@@ -2902,8 +3170,8 @@ function animateIn() { if (REDUCED) return; main.classList.remove("anim"); void 
 const inText = ms => { const m = Math.round(ms / MIN); if (m < 1) return "now"; if (m < 60) return `in ${m} min`; const h = Math.floor(m / 60), r = m % 60; return `in ${h} h${r ? " " + r + " min" : ""}`; };
 function askCard(mum) {
   const qs = mum ? ["Where's Clarrie fishing?", "Lunch ideas in Eden"] : ["What should I fish for right now?", "📷 What fish is this?"];
-  return `<section class="card"><div class="askcard" data-askopen=""><i aria-hidden="true">✨</i><div class="sp"><h3 style="margin:0">${mum ? "Ask a question" : "Ask the fishing AI"}</h3><div class="small mut">${mum ? "The plan, where Clarrie is, food, things to do, the weather" : "Tides, spots, rigs, your plan, or a photo of a fish"}</div></div><span class="mut" aria-hidden="true">›</span></div>
-    <div class="chips" style="margin-top:10px">${qs.map(q => `<button type="button" class="chip" data-askopen="${esc(q)}">${esc(q)}</button>`).join("")}</div></section>`;
+  return `<section class="card"><div class="askcard" data-askopen=""><i aria-hidden="true">${ico("spark", 30)}</i><div class="sp"><h3 style="margin:0">${mum ? "Ask a question" : "Ask the fishing AI"}</h3><div class="small mut">${mum ? "The plan, where Clarrie is, food, things to do, the weather" : "Tides, spots, rigs, your plan, or a photo of a fish"}</div></div><span class="mut" aria-hidden="true">›</span></div>
+    <div class="chips" style="margin-top:10px">${qs.map(q => `<button type="button" class="chip" data-askopen="${esc(q)}">${chipLabel(q)}</button>`).join("")}</div></section>`;
 }
 function upNext(c) {
   const n = new Date(), td = tideAt(n), b = Math.max(...KINDS.map(k => bite(n, k, c)));
@@ -3085,7 +3353,7 @@ function rPlan() {
         <div class="small mut">${ext.map(e => `${e.type === "H" ? "High" : "Low"} ${fmtT(e.t)}`).join(" · ")} · Sunset ${fmtT(ev.sunset)}</div>
         ${timeline(d, items)}
         ${!ro && d >= todayYmd && items.some(i => i.sug) ? `<button class="btn ghost sm" type="button" data-addall="${d}" style="margin-top:6px">Add all suggested sessions</button>` : ""}
-        ${items.map(i => `<div class="item ${i.sug ? "sug" : ""}"><span class="dot ${i.type}"></span><div class="tm">${fmtT(i.start)}${i.end > i.start ? `<br><span class="mut small">to ${fmtT(i.end)}</span>` : ""}</div><div class="sp"><div>${TICON[i.type] || ""} ${esc(i.title)}${i.spot && !i.title.includes(spotName(i.spot)) ? ` · ${esc(spotName(i.spot))}` : ""}${i.place ? ` · <span class="mut">${esc(i.place)}</span>` : ""}</div><div class="kind">${i.sug ? "Suggested" : (KIND[i.type] || "Other") + (i.fam ? ` · added by ${esc(i.by || "family")}` : "")}</div>${i.clash && i.clash.length ? `<div class="clash">Clashes with ${esc(i.clash.join(", "))}</div>` : ""}</div>${i.fam ? `<span class="row" style="gap:4px;flex:none"><button class="btn ghost sm" type="button" data-famedit="${i.id}" aria-label="Change ${esc(i.title)}">✎</button><button class="btn ghost sm" type="button" data-famdel="${i.id}" aria-label="Delete ${esc(i.title)}">✕</button></span>` : ro ? "" : i.key ? `<button class="btn sm ${i.sug ? "" : "ghost"}" type="button" data-plantoggle="${d}|${i.key}">${i.sug ? "Add" : "Remove"}</button>` : `<span class="row" style="gap:4px;flex:none"><button class="btn ghost sm" type="button" data-editblock="${d}|${i.id}" aria-label="Change ${esc(i.title)}">✎</button><button class="btn ghost sm" type="button" data-delblock="${d}|${i.id}" aria-label="Delete ${esc(i.title)}">✕</button></span>`}</div>${!ro && state.editBlock === d + "|" + i.id ? editBlockForm(d, i.id) : ""}`).join("") || `<p class="mut small">Nothing planned.</p>`}
+        ${items.map(i => `<div class="item ${i.sug ? "sug" : ""}"><span class="dot ${i.type}"></span><div class="tm">${fmtT(i.start)}${i.end > i.start ? `<br><span class="mut small">to ${fmtT(i.end)}</span>` : ""}</div><div class="sp"><div class="ititle">${ico("t_" + (TICON[i.type] ? i.type : "other"), 20)}<span>${esc(i.title)}</span>${i.spot && !i.title.includes(spotName(i.spot)) ? ` · ${esc(spotName(i.spot))}` : ""}${i.place ? ` · <span class="mut">${esc(i.place)}</span>` : ""}</div><div class="kind">${i.sug ? "Suggested" : (KIND[i.type] || "Other") + (i.fam ? ` · added by ${esc(i.by || "family")}` : "")}</div>${i.clash && i.clash.length ? `<div class="clash">Clashes with ${esc(i.clash.join(", "))}</div>` : ""}</div>${i.fam ? `<span class="row" style="gap:4px;flex:none"><button class="btn ghost sm" type="button" data-famedit="${i.id}" aria-label="Change ${esc(i.title)}">✎</button><button class="btn ghost sm" type="button" data-famdel="${i.id}" aria-label="Delete ${esc(i.title)}">✕</button></span>` : ro ? "" : i.key ? `<button class="btn sm ${i.sug ? "" : "ghost"}" type="button" data-plantoggle="${d}|${i.key}">${i.sug ? "Add" : "Remove"}</button>` : `<span class="row" style="gap:4px;flex:none"><button class="btn ghost sm" type="button" data-editblock="${d}|${i.id}" aria-label="Change ${esc(i.title)}">✎</button><button class="btn ghost sm" type="button" data-delblock="${d}|${i.id}" aria-label="Delete ${esc(i.title)}">✕</button></span>`}</div>${!ro && state.editBlock === d + "|" + i.id ? editBlockForm(d, i.id) : ""}`).join("") || `<p class="mut small">Nothing planned.</p>`}
         ${wxLine(d)}
         ${ro || d < todayYmd ? "" : `<div class="qadd">${QUICK.map(q => `<button type="button" data-quick="${d}|${q.join("|")}">+ ${esc(q[1])}</button>`).join("")}</div>`}
         ${ro ? "" : `<details style="margin-top:8px"><summary class="small" style="color:var(--teal);font-weight:600">+ Add something else</summary>
@@ -3122,7 +3390,7 @@ const plain = i => i.key ? ({ dawn: "Fishing at dawn", day: "Fishing at high tid
 function simplePlanList(d) {
   const items = planItems(d).filter(i => !i.sug);
   if (!items.length) return `<p class="mut">Nothing planned${d === todayYmd ? " for today" : ""} yet.</p>`;
-  return items.map(i => { const editable = i.fam || (!i.key && canOwn() && !state.shared); return `<div class="plan"><div class="t">${fmtT(i.start)}${i.end > i.start ? " – " + fmtT(i.end) : ""}</div><div><span class="ticon">${TICON[i.type] || "📝"}</span> ${esc(plain(i))}${i.spot && !plain(i).includes(spotName(i.spot)) ? ` at <b>${esc(spotName(i.spot))}</b>` : ""}${i.place ? ` <span class="mut">· ${esc(i.place)}</span>` : ""}</div>${i.fam && i.by ? `<div class="mut small">Added by ${esc(i.by)}</div>` : ""}<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:4px">${i.spot ? `<a class="maplink" href="${mapsUrl(SPOTBY[i.spot].maps)}" target="_blank" rel="noopener">${MI.pin}Show on map</a>` : i.place ? `<a class="maplink" href="${mapsUrl(i.place + ", Eden NSW")}" target="_blank" rel="noopener">${MI.pin}Map</a>` : ""}${editable ? `<button class="btn ghost sm mumedit" type="button" ${i.fam ? `data-famedit="${i.id}"` : `data-ownedit="${d}|${i.id}"`}>Change</button>` : ""}</div></div>`; }).join("");
+  return items.map(i => { const editable = i.fam || (!i.key && canOwn() && !state.shared); return `<div class="plan"><div class="t">${fmtT(i.start)}${i.end > i.start ? " – " + fmtT(i.end) : ""}</div><div><span class="ticon">${ico("t_" + (TICON[i.type] ? i.type : "other"), 24) || "📝"}</span> ${esc(plain(i))}${i.spot && !plain(i).includes(spotName(i.spot)) ? ` at <b>${esc(spotName(i.spot))}</b>` : ""}${i.place ? ` <span class="mut">· ${esc(i.place)}</span>` : ""}</div>${i.fam && i.by ? `<div class="mut small">Added by ${esc(i.by)}</div>` : ""}<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:4px">${i.spot ? `<a class="maplink" href="${mapsUrl(SPOTBY[i.spot].maps)}" target="_blank" rel="noopener">${MI.pin}Show on map</a>` : i.place ? `<a class="maplink" href="${mapsUrl(i.place + ", Eden NSW")}" target="_blank" rel="noopener">${MI.pin}Map</a>` : ""}${editable ? `<button class="btn ghost sm mumedit" type="button" ${i.fam ? `data-famedit="${i.id}"` : `data-ownedit="${d}|${i.id}"`}>Change</button>` : ""}</div></div>`; }).join("");
 }
 function rSimpleToday() {
   const ymd = state.day, c = ctx(ymd), ev = c.ev, sc = dayScore(ymd), st = stars(sc), wins = windows(ymd);
@@ -3498,7 +3766,7 @@ async function initMap(rows) {
   const pts = [], pw = Math.max(200, Math.min(260, box.clientWidth - 56)); MARK = {};
   rows.forEach((r, i) => {
     if (!r.s.ll) return; pts.push(r.s.ll);
-    const icon = L.divIcon({ className: "", iconSize: null, html: `<div class="pin ${i === 0 ? "best" : ""} ${r.saf.lvl}"><b>${r.sc}</b><span>${esc(SHORT[r.s.id] || r.s.name)}</span></div>` });
+    const icon = L.divIcon({ className: "", iconSize: null, html: `<div class="pin ${i === 0 ? "best" : ""} ${r.saf.lvl}"><b>${r.sc}<i class="pt t-${r.s.type}">${mglyph(r.s.type, 11)}</i></b><span>${esc(SHORT[r.s.id] || r.s.name)}</span></div>` });
     MARK[r.s.id] = L.marker(r.s.ll, { icon, title: r.s.name, riseOnHover: true, zIndexOffset: i === 0 ? 1000 : 0 }).addTo(map).bindPopup(popHtml(r, i === 0), { maxWidth: pw, minWidth: Math.min(200, pw), maxHeight: 250, autoPanPadding: [12, 12] });
   });
   const byS = {}; catchesOf().forEach(c => { if (SPOTBY[c.spot] && SPOTBY[c.spot].ll) (byS[c.spot] = byS[c.spot] || []).push(c); });
@@ -3509,7 +3777,7 @@ async function initMap(rows) {
   }
   HSM = {};
   for (const [id, sr] of Object.entries(SATREAD)) sr.hs.forEach(([la, ln, kind, title, text], i) => {
-    const icon = L.divIcon({ className: "", iconSize: null, html: `<div class="hs k-${kind}"></div>` });
+    const icon = L.divIcon({ className: "", iconSize: null, html: `<div class="hs k-${kind}">${mglyph(kind, 11)}</div>` });
     HSM[id + "|" + i] = L.marker([la, ln], { icon, title, zIndexOffset: -100 }).addTo(map).bindPopup(`<div class="pop"><b>${esc(title)}</b> <span class="small mut">${esc(SHORT[id] || id)}</span><div class="small" style="margin-top:4px">${esc(text)}</div><div class="small mut" style="margin-top:4px">From Claude's read of the satellite photo.</div><div class="row" style="margin-top:8px"><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&destination=${la},${ln}&travelmode=walking" target="_blank" rel="noopener">Walk here</a></div></div>`, { maxWidth: pw, maxHeight: 220 });
   });
   map.fitBounds(pts, { padding: [28, 28] });
@@ -3548,7 +3816,7 @@ function rSpots() {
       <p class="small" style="margin:4px 0 8px">Best ${state.day === todayYmd ? "right now" : "at 6pm"}: <b>${esc(rows[0].s.name)}</b> (${rows[0].sc}/100${rows[0].play ? ", " + esc(rows[0].play.title.toLowerCase()) : ""}). Numbers on the pins are bite scores. Tap a pin for what to look for and directions.</p>
       <div id="satmap" class="satmap"></div>
       <div class="mapchips scroll">${rows.map((r, i) => `<button type="button" data-mapgo="${r.s.id}" class="${i === 0 ? "best" : ""}"><b>${r.sc}</b>${esc(SHORT[r.s.id] || r.s.name)}</button>`).join("")}</div>
-      <div class="hslegend small">${[["reef", "Reef / weed"], ["drop", "Drop-off"], ["gutter", "Gutter"], ["channel", "Channel"], ["flats", "Flats"], ["rocks", "Rocks"], ["wharf", "Wharf"], ["mouth", "Mouth"], ["access", "Parking / access"], ["danger", "Avoid"]].map(([k, l]) => `<span><i class="hsdot k-${k}"></i>${l}</span>`).join("")}</div>
+      <div class="hslegend small">${[["reef", "Reef / weed"], ["drop", "Drop-off"], ["gutter", "Gutter"], ["channel", "Channel"], ["flats", "Flats"], ["rocks", "Rocks"], ["wharf", "Wharf"], ["mouth", "Mouth"], ["access", "Parking / access"], ["danger", "Avoid"]].map(([k, l]) => `<span><i class="hsdot k-${k}">${mglyph(k, 10)}</i>${l}</span>`).join("")}</div>
       <details style="margin-top:8px"><summary class="small" style="color:var(--teal);font-weight:600">How to read the satellite photo</summary>${SATTIPS.map(([h, b]) => `<p class="small" style="margin:6px 0 0"><b>${esc(h)}:</b> ${esc(b)}</p>`).join("")}<p class="small mut" style="margin:6px 0 0">The map can't spot fish or read the water for you: use it to find gutters, weed edges and drop-offs, then check them in person.</p></details>
     </section>` +
     list.map(s => {
@@ -3559,7 +3827,7 @@ function rSpots() {
         <p style="margin:0 0 6px"><b>How to fish it:</b> ${esc(s.how)}</p>
         ${s.structure ? `<div style="margin:0 0 6px"><b>Structure to look for:</b><ul class="tight">${s.structure.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
         ${s.getthere ? `<p style="margin:0 0 6px"><b>Getting there:</b> ${esc(s.getthere)}</p>` : ""}
-        ${SATREAD[s.id] ? `<div class="satread"><b>Claude's satellite read</b><p class="small" style="margin:4px 0 6px">${esc(SATREAD[s.id].read)}</p>${SATREAD[s.id].hs.map(([, , kind, title, text], i) => `<div class="hsrow"><span class="hsdot k-${kind}"></span><div class="sp"><b class="small">${esc(title)}</b><div class="small">${esc(text)}</div></div>${canLive ? `<button class="btn ghost sm" type="button" data-hsgo="${s.id}|${i}">Map</button>` : ""}</div>`).join("")}</div>` : ""}
+        ${SATREAD[s.id] ? `<div class="satread"><b>Claude's satellite read</b><p class="small" style="margin:4px 0 6px">${esc(SATREAD[s.id].read)}</p>${SATREAD[s.id].hs.map(([, , kind, title, text], i) => `<div class="hsrow"><span class="hsdot k-${kind}">${mglyph(kind, 10)}</span><div class="sp"><b class="small">${esc(title)}</b><div class="small">${esc(text)}</div></div>${canLive ? `<button class="btn ghost sm" type="button" data-hsgo="${s.id}|${i}">Map</button>` : ""}</div>`).join("")}</div>` : ""}
         <div style="margin:6px 0">${s.fish.map(id => `<a class="tag" href="#guide" data-fish="${id}">${esc(FISHBY[id].name)}</a>`).join("")}</div>
         ${s.plays.map(p => `<div class="play"><b>${esc(p.title)}</b><span class="small mut">${p.when.map(x => ({ dawn: "Dawn", dusk: "Dusk", day: "Daytime", night: "Night" }[x])).join(", ")} · ${p.tide === "any" ? "any tide" : p.tide + " tide"}</span><dl class="kv"><dt>Rod</dt><dd>${esc(ROD[p.rod])}</dd><dt>Rig</dt><dd><a href="#guide" data-rig="${p.rig}">${esc(RIGBY[p.rig].name)}</a></dd><dt>Bait</dt><dd>${esc(p.bait)}</dd></dl><span class="small">${esc(p.tip)}</span></div>`).join("")}
         <p class="small" style="margin:6px 0;color:${s.type === "rocks" ? "var(--warn)" : "var(--mut)"}"><b>Safety:</b> ${esc(s.safety)} ${saf.lvl !== "go" ? esc(saf.why) : ""}</p>
@@ -3616,7 +3884,7 @@ function rLog() {
       <div style="grid-column:1/-1"><label for="c_spot">Spot</label><select id="c_spot" name="spot">${SPOTS.map(s => `<option value="${s.id}" ${d.spot === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}<option value="merimbula" ${d.spot === "merimbula" ? "selected" : ""}>Merimbula</option><option value="other" ${d.spot === "other" ? "selected" : ""}>Somewhere else</option></select></div>
       <div style="grid-column:1/-1"><label for="c_bait">Bait or lure</label><input id="c_bait" name="bait" list="baits" value="${esc(d.bait || "")}" placeholder="e.g. Pipi, metal slug"><datalist id="baits">${["Pipi", "Beach worm", "Pilchard", "Squid strip", "Prawn", "Nipper", "Yakka (live)", "Bread", "Metal slug", "Soft plastic", "Squid jig", "Popper"].map(b => `<option value="${b}">`).join("")}</datalist></div>
       <div style="grid-column:1/-1"><label for="c_notes">Notes</label><input id="c_notes" name="notes" value="${esc(d.notes || "")}" placeholder="Tide, weather, who caught it…"></div>
-      <div style="grid-column:1/-1"><label for="c_photo">${state.editId ? "Replace photo (optional)" : "Photo"}</label><input id="c_photo" name="photo" type="file" accept="image/*">${canLive || window.claude ? `<button type="button" class="btn ghost sm" data-formid="1" style="margin-top:8px">✨ Fill in the fish from this photo</button><div id="c_aiid" class="small mut" style="margin-top:6px" aria-live="polite"></div>` : ""}</div>
+      <div style="grid-column:1/-1"><label for="c_photo">${state.editId ? "Replace photo (optional)" : "Photo"}</label><input id="c_photo" name="photo" type="file" accept="image/*">${canLive || window.claude ? `<button type="button" class="btn ghost sm" data-formid="1" style="margin-top:8px">${ico("spark", 18)} Fill in the fish from this photo</button><div id="c_aiid" class="small mut" style="margin-top:6px" aria-live="polite"></div>` : ""}</div>
     </div>
     <button class="btn" type="submit" style="margin-top:12px;width:100%">${state.editId ? "Save changes" : "Save catch"}</button>
   </form>` : ""}
@@ -4008,6 +4276,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 //  "claude"   - the Netlify site has an Anthropic API key set: /api/ask streams Claude's answer.
 //  "artifact" - running as the Claude backup link: asks Claude through the page's sample capability.
 //  "helper"   - offline or no AI set up: a built-in helper that answers from the app's own data.
+function chipLabel(c) { return /^📷 /.test(c) ? `${ico("camera", 18)} ${esc(c.slice(3))}` : esc(c); }
 const CHAT = { open: false, busy: false, mode: null, checked: 0, img: null, abort: null, sample: null, err: null };
 state.chat = (store.get("ef_chat", []) || []).filter(m => m && (m.r === "u" || m.r === "a") && typeof m.t === "string").slice(-40);
 const saveChat = () => { const keep = state.chat.slice(-40).map(m => Object.assign({}, m, { busy: undefined })); if (!store.set("ef_chat", keep)) store.set("ef_chat", keep.map(m => Object.assign({}, m, { img: undefined }))); };
@@ -4109,10 +4378,10 @@ function parseActs(raw) {
   return { clean, acts: acts.slice(0, 8) };
 }
 function actLabel(a) {
-  if (a.kind === "plan") return `${TICON[a.type] || "➕"} Add to plan: ${a.title}, ${dLab(a.d)} ${fmtT(hm(a.d, a.start))}`;
-  if (a.kind === "log") return `🐟 Log: ${shortFish(a.fish)}${a.len ? " " + a.len + " cm" : ""}${a.kept ? ", kept" : ", released"}`;
+  if (a.kind === "plan") return `Add to plan: ${a.title}, ${dLab(a.d)} ${fmtT(hm(a.d, a.start))}`;
+  if (a.kind === "log") return `Log: ${shortFish(a.fish)}${a.len ? " " + a.len + " cm" : ""}${a.kept ? ", kept" : ", released"}`;
   const nm = { target: "How to catch " + (FISHBY[a.arg] ? shortFish(a.arg) : "it"), spots: "Open " + (SPOTBY[a.arg] ? SPOTBY[a.arg].name : "the spots map"), plan: "Open the plan" + (DAYS.includes(a.arg) ? " for " + dLab(a.arg) : ""), guide: "Open the guide", log: "Open the catch log", today: "Open Today" };
-  return "↗ " + nm[a.tab];
+  return nm[a.tab];
 }
 function runAct(a) {
   if (a.kind === "plan") {
@@ -4323,7 +4592,7 @@ function msgHtml(m, i) {
   const { clean, acts } = parseActs(m.t);
   const body = clean ? mdLite(clean) : m.busy ? `<span class="dots" aria-label="Thinking"><i></i><i></i><i></i></span>` : "";
   const done = m.done || {};
-  return `<div class="cm a" data-mi="${i}"><div class="bub">${body}${acts.length && !m.busy ? `<div class="cacts">${acts.map((a, j) => `<button type="button" class="cact ${done[j] ? "done" : ""}" data-chatact="${i}|${j}" ${done[j] ? "disabled" : ""}>${done[j] ? "✓ Done: " : ""}${esc(actLabel(a))}</button>`).join("")}</div>` : ""}</div>${m.note ? `<div class="cnote">${esc(m.note)}</div>` : ""}</div>`;
+  return `<div class="cm a" data-mi="${i}"><div class="bub">${body}${acts.length && !m.busy ? `<div class="cacts">${acts.map((a, j) => `<button type="button" class="cact ${done[j] ? "done" : ""}" data-chatact="${i}|${j}" ${done[j] ? "disabled" : ""}>${done[j] ? "✓ Done: " : ""}${a.kind === "plan" ? ico("t_" + a.type, 20) : a.kind === "log" ? ico("b_pilchards", 20) : `<span class="cgo" aria-hidden="true">↗</span>`}<span>${esc(actLabel(a))}</span></button>`).join("")}</div>` : ""}</div>${m.note ? `<div class="cnote">${esc(m.note)}</div>` : ""}</div>`;
 }
 function chatChips() {
   const mum = isSimple(), sh = state.shared;
@@ -4338,10 +4607,10 @@ function renderChat() {
   const el = $("#chat"); if (!el) return;
   el.hidden = !CHAT.open; document.body.classList.toggle("chaton", CHAT.open);
   if (!CHAT.open) { el.innerHTML = ""; return; }
-  const mum = isSimple(), tabs = mum ? [["chat", "💬 Chat"], ["id", "📷 Fish ID"]] : [["chat", "💬 Chat"], ["id", "📷 Fish ID"], ["lure", "🪝 Lures"], ["bait", "🦐 Bait"]];
+  const mum = isSimple(), tabs = mum ? [["chat", "chat", "Chat"], ["id", "camera", "Fish ID"]] : [["chat", "chat", "Chat"], ["id", "camera", "Fish ID"], ["lure", "hook", "Lures"], ["bait", "b_prawns", "Bait"]];
   if (!tabs.some(t => t[0] === CHAT.tab)) CHAT.tab = "chat";
   const prevTab = el.dataset.tab, prevScroll = $("#cmsgs") ? $("#cmsgs").scrollTop : 0;
-  const tabsHtml = `<div class="ctabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" aria-selected="${CHAT.tab === k}" data-ctab="${k}">${l}</button>`).join("")}</div>`;
+  const tabsHtml = `<div class="ctabs" role="tablist">${tabs.map(([k, ic, l]) => `<button type="button" role="tab" aria-selected="${CHAT.tab === k}" data-ctab="${k}">${ico(ic, 18)}<span>${l}</span></button>`).join("")}</div>`;
   el.dataset.tab = CHAT.tab;
   if (CHAT.tab !== "chat") {
     el.innerHTML = `<div class="chead"><button type="button" class="btn ghost sm" data-chatclose="1" aria-label="Close">‹ Back</button><div class="sp"><b>Fishing AI</b>${modeLine()}</div><span style="width:64px"></span></div>${tabsHtml}<div class="cmsgs tool" id="cmsgs">${CHAT.tab === "id" ? tabId() : CHAT.tab === "lure" ? tabLure() : tabBait()}</div>`;
@@ -4352,8 +4621,8 @@ function renderChat() {
   const hi = mum ? "Hi! Ask me anything about the trip: the plan, where Clarrie is, food and things to do, or the weather." : "Ask me anything about fishing here. I can see the tides, weather, your plan and your catches.";
   const keepVal = $("#chatin") ? $("#chatin").value : "";
   el.innerHTML = `<div class="chead"><button type="button" class="btn ghost sm" data-chatclose="1" aria-label="Close chat">‹ Back</button><div class="sp"><b>Fishing AI</b>${modeLine()}</div>${state.chat.length ? `<button type="button" class="btn ghost sm" data-chatclear="1">New chat</button>` : `<span style="width:64px"></span>`}</div>${tabsHtml}
-    <div class="cmsgs" id="cmsgs">${empty ? `<div class="chello"><div class="cface" aria-hidden="true">🎣</div><p>${esc(hi)}</p>${CHAT.mode === "helper" ? `<p class="small mut">${canLive ? (state.shared ? "The full AI isn't switched on yet, so a built-in helper answers from the app's info." : "The full AI isn't switched on yet, so a built-in helper answers from the app's info. To switch on Claude, see “Turn on the AI” below.") : "No AI here right now, so a built-in helper answers from the app's info."}</p>` : ""}</div>` : state.chat.map(msgHtml).join("")}
-      ${!CHAT.busy ? `<div class="chips cchips">${(empty ? chatChips() : chatChips().filter(c => !state.chat.some(m => m.r === "u" && m.t === c)).slice(0, 3)).map(c => `<button type="button" class="chip" data-chatq="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
+    <div class="cmsgs" id="cmsgs">${empty ? `<div class="chello"><div class="cface" aria-hidden="true">${ico(isSimple() ? "chat" : "t_fish", 56)}</div><p>${esc(hi)}</p>${CHAT.mode === "helper" ? `<p class="small mut">${canLive ? (state.shared ? "The full AI isn't switched on yet, so a built-in helper answers from the app's info." : "The full AI isn't switched on yet, so a built-in helper answers from the app's info. To switch on Claude, see “Turn on the AI” below.") : "No AI here right now, so a built-in helper answers from the app's info."}</p>` : ""}</div>` : state.chat.map(msgHtml).join("")}
+      ${!CHAT.busy ? `<div class="chips cchips">${(empty ? chatChips() : chatChips().filter(c => !state.chat.some(m => m.r === "u" && m.t === c)).slice(0, 3)).map(c => `<button type="button" class="chip" data-chatq="${esc(c)}">${chipLabel(c)}</button>`).join("")}</div>` : ""}
       ${empty && CHAT.mode === "helper" && canLive && !state.shared ? `<details class="card cset"><summary><b>Turn on the AI</b></summary><p class="small">The chat uses Claude once an Anthropic API key is added to this app's Netlify site. The key stays on Netlify and never goes on the phone. Costs are tiny (Claude Haiku 5.5 is about a tenth of a cent a question), and the app caps use at ${400} messages a day.</p><ol class="small"><li>Get an API key at console.anthropic.com (needs an account with billing).</li><li>In Netlify, open this site, then Site configuration › Environment variables › Add a variable.</li><li>Key: <b>ANTHROPIC_API_KEY</b>, value: the key. Save.</li><li>Deploys › Trigger deploy › Deploy site, so the change takes effect.</li></ol></details>` : ""}
     </div>
     <div class="cbar">${CHAT.img ? `<div class="cimg"><img src="${esc(CHAT.img.thumb)}" alt="Photo to send"><button type="button" data-chatimgx="1" aria-label="Remove photo">✕</button></div>` : ""}
@@ -4542,8 +4811,8 @@ function tabId() {
       <div class="chips">${Object.entries(REFS).map(([k, v]) => `<button type="button" class="chip" aria-pressed="${S.ref === k}" data-idref="${k}">${esc(v[0])}</button>`).join("")}</div>
       <label class="small" for="idlen" style="display:block;margin-top:10px">Measured it? Length in cm (optional)</label><input id="idlen" type="number" inputmode="decimal" min="1" max="250" step="0.5" value="${esc(S.measured)}" placeholder="e.g. 31">
       ${S.err ? `<p class="notok small" style="margin:10px 0 0">${esc(S.err)}</p>` : ""}
-      <div class="row" style="gap:8px;margin-top:12px"><button type="button" class="btn ghost" data-idnew="1" ${S.busy ? "disabled" : ""}>Retake</button><button type="button" class="btn coral sp" data-idgo="1" ${S.busy ? "disabled" : ""}>${S.busy ? `<span class="dots"><i></i><i></i><i></i></span> Looking at your fish…` : "✨ Identify this fish"}</button></div></section>`;
-  else h += `<section class="card idhero"><div class="idbig" aria-hidden="true">📷</div><h3 style="margin:4px 0">What fish is this?</h3>
+      <div class="row" style="gap:8px;margin-top:12px"><button type="button" class="btn ghost" data-idnew="1" ${S.busy ? "disabled" : ""}>Retake</button><button type="button" class="btn coral sp" data-idgo="1" ${S.busy ? "disabled" : ""}>${S.busy ? `<span class="dots"><i></i><i></i><i></i></span> Looking at your fish…` : `${ico("spark", 18)} Identify this fish`}</button></div></section>`;
+  else h += `<section class="card idhero"><div class="idbig" aria-hidden="true">${ico("camera", 64)}</div><h3 style="margin:4px 0">What fish is this?</h3>
       <p class="small mut" style="margin:4px 0 0">${ai ? "Snap your catch. Claude tells you what it is, about how long it is, whether it's legal to keep, and anything to watch out for." : navigator.onLine ? "The AI isn't switched on yet, so photo ID isn't available. Compare your fish with the list below." : "You're offline, so photo ID isn't available right now. Compare your fish with the list below."}</p>
       ${ai ? `<button type="button" class="btn coral" data-idpick="1" style="width:100%;margin-top:12px">Take or choose a photo</button>
       <ul class="small mut tips"><li>Side-on, with the whole fish in the shot.</li><li>Put your hand, phone or a ruler right next to it for the size.</li><li>Good light, and keep fingers off the fins and tail.</li></ul>` : ""}</section>`;
@@ -4574,7 +4843,7 @@ function idResult(S) {
     ${!meas && r.length_basis ? `<p class="small mut" style="margin:4px 0 0">${esc(aTxt(r.length_basis))}</p>` : ""}
     ${aArr(r.features).length ? `<h3 class="idh">How Claude can tell</h3><ul class="small">${aArr(r.features).slice(0, 4).map(x => `<li>${esc(aTxt(x))}</li>`).join("")}</ul>` : ""}
     ${aArr(r.lookalikes).length ? `<h3 class="idh">Don't confuse it with</h3><ul class="small">${aArr(r.lookalikes).slice(0, 3).map(x => `<li><b>${esc(aTxt(x && x.name))}</b>: ${esc(aTxt(x && x.tell))}</li>`).join("")}</ul>` : ""}
-    ${r.danger ? `<div class="iddanger">⚠️ ${esc(aTxt(r.danger))}</div>` : ""}
+    ${r.danger ? `<div class="iddanger">${ico("warn", 20)} <span>${esc(aTxt(r.danger))}</span></div>` : ""}
     ${r.handling ? `<h3 class="idh">Handling</h3><p class="small" style="margin:0">${esc(aTxt(r.handling))}</p>` : ""}
     ${r.eating ? `<h3 class="idh">Eating</h3><p class="small" style="margin:0">${esc(aTxt(r.eating))}</p>` : ""}
     ${r.tip ? `<h3 class="idh">Catch more</h3><p class="small" style="margin:0">${esc(aTxt(r.tip))}</p>` : ""}
@@ -4642,7 +4911,7 @@ function lureNow() {
   }
   return out;
 }
-const lureGuide = (L, open) => `<details class="lureg" ${open ? "open" : ""}><summary><span class="lic" aria-hidden="true">${L.ic}</span><span class="sp"><b>${esc(L.name)}</b><span class="small mut">${esc(L.short)}</span></span></summary>
+const lureGuide = (L, open) => `<details class="lureg" ${open ? "open" : ""}><summary><span class="lic" aria-hidden="true">${ico("l_" + L.id, 30)}</span><span class="sp"><b>${esc(L.name)}</b><span class="small mut">${esc(L.short)}</span></span></summary>
   <p class="small"><b>Catches:</b> ${L.fish.map(fishLow).join(", ")}${L.kids ? " · easy for kids" : ""}</p>
   <p class="small"><b>Where at Eden:</b> ${esc(L.where)}</p>
   <p class="small"><b>Size:</b> ${esc(L.sizes)}</p><p class="small"><b>Colour:</b> ${esc(L.colours)}</p>
@@ -4652,7 +4921,7 @@ const lureGuide = (L, open) => `<details class="lureg" ${open ? "open" : ""}><su
 function tabLure() {
   const T = CHAT.lure, ai = CHAT.mode !== "helper", top = lureNow().slice(0, 3);
   let h = `<section class="card"><h3>Best lures right now</h3><p class="small mut" style="margin:2px 0 8px">From the next sessions, tides and weather.</p>`;
-  h += top.length ? top.map((x, i) => `<div class="lurepick"><div class="row" style="gap:8px"><span class="lic" aria-hidden="true">${x.L.ic}</span><b class="sp">${i + 1}. ${esc(x.L.name)}</b><span class="pc">${x.sc >= 0.55 ? "Great" : x.sc >= 0.35 ? "Good" : "Fair"}</span></div>
+  h += top.length ? top.map((x, i) => `<div class="lurepick"><div class="row" style="gap:8px"><span class="lic" aria-hidden="true">${ico("l_" + x.L.id, 30)}</span><b class="sp">${i + 1}. ${esc(x.L.name)}</b><span class="pc">${x.sc >= 0.55 ? "Great" : x.sc >= 0.35 ? "Good" : "Fair"}</span></div>
       <div class="small" style="margin:4px 0">${esc(shortFish(x.fid))} at <b>${esc(x.sp.name)}</b>, ${esc(dLab(x.e.d))} ${fmtT(x.e.start)}–${fmtT(x.e.end)} <span class="mut">(${Math.round(x.e.chance * 100)}% chance)</span></div>
       <p class="small" style="margin:0">${esc(x.L.steps[2] || x.L.steps[0])}</p>
       <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">${state.shared ? "" : `<button type="button" class="btn ghost sm" data-luplan="${esc(JSON.stringify({ d: x.e.d, start: fmtT0(x.e.start), mins: Math.round((x.e.end - x.e.start) / MIN), title: shortFish(x.fid) + " on a " + x.L.name.toLowerCase().split(" (")[0], place: x.sp.name }))}">＋ Add to plan</button>`}<button type="button" class="btn ghost sm" data-lureopen="${x.L.id}">How to fish it</button></div></div>`).join("")
@@ -4672,7 +4941,7 @@ function tabLure() {
       <button type="button" class="btn ghost" data-lurenew="1" style="width:100%;margin-top:10px">Check another lure</button>`;
   } else if (T.img) {
     h += `<img class="idprev" src="${esc(T.img.thumbBig)}" alt="Your lure">${T.err ? `<p class="notok small">${esc(T.err)}</p>` : ""}
-      <div class="row" style="gap:8px;margin-top:10px"><button type="button" class="btn ghost" data-lurenew="1" ${T.busy ? "disabled" : ""}>Retake</button><button type="button" class="btn coral sp" data-lurego="1" ${T.busy ? "disabled" : ""}>${T.busy ? `<span class="dots"><i></i><i></i><i></i></span> Checking…` : "✨ Check this lure"}</button></div>`;
+      <div class="row" style="gap:8px;margin-top:10px"><button type="button" class="btn ghost" data-lurenew="1" ${T.busy ? "disabled" : ""}>Retake</button><button type="button" class="btn coral sp" data-lurego="1" ${T.busy ? "disabled" : ""}>${T.busy ? `<span class="dots"><i></i><i></i><i></i></span> Checking…` : `${ico("spark", 18)} Check this lure`}</button></div>`;
   } else h += ai ? `<p class="small mut" style="margin:2px 0 10px">Photo a lure from your tackle box. Claude tells you what it is and exactly how and where to use it here today.</p><button type="button" class="btn coral" data-lurepick="1" style="width:100%">Take or choose a photo</button>`
     : `<p class="small mut">${navigator.onLine ? "Needs the AI switched on. Use the lure guide below." : "You're offline. Use the lure guide below."}</p>`;
   h += `</section>`;
@@ -4716,11 +4985,11 @@ function baitPlan(sel) {
 function tabBait() {
   const sel = state.mybait, B = CHAT.bait, ai = CHAT.mode !== "helper", now = new Date();
   let h = `<section class="card"><h3>What bait have you got?</h3><p class="small mut" style="margin:2px 0 8px">Tap everything you've got with you.</p>
-    <div class="chips">${BAITKIT.map(b => `<button type="button" class="chip" aria-pressed="${sel.includes(b.id)}" data-baitpick="${b.id}">${b.ic} ${esc(b.name)}</button>`).join("")}</div></section>`;
+    <div class="chips">${BAITKIT.map(b => `<button type="button" class="chip" aria-pressed="${sel.includes(b.id)}" data-baitpick="${b.id}">${ico("b_" + b.id, 20)} ${esc(b.name)}</button>`).join("")}</div></section>`;
   if (sel.length) {
     const plan = baitPlan(sel);
     h += `<section class="card"><h3>Best plan with your bait</h3>`;
-    h += plan.length ? plan.map((c, i) => { const rig = RIGS.find(r => r.id === c.p.play.rig); return `<div class="lurepick"><div class="row" style="gap:8px"><span class="lic" aria-hidden="true">${c.B.ic}</span><b class="sp">${i + 1}. ${esc(c.p.sp.name)}, ${esc(dLab(c.d))} ${fmtT(c.s.start)}–${fmtT(c.s.end)}</b><span class="pc">${c.p.score >= 65 ? "Great" : c.p.score >= 45 ? "Good" : "Fair"}</span></div>
+    h += plan.length ? plan.map((c, i) => { const rig = RIGS.find(r => r.id === c.p.play.rig); return `<div class="lurepick"><div class="row" style="gap:8px"><span class="lic" aria-hidden="true">${ico("b_" + c.B.id, 30)}</span><b class="sp">${i + 1}. ${esc(c.p.sp.name)}, ${esc(dLab(c.d))} ${fmtT(c.s.start)}–${fmtT(c.s.end)}</b><span class="pc">${c.p.score >= 65 ? "Great" : c.p.score >= 45 ? "Good" : "Fair"}</span></div>
         <div class="small" style="margin:4px 0">${esc(c.tg.map(fishLow).join(", "))} on <b>${esc(c.B.name.toLowerCase())}</b>${rig ? ` · ${esc(rig.name)}` : ""}</div>
         <p class="small" style="margin:0">${esc(c.B.id === "lures" ? c.p.play.bait + ". " + c.p.play.tip : c.B.how)}</p>
         ${state.shared ? "" : `<button type="button" class="btn ghost sm" style="margin-top:8px" data-luplan="${esc(JSON.stringify({ d: c.d, start: fmtT0(c.s.start), mins: Math.round((c.s.end - c.s.start) / MIN), title: c.tg.slice(0, 2).map(shortFish).join(" & ") + " on " + c.B.name.toLowerCase(), place: c.p.sp.name }))}">＋ Add to plan</button>`}</div>`; }).join("")
@@ -4738,7 +5007,7 @@ function tabBait() {
           <p class="small" style="margin:0"><b>${esc(aTxt(p && p.bait))}:</b> ${esc(aTxt(p && p.how))}</p>${p && p.why ? `<p class="small mut" style="margin:4px 0 0">${esc(aTxt(p.why))}</p>` : ""}
           ${ok && !state.shared ? `<button type="button" class="btn ghost sm" style="margin-top:8px" data-luplan="${esc(JSON.stringify({ d: p.date, start: p.start, mins: clamp(parseInt(p.minutes) || 90, 15, 480), title: aTxt(p.title).slice(0, 60), place: sp ? sp.name : "" }))}">＋ Add to plan</button>` : ""}</div>`; }).join("")
           + (r.missing ? `<p class="small" style="margin:8px 0 0"><b>Worth getting:</b> ${esc(aTxt(r.missing))}</p>` : "") + (r.fresh ? `<p class="small" style="margin:4px 0 0"><b>Tip:</b> ${esc(aTxt(r.fresh))}</p>` : "");
-      } else h += `<p class="small mut" style="margin:2px 0 10px">Claude looks at your bait, the tides, weather and spots, and plans exactly where and when to use it.</p>${B.err ? `<p class="notok small">${esc(B.err)}</p>` : ""}<button type="button" class="btn coral" data-baitai="1" style="width:100%" ${B.busy ? "disabled" : ""}>${B.busy ? `<span class="dots"><i></i><i></i><i></i></span> Planning…` : "✨ Plan it for me"}</button>`;
+      } else h += `<p class="small mut" style="margin:2px 0 10px">Claude looks at your bait, the tides, weather and spots, and plans exactly where and when to use it.</p>${B.err ? `<p class="notok small">${esc(B.err)}</p>` : ""}<button type="button" class="btn coral" data-baitai="1" style="width:100%" ${B.busy ? "disabled" : ""}>${B.busy ? `<span class="dots"><i></i><i></i><i></i></span> Planning…` : `${ico("spark", 18)} Plan it for me`}</button>`;
       h += `</section>`;
     }
   }
