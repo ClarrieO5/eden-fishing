@@ -549,6 +549,55 @@ body.simple .cchips .chip{font-size:16px;min-height:46px}
 #askbtn.mini svg{width:24px;height:24px}
 body.simple #askbtn.mini{width:58px}
 
+/* ---------- AI tools ---------- */
+.ctabs{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--bg2);overflow-x:auto;flex:none;scrollbar-width:none}
+.ctabs::-webkit-scrollbar{display:none}
+.ctabs button{flex:1 1 auto;padding:8px 9px;min-width:0;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 13.5px/1.1 Barlow,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+.ctabs button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#04201d}
+.cmsgs.tool{padding:12px 10px 24px}
+.cmsgs.tool .card{margin:0 0 12px}
+.idhero{text-align:center}
+.idbig{font-size:52px;line-height:1.1}
+.tips{text-align:left;margin:12px 0 0;padding-left:20px}
+.tips li{margin:3px 0}
+.idprev{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.idthumb{width:92px;height:92px;object-fit:cover;border-radius:12px;border:1px solid var(--line);flex:none}
+.pill{display:inline-block;margin-top:5px;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:700;background:var(--bg3);color:var(--mut)}
+.pill.high{background:color-mix(in srgb,var(--teal) 22%,transparent);color:var(--teal)}
+.pill.medium{background:color-mix(in srgb,#f0b84a 22%,transparent);color:#f0b84a}
+.pill.low{background:color-mix(in srgb,var(--coral) 22%,transparent);color:var(--coral)}
+.idstat{margin-top:12px;padding:12px 14px;border-radius:12px;font-weight:700;font-size:16px;line-height:1.3}
+.idstat.ok{background:color-mix(in srgb,#3ccf8e 18%,transparent);color:#5be0a2;border:1px solid color-mix(in srgb,#3ccf8e 45%,transparent)}
+.idstat.bad{background:color-mix(in srgb,#ff5d5d 18%,transparent);color:#ff8080;border:1px solid color-mix(in srgb,#ff5d5d 50%,transparent)}
+.idstat.warn{background:color-mix(in srgb,#f0b84a 16%,transparent);color:#f6c869;border:1px solid color-mix(in srgb,#f0b84a 45%,transparent)}
+body.sun .idstat.ok{color:#137a4a}
+body.sun .idstat.bad{color:#b42323}
+body.sun .idstat.warn{color:#8a5a00}
+.idh{margin:14px 0 4px;font-size:15px}
+.idres ul,.idres ol{margin:0;padding-left:20px}
+.iddanger{margin-top:12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#ff5d5d 14%,transparent);border:1px solid color-mix(in srgb,#ff5d5d 40%,transparent);font-size:14px;font-weight:600}
+.idlog{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.idlog select{width:100%;margin-top:4px}
+.idlogged{margin-top:14px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--teal) 14%,transparent);font-weight:600;font-size:14px}
+.linkbtn{background:none;border:0;padding:0;color:var(--teal);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.scanrow{display:flex;align-items:center;gap:10px;width:100%;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.scanrow:first-of-type{border-top:0}
+.scanrow img{width:48px;height:48px;object-fit:cover;border-radius:9px;flex:none}
+.scanrow .sp{display:flex;flex-direction:column;min-width:0}
+.cmplist .cmp{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.cmplist .cmp svg{flex:none;margin-top:2px}
+.lurepick{padding:12px 0;border-top:1px solid var(--line)}
+.lurepick:first-of-type{border-top:0;padding-top:4px}
+.lurepick .pc{font-weight:800;color:var(--teal)}
+.lic{font-size:22px;line-height:1;flex:none}
+.lureg{border-top:1px solid var(--line);padding:10px 0}
+.lureg summary{display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none}
+.lureg summary::-webkit-details-marker{display:none}
+.lureg summary .sp{display:flex;flex-direction:column;min-width:0}
+.lureg[open] summary{margin-bottom:6px}
+.lureg ol{padding-left:20px;margin:0 0 6px}
+.chips .chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#04201d}
+
 </style>
 </head>
 <body>
@@ -1370,6 +1419,103 @@ const BAITDETAIL = {
     rule: "10 L per person per day. One dip or scoop net (mesh at least 20 mm, up to 0.6 m across, handle up to 1.25 m), held by hand."
   }
 };
+
+// ===== Lure guide (Eden, summer) =====
+const LURES = [
+  { id: "metal", name: "Metal slug", ic: "🔩", short: "A chrome or painted lead lure you cast a long way and wind fast.", fish: ["salmon", "tailor", "bonito", "kingfish", "trevally"], spots: ["aslings", "longbeach", "snugcove", "northhead", "boydstower"], when: ["dawn", "dusk", "day"], rig: "metal",
+    fishSpots: { bonito: ["snugcove", "northhead", "boydstower"], kingfish: ["snugcove", "northhead", "boydstower"], trevally: ["snugcove"] },
+    sizes: "20–30 g off the wharf or in light wind; 40–60 g off the beach or into the wind.",
+    colours: "Chrome or silver at first light and in bright sun. Gold, pink or green-backed when it's overcast or the water is cloudy.",
+    where: "Aslings: cast past the breakers into the deepest (darkest, calmest-looking) gutter, and at any birds diving or nervous water. Snug Cove: off the end of the breakwater wharf into the channel at dawn for bonito, salmon and kingfish. North Head and Boyds Tower only when the swell is small.",
+    steps: ["Cast as far as you can, aiming at birds, bait or the darkest gutter.", "Let it sink 2–5 seconds. Count it down so you can repeat whatever depth works.", "Wind fast with the rod tip low. Salmon and bonito love speed.", "Every few metres give it a sharp rip to make it flash, then keep winding.", "When a fish hits, keep winding until the rod loads up. Don't strike like you would with bait."],
+    mistakes: "Winding too slowly, standing at one spot all morning instead of walking the beach, and not checking the leader for nicks after a tailor.", kids: true },
+  { id: "plastic", name: "Soft plastic (paddle-tail or grub)", ic: "🪱", short: "A soft rubber fish or grub on a jighead that you hop along the bottom.", fish: ["dusky", "flounder", "bream", "trevally", "bluespot"], spots: ["curalo", "kiah", "snugcove"], when: ["dawn", "day", "dusk"], rig: "plastic",
+    sizes: "2–3 inch for bream and flounder, 3–4 inch paddle-tails for flathead. Jighead 1/16–1/8 oz in the shallows, 1/4 oz in current or the deeper channels.",
+    colours: "Natural (sand, pumpkinseed, olive) in clear water and sun. White, pearl or glow at dawn, dusk and in cloudy water. Motor oil with gold flecks is a good all-rounder.",
+    where: "Lake Curalo: the drop-off where the pale flats meet the dark channel, the saltmarsh point, and the channel by the boardwalk on a falling tide. Kiah: the channel edges and weed beds behind Boydtown. Snug Cove: let it sink beside the pylons for bream and trevally.",
+    steps: ["Cast up onto the shallows or across the drop-off.", "Let it sink until the line goes slack. It's on the bottom.", "Two short lifts of the rod tip, then let it fall back on a nearly tight line.", "Watch the line: most bites come as it falls. A tick or a jump in the line means strike.", "Move 10–20 m every few casts. Flathead sit still and wait for food to come past."],
+    mistakes: "Too heavy a jighead (snags and looks wrong), not watching the line as it sinks, and fishing the deep middle instead of the edges.", kids: false },
+  { id: "surface", name: "Surface lure (popper or walker)", ic: "💦", short: "Floats on top and splashes or zig-zags. Summer whiting chase them hard.", fish: ["whiting", "bream", "tailor", "salmon", "trevally"], spots: ["curalo", "kiah", "aslings"], when: ["day", "dawn", "dusk"], rig: "plastic",
+    fishSpots: { whiting: ["curalo", "kiah"], bream: ["curalo", "kiah"], tailor: ["aslings"], salmon: ["aslings"], trevally: ["curalo", "kiah"] },
+    sizes: "50–70 mm walkers or poppers for whiting and bream; 80–120 mm poppers for tailor and salmon.",
+    colours: "Clear, white, pink or bone. Clear or ghost colours on bright, sunny flats.",
+    where: "Lake Curalo and Kiah sand flats in 30–80 cm of water on a rising tide on warm, sunny days. December to March is the best time. Wade slowly and cast ahead of you. Bigger poppers at dawn into the Aslings gutters for tailor and salmon.",
+    steps: ["Tie it on with a loop knot or a small snap so it can swing freely.", "Cast long and let the ripples settle.", "Walker: fast, even twitches of the rod tip while you wind in the slack, so it zig-zags. Popper: short, sharp pops with pauses.", "Whiting often follow in a pack. Speed UP when you see them, never stop.", "Wait until you feel the weight before you lift. Striking at the splash pulls it away."],
+    mistakes: "Slowing down when fish follow, striking at the splash, and using it in deep or choppy water.", kids: false },
+  { id: "hardbody", name: "Small diving hardbody (minnow)", ic: "🐟", short: "A hard plastic fish with a lip that dives and wobbles.", fish: ["bream", "dusky", "trevally", "tailor", "flounder"], spots: ["kiah", "curalo", "snugcove"], when: ["dawn", "dusk", "day"], rig: "plastic",
+    sizes: "35–50 mm for bream, 60–80 mm for flathead and tailor.",
+    colours: "Natural prawn or baitfish in clear water; dark or gold in the tea-coloured Kiah water; bright at dawn.",
+    where: "Kiah River: tight to snags, rock bars and drop-offs on a high tide. Lake Curalo: along the weed edges and over the flats. Snug Cove: along the wharf pylons in the evening.",
+    steps: ["Cast tight to cover: a snag, a weed edge or a pylon.", "Wind 3–4 turns to get it down, then wind slowly so it just bumps the bottom or the weed.", "Every few seconds stop for 2–3 seconds. Bream hit on the pause.", "If it catches weed, give it a sharp rip to clear it.", "Use a 6–10 lb fluorocarbon leader so it dives properly."],
+    mistakes: "Winding too fast (it dives too deep and snags), a heavy leader, and casting away from cover.", kids: false },
+  { id: "vibe", name: "Blade or soft vibe", ic: "〰️", short: "A small sinking lure that buzzes when you lift it.", fish: ["bream", "dusky", "trevally", "flounder", "snapper"], spots: ["snugcove", "curalo", "kiah"], when: ["day", "dusk"], rig: "plastic",
+    sizes: "35–50 mm, 3–8 g.",
+    colours: "Gold, silver or natural by day; dark or glow late in the day.",
+    where: "Deeper water: the Curalo channel and entrance, the Kiah holes, and off the Snug Cove wharves into 4–8 m.",
+    steps: ["Cast out and let it sink to the bottom on a tight line.", "Lift sharply 30–50 cm. You should feel it buzz.", "Let it flutter back down with the line just tight.", "Pause on the bottom, then repeat. Most bites come as it drops.", "Use a snap so it swims right."],
+    mistakes: "Big lifts (it isn't a jig), slack line as it drops, and lifting too late in shallow, snaggy water.", kids: false },
+  { id: "squidjig", name: "Squid jig", ic: "🦑", short: "A prawn-shaped lure with rows of spikes that squid wrap their arms around.", fish: ["squid"], spots: ["snugcove", "cocora", "quarantine"], when: ["night", "dusk", "dawn"], rig: "squidjig",
+    sizes: "Size 2.5 over shallow weed; 3.0 in deeper water or wind.",
+    colours: "Orange, natural or red-foil by day; pink, white or glow at night under lights.",
+    where: "Snug Cove: along the weed beds and under the wharf lights at night. Cocora and Quarantine Bay: over the patchy weed and sand in 2–5 m.",
+    steps: ["Cast out and count it down until it's just above the weed (about 1 second for every 30 cm).", "Two sharp lifts of the rod, then let it sink and pause for 3–5 seconds.", "Squid grab it on the pause and you'll feel weight. Wind steadily, don't jerk.", "Keep the rod bent and steady all the way in, then lift it out pointing the squid away from you (ink!).", "If you keep catching weed, count down less."],
+    mistakes: "Not pausing long enough, jerking when a squid grabs, and bright jigs in the middle of the day.", kids: true },
+  { id: "microjig", name: "Micro jig", ic: "⚡", short: "A heavy, slim metal you drop deep and jig up and down.", fish: ["kingfish", "trevally", "snapper", "bonito", "morwong", "slimy"], spots: ["snugcove", "northhead", "boydstower"], when: ["dawn", "day", "dusk"], rig: "metal",
+    sizes: "20–40 g off the wharf; 40–60 g in current.",
+    colours: "Silver or pink; glow on overcast days.",
+    where: "Off the end of the Snug Cove breakwater wharf into the deep channel, especially when kingfish or bonito are chasing bait. North Head and Boyds Tower only in calm seas.",
+    steps: ["Drop it to the bottom (or cast out) on a tight line.", "Lift the rod sharply while winding half a turn, over and over, for 10–15 m.", "Let it flutter back down and repeat.", "If bait is jumping on the surface, wind it fast all the way up through them.", "Set the drag firm: kingfish run straight for the pylons."],
+    mistakes: "A loose drag near pylons, only jigging near the bottom, and too light a leader (30 lb or more for kingfish).", kids: false },
+  { id: "spinner", name: "Spinner or spoon", ic: "✨", short: "A simple flashing lure: cast it and wind. Great for kids.", fish: ["tailor", "salmon", "trevally", "bonito", "yakka"], spots: ["snugcove", "aslings", "cocora"], when: ["dawn", "dusk", "day"], rig: "metal",
+    sizes: "7–20 g.",
+    colours: "Silver or gold, with a red or yellow tag.",
+    where: "Off the Snug Cove wharves when small tailor, trevally or yakkas are around, and into the Aslings gutters at dawn.",
+    steps: ["Cast out and start winding straight away at a steady, medium speed.", "Use a swivel or ball-bearing snap so your line doesn't twist.", "Try different depths: count to 2, then 4, then 6 before winding.", "Tailor hit hard and jump. Keep winding steadily.", "If fish follow without biting, change to a smaller spinner."],
+    mistakes: "No swivel (the line twists) and winding too slowly so it doesn't spin.", kids: true },
+  { id: "sabiki", name: "Bait jig (sabiki)", ic: "🎏", short: "A string of tiny feathered hooks for catching live bait.", fish: ["yakka", "slimy"], spots: ["snugcove"], when: ["day", "dusk", "dawn"], rig: "sabiki",
+    sizes: "Hook size 6–10.",
+    colours: "Fish-skin or pink flashers.",
+    where: "The Snug Cove wharves, especially the shady side and near where boats clean fish. Throw bread berley in to bring the yakkas up.",
+    steps: ["Clip the jig on with a small sinker underneath.", "Throw a little bread berley in.", "Drop it into the school and jiggle gently, letting it hang.", "Wait until 2–3 fish are on before winding up.", "Lift them in carefully: the hooks tangle easily. Hook the jig onto the rod while you unhook."],
+    mistakes: "Winding up after the first bite, and swinging the jig around (tangles and hooks in fingers).", kids: true }
+];
+const LUREBY = Object.fromEntries(LURES.map(l => [l.id, l]));
+
+// ===== Bait kit: what you've got and what it catches =====
+const BAITKIT = [
+  { id: "pilchards", name: "Pilchards", ic: "🐟", fish: ["salmon", "tailor", "mulloway", "snapper", "trevally", "dusky", "kingfish"], rigs: ["ganged", "floater", "running"],
+    how: "Whole on a 3–4 hook gang for salmon and tailor. Half a pilchard floated down in berley for snapper and trevally at the wharf. Small chunks for flathead.",
+    tip: "Keep them cold and use them half-frozen: soft pilchards fly off the hook. Mash a few with bread for berley." },
+  { id: "squid", name: "Squid", ic: "🦑", fish: ["snapper", "mulloway", "dusky", "bream", "trevally", "morwong", "leatherjacket", "flounder"], rigs: ["running", "floater", "mulloway", "paternoster"],
+    how: "Thin strips (1 × 6 cm) on a running sinker for flathead, bream and trevally. A whole squid or a head on snelled hooks for night mulloway at Aslings.",
+    tip: "Tough, so it stays on the hook: good against pickers like leatherjackets. Squid you caught yourself beats frozen." },
+  { id: "prawns", name: "Prawns (raw)", ic: "🦐", fish: ["bream", "whiting", "tarwhine", "trevally", "flounder", "dusky", "drummer", "luderick"], rigs: ["running", "paternoster"],
+    how: "Peel and thread up the hook so the point just shows. Small whole prawns for bream at Snug Cove and Lake Curalo.",
+    tip: "Raw green prawns, not cooked. Small pieces: big lumps get stolen." },
+  { id: "pipis", name: "Pipis", ic: "🐚", fish: ["whiting", "bream", "tarwhine", "salmon", "flounder", "drummer"], rigs: ["paternoster", "running"],
+    how: "Open with a knife and thread the tough foot on first, then the soft body, so it stays on. Two on a hook for bream.",
+    tip: "Best fresh. Keep them in damp sand or a wet bag, not in water." },
+  { id: "worms", name: "Beach worms", ic: "🪱", fish: ["whiting", "bream", "tarwhine", "mulloway", "dusky"], rigs: ["paternoster", "running", "mulloway"],
+    how: "A 5–8 cm piece threaded up a long-shank #4–#2 so it hangs straight. A whole bunch on big hooks for mulloway.",
+    tip: "The best whiting bait there is. Keep them cool and dry in damp newspaper." },
+  { id: "nippers", name: "Nippers (yabbies)", ic: "🦞", fish: ["bream", "whiting", "dusky", "flounder", "trevally"], rigs: ["running"],
+    how: "Live, hooked through the tail from underneath so it stays alive and kicks, on a #4–#2 baitholder.",
+    tip: "Keep them in a bucket with a little seawater, out of the sun." },
+  { id: "bread", name: "Bread", ic: "🍞", fish: ["drummer", "luderick", "bream", "yakka", "trevally", "leatherjacket", "slimy"], rigs: ["drummer", "sabiki", "floater"],
+    how: "A pinch of the white part squeezed onto a small hook for drummer and bream. Mostly use it as berley to bring fish and bait up.",
+    tip: "Berley little and often at Snug Cove to bring yakkas and slimies close, then catch them for live bait." },
+  { id: "slimy", name: "Slimy mackerel or yakka", ic: "🐠", fish: ["kingfish", "snapper", "mulloway", "tailor", "dusky", "salmon", "trevally"], rigs: ["floater", "mulloway", "ganged", "running"],
+    how: "Live: hook it through the back just in front of the back fin and float it out at Snug Cove for kingfish and snapper. Dead: fillets, or a whole one on a gang for tailor, salmon and mulloway.",
+    tip: "Oily and bloody, so brilliant fresh. Keep live ones in clean seawater and change it often." },
+  { id: "fishstrip", name: "Fish strips (mullet, salmon, tailor)", ic: "🔪", fish: ["mulloway", "dusky", "snapper", "bluespot", "tailor", "salmon"], rigs: ["mulloway", "running", "paternoster"],
+    how: "Long thin strips (1 × 8 cm) with the skin on, hooked once through the end so it flutters. A big slab for mulloway at night.",
+    tip: "Bleed any fish you keep for bait. It lasts longer and catches better." },
+  { id: "weed", name: "Green weed (cabbage)", ic: "🌿", fish: ["luderick", "drummer"], rigs: ["drummer"],
+    how: "A small wad of green weed wrapped around a #6–#8 hook under a float for luderick around the Snug Cove rocks and wharf.",
+    tip: "Collect it fresh off rocks at low tide and keep it damp." },
+  { id: "lures", name: "Lures", ic: "🪝", fish: [], rigs: [], how: "", tip: "Open the Lures tab for the best lures right now." }
+];
+const BAITKITBY = Object.fromEntries(BAITKIT.map(b => [b.id, b]));
 
 </script>
 <script>
@@ -3470,7 +3616,7 @@ function rLog() {
       <div style="grid-column:1/-1"><label for="c_spot">Spot</label><select id="c_spot" name="spot">${SPOTS.map(s => `<option value="${s.id}" ${d.spot === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}<option value="merimbula" ${d.spot === "merimbula" ? "selected" : ""}>Merimbula</option><option value="other" ${d.spot === "other" ? "selected" : ""}>Somewhere else</option></select></div>
       <div style="grid-column:1/-1"><label for="c_bait">Bait or lure</label><input id="c_bait" name="bait" list="baits" value="${esc(d.bait || "")}" placeholder="e.g. Pipi, metal slug"><datalist id="baits">${["Pipi", "Beach worm", "Pilchard", "Squid strip", "Prawn", "Nipper", "Yakka (live)", "Bread", "Metal slug", "Soft plastic", "Squid jig", "Popper"].map(b => `<option value="${b}">`).join("")}</datalist></div>
       <div style="grid-column:1/-1"><label for="c_notes">Notes</label><input id="c_notes" name="notes" value="${esc(d.notes || "")}" placeholder="Tide, weather, who caught it…"></div>
-      <div style="grid-column:1/-1"><label for="c_photo">${state.editId ? "Replace photo (optional)" : "Photo"}</label><input id="c_photo" name="photo" type="file" accept="image/*"></div>
+      <div style="grid-column:1/-1"><label for="c_photo">${state.editId ? "Replace photo (optional)" : "Photo"}</label><input id="c_photo" name="photo" type="file" accept="image/*">${canLive || window.claude ? `<button type="button" class="btn ghost sm" data-formid="1" style="margin-top:8px">✨ Fill in the fish from this photo</button><div id="c_aiid" class="small mut" style="margin-top:6px" aria-live="polite"></div>` : ""}</div>
     </div>
     <button class="btn" type="submit" style="margin-top:12px;width:100%">${state.editId ? "Save changes" : "Save catch"}</button>
   </form>` : ""}
@@ -3891,7 +4037,7 @@ function wxBit(w) {
 }
 const dLab = d => d === todayYmd ? "today" : d === addDays(todayYmd, 1) ? "tomorrow" : dayLabel(d, { weekday: "long", day: "numeric", month: "short" });
 const tLab = t => { const d = ymdOf(t); return `${fmtT(t)}${d === todayYmd ? "" : " " + dLab(d)}`; };
-function aiContext(q, withImg) {
+function aiContext(q, withImg, task) {
   const now = new Date(), L = [], ql = String(q || "").toLowerCase();
   const sh = state.shared, inT = DAYS.includes(todayYmd);
   L.push(`NOW: ${now.toLocaleString("en-AU", { timeZone: TZ, weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit" })} (Eden time). ${inT ? `Trip day ${DAYS.indexOf(todayYmd) + 1} of ${DAYS.length}.` : todayYmd < TRIP.start ? "The trip hasn't started yet." : "The trip is over."}`);
@@ -3937,7 +4083,9 @@ function aiContext(q, withImg) {
   for (const id of fids) { const D = DETAIL[id], f = FISHBY[id]; if (D) L.push(`GUIDE ${f.name}: Find them: ${D.find} Where to cast: ${D.cast} Bait: ${D.bait} Steps: ${(D.steps || []).join(" ")} Landing: ${D.land} Mistakes: ${D.mistakes}`); }
   for (const id of sids) { const S = SATREAD[id], sp = SPOTBY[id]; if (sp) L.push(`SPOT ${sp.name}: ${sp.about} Best: ${sp.best}${sp.getthere ? " Getting there: " + sp.getthere : ""}${S ? ` Satellite read: ${S.read} Pinpoints: ${S.hs.map(h => `${h[3]}: ${h[4]}`).join(" ")}` : ""}`); }
   for (const id of bids) { const B = BAITDETAIL[id]; if (B) L.push(`BAIT GUIDE ${id}: ${B.find} Where: ${B.where} Steps: ${(B.steps || []).join(" ")} Mistakes: ${B.mistakes} Rule: ${B.rule}`); }
-  if (withImg) L.push("LOCAL SPECIES ID NOTES:\n" + FISH.map(f => `${f.id} = ${f.name}: ${f.id_ || ""}`).join("\n"));
+  if (task === "bait" || task === "lure") L.push("RIGS (id = name, use): " + RIGS.map(r => `${r.id} = ${r.name} (${r.for})`).join("; "));
+  if (task === "bait") { const bw2 = []; for (const d of [todayYmd, addDays(todayYmd, 1)]) for (const w of baitWindows(d)) if (!w.none && w.end > now) bw2.push(`${w.b.name} ${dLab(d)} ${fmtT(w.start)}–${fmtT(w.end)} score ${w.score}`); if (bw2.length) L.push("ALL BAIT WINDOWS: " + bw2.join("; ")); }
+  if (withImg && task !== "lure") L.push("LOCAL SPECIES ID NOTES:\n" + FISH.map(f => `${f.id} = ${f.name}: ${f.id_ || ""}`).join("\n"));
   return L.join("\n").slice(0, 38000);
 }
 
@@ -4097,19 +4245,19 @@ function convo(upTo) {
   while (h.length && h[0].r !== "u") h.shift();
   return h;
 }
-async function askClaude(hist, q, img, onDelta) {
+async function askClaude(hist, q, img, onDelta, task) {
   const msgs = hist.map(m => ({ role: m.r === "u" ? "user" : "assistant", text: m.t || (m.img ? "What fish is this?" : "") }));
   if (img) msgs[msgs.length - 1].image = { type: "image/jpeg", data: img.data };
   const ctl = new AbortController(); CHAT.abort = ctl;
-  const r = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: msgs, context: aiContext(q, !!img), mum: isSimple() }), signal: ctl.signal });
+  const r = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: msgs, context: aiContext(q, !!img, task), mum: isSimple() }), signal: ctl.signal });
   if (!r.ok || !r.body) { let j = {}; try { j = await r.json(); } catch (e) {} const er = new Error(j.error || "upstream"); er.code = j.error || "upstream"; er.which = j.which; throw er; }
-  const rd = r.body.getReader(), dec = new TextDecoder(); let txt = "";
-  for (;;) { const { value, done } = await rd.read(); if (done) break; txt += dec.decode(value, { stream: true }); onDelta(txt); }
-  return txt;
+  const rd = r.body.getReader(), dec = new TextDecoder(); let aTxt = "";
+  for (;;) { const { value, done } = await rd.read(); if (done) break; aTxt += dec.decode(value, { stream: true }); onDelta(aTxt); }
+  return aTxt;
 }
-async function askArtifact(hist, q, img, onDelta) {
+async function askArtifact(hist, q, img, onDelta, task) {
   const msgs = hist.map(m => ({ role: m.r === "u" ? "user" : "assistant", content: m.t || "What fish is this?" }));
-  msgs[0] = { role: "user", content: `${CHAT_SYS}\n\nMODE: ${isSimple() ? "mum" : "full"}\n\nAPP DATA:\n${aiContext(q, !!img)}\n\n---\n\n${msgs[0].content}` };
+  msgs[0] = { role: "user", content: `${CHAT_SYS}\n\nMODE: ${isSimple() ? "mum" : "full"}\n\nAPP DATA:\n${aiContext(q, !!img, task)}\n\n---\n\n${msgs[0].content}` };
   const ctl = new AbortController(); CHAT.abort = ctl;
   const opts = { onText: ({ text }) => onDelta(text === "Thinking..." ? "" : text), signal: ctl.signal, cache: false, modelTier: "default" };
   if (img) { try { const lim = await CHAT.sample.limits(); if (lim && lim.images) opts.images = [img.blob]; } catch (e) {} }
@@ -4136,7 +4284,7 @@ async function sendChat(text) {
   const idx = state.chat.length - 1, hist = convo(idx);
   const mode = await chatMode();
   let note = "";
-  const onDelta = txt => { a.t = txt; paintMsg(idx); scrollChat(); };
+  const onDelta = aTxt => { a.t = aTxt; paintMsg(idx); scrollChat(); };
   try {
     if (mode === "claude") { a.src = "ai"; a.t = await askClaude(hist, q, img, onDelta); }
     else if (mode === "artifact") { a.src = "ai"; a.t = await askArtifact(hist, q, img, onDelta); }
@@ -4190,10 +4338,20 @@ function renderChat() {
   const el = $("#chat"); if (!el) return;
   el.hidden = !CHAT.open; document.body.classList.toggle("chaton", CHAT.open);
   if (!CHAT.open) { el.innerHTML = ""; return; }
-  const empty = !state.chat.length, mum = isSimple();
+  const mum = isSimple(), tabs = mum ? [["chat", "💬 Chat"], ["id", "📷 Fish ID"]] : [["chat", "💬 Chat"], ["id", "📷 Fish ID"], ["lure", "🪝 Lures"], ["bait", "🦐 Bait"]];
+  if (!tabs.some(t => t[0] === CHAT.tab)) CHAT.tab = "chat";
+  const prevTab = el.dataset.tab, prevScroll = $("#cmsgs") ? $("#cmsgs").scrollTop : 0;
+  const tabsHtml = `<div class="ctabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" aria-selected="${CHAT.tab === k}" data-ctab="${k}">${l}</button>`).join("")}</div>`;
+  el.dataset.tab = CHAT.tab;
+  if (CHAT.tab !== "chat") {
+    el.innerHTML = `<div class="chead"><button type="button" class="btn ghost sm" data-chatclose="1" aria-label="Close">‹ Back</button><div class="sp"><b>Fishing AI</b>${modeLine()}</div><span style="width:64px"></span></div>${tabsHtml}<div class="cmsgs tool" id="cmsgs">${CHAT.tab === "id" ? tabId() : CHAT.tab === "lure" ? tabLure() : tabBait()}</div>`;
+    if (prevTab === CHAT.tab) $("#cmsgs").scrollTop = prevScroll;
+    fitChat(); return;
+  }
+  const empty = !state.chat.length;
   const hi = mum ? "Hi! Ask me anything about the trip: the plan, where Clarrie is, food and things to do, or the weather." : "Ask me anything about fishing here. I can see the tides, weather, your plan and your catches.";
   const keepVal = $("#chatin") ? $("#chatin").value : "";
-  el.innerHTML = `<div class="chead"><button type="button" class="btn ghost sm" data-chatclose="1" aria-label="Close chat">‹ Back</button><div class="sp"><b>Ask the fishing AI</b>${modeLine()}</div>${state.chat.length ? `<button type="button" class="btn ghost sm" data-chatclear="1">New chat</button>` : ""}</div>
+  el.innerHTML = `<div class="chead"><button type="button" class="btn ghost sm" data-chatclose="1" aria-label="Close chat">‹ Back</button><div class="sp"><b>Fishing AI</b>${modeLine()}</div>${state.chat.length ? `<button type="button" class="btn ghost sm" data-chatclear="1">New chat</button>` : `<span style="width:64px"></span>`}</div>${tabsHtml}
     <div class="cmsgs" id="cmsgs">${empty ? `<div class="chello"><div class="cface" aria-hidden="true">🎣</div><p>${esc(hi)}</p>${CHAT.mode === "helper" ? `<p class="small mut">${canLive ? (state.shared ? "The full AI isn't switched on yet, so a built-in helper answers from the app's info." : "The full AI isn't switched on yet, so a built-in helper answers from the app's info. To switch on Claude, see “Turn on the AI” below.") : "No AI here right now, so a built-in helper answers from the app's info."}</p>` : ""}</div>` : state.chat.map(msgHtml).join("")}
       ${!CHAT.busy ? `<div class="chips cchips">${(empty ? chatChips() : chatChips().filter(c => !state.chat.some(m => m.r === "u" && m.t === c)).slice(0, 3)).map(c => `<button type="button" class="chip" data-chatq="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
       ${empty && CHAT.mode === "helper" && canLive && !state.shared ? `<details class="card cset"><summary><b>Turn on the AI</b></summary><p class="small">The chat uses Claude once an Anthropic API key is added to this app's Netlify site. The key stays on Netlify and never goes on the phone. Costs are tiny (Claude Haiku 5.5 is about a tenth of a cent a question), and the app caps use at ${400} messages a day.</p><ol class="small"><li>Get an API key at console.anthropic.com (needs an account with billing).</li><li>In Netlify, open this site, then Site configuration › Environment variables › Add a variable.</li><li>Key: <b>ANTHROPIC_API_KEY</b>, value: the key. Save.</li><li>Deploys › Trigger deploy › Deploy site, so the change takes effect.</li></ol></details>` : ""}
@@ -4202,11 +4360,11 @@ function renderChat() {
       <button type="button" class="cbtn" data-chatphoto="1" aria-label="Add a photo of a fish"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
       <textarea id="chatin" rows="1" maxlength="1500" placeholder="${mum ? "Type a question…" : "Ask anything…"}" enterkeyhint="send" aria-label="Your question">${esc(keepVal)}</textarea>
       ${CHAT.busy ? `<button type="button" class="cbtn send stop" data-chatstop="1" aria-label="Stop">■</button>` : `<button type="button" class="cbtn send" data-chatsend="1" aria-label="Send"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 20l18-8L3 4l2 7 9 1-9 1z"/></svg></button>`}
-      <input type="file" id="chatfile" accept="image/*" hidden></div>`;
+      </div>`;
   fitChat();
 }
 function paintMsg(i) {
-  const el = document.querySelector(`#cmsgs .cm[data-mi="${i}"]`); if (!el) { renderChat(); return; }
+  const el = document.querySelector(`#cmsgs .cm[data-mi="${i}"]`); if (!el) { if (CHAT.tab === "chat") renderChat(); return; }
   const tmp = document.createElement("div"); tmp.innerHTML = msgHtml(state.chat[i], i); el.replaceWith(tmp.firstElementChild);
 }
 function scrollChat(force) {
@@ -4249,17 +4407,33 @@ function chatPhoto(file) {
   r.readAsDataURL(file);
 }
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-chatq],[data-chatsend],[data-chatstop],[data-chatclose],[data-chatclear],[data-chatact],[data-chatphoto],[data-chatimgx],#askbtn,[data-askopen]");
+  const el = e.target.closest("[data-chatq],[data-chatsend],[data-chatstop],[data-chatclose],[data-chatclear],[data-chatact],[data-chatphoto],[data-chatimgx],#askbtn,[data-askopen],[data-ctab],[data-idpick],[data-idref],[data-idgo],[data-idnew],[data-idhist],[data-idlog],[data-idask],[data-chatgo],[data-lurepick],[data-lurego],[data-lurenew],[data-lureopen],[data-luplan],[data-baitpick],[data-baitai],[data-formid]");
   if (!el) return;
   e.preventDefault(); e.stopPropagation();
   const ds = el.dataset;
-  if (el.id === "askbtn" || ds.askopen != null) { const q = ds.askopen || ""; if (/📷/.test(q)) { openChat(""); const f = $("#chatfile"); if (f) f.click(); } else openChat(q); return; }
+  if (el.id === "askbtn" || ds.askopen != null) { const q = ds.askopen || ""; if (/📷/.test(q)) { CHAT.tab = "id"; openChat(""); if (CHAT.mode !== "helper") pickFile("scan"); } else { if (q) CHAT.tab = "chat"; openChat(q); } return; }
   if (ds.chatclose) { closeChat(); return; }
+  if (ds.formid) { formId(el); return; }
+  if (ds.ctab) { CHAT.tab = ds.ctab; renderChat(); const b = $("#cmsgs"); if (b && CHAT.tab !== "chat") b.scrollTop = 0; else scrollChat(true); return; }
+  if (ds.idpick || ds.lurepick) { pickFile(ds.idpick ? "scan" : "lure"); return; }
+  if (ds.idref) { const m = $("#idlen"); if (m) CHAT.scan.measured = m.value.trim(); CHAT.scan.ref = ds.idref; store.set("ef_ref", ds.idref); renderChat(); return; }
+  if (ds.idgo) { runId(); return; }
+  if (ds.idnew) { CHAT.scan = { img: null, ref: CHAT.scan.ref, measured: "", busy: false, res: null, err: null, logged: null, hist: false }; renderChat(); if (CHAT.mode !== "helper") pickFile("scan"); return; }
+  if (ds.idhist) { const x = state.scans[+ds.idhist]; if (!x) return; CHAT.scan = { img: { thumb: x.thumb, thumbBig: x.thumb }, ref: x.ref || "none", measured: x.measured || "", busy: false, res: x.r, err: null, logged: null, hist: true }; renderChat(); const b = $("#cmsgs"); if (b) b.scrollTop = 0; return; }
+  if (ds.idlog) { logScan(ds.idlog === "1"); return; }
+  if (ds.idask) { CHAT.tab = "chat"; renderChat(); sendChat(ds.idask); return; }
+  if (ds.chatgo) { const [tab, arg] = ds.chatgo.split(":"); closeChat(true); if (tab === "target" && FISHBY[arg]) state.target = arg; if (tab === "log") state.logv = "list"; go(tab); return; }
+  if (ds.lurego) { runLure(); return; }
+  if (ds.lurenew) { CHAT.lure = { img: null, busy: false, res: null, err: null }; renderChat(); if (CHAT.mode !== "helper") pickFile("lure"); return; }
+  if (ds.lureopen) { CHAT.lureOpen = ds.lureopen; renderChat(); const t = document.getElementById("lg-" + ds.lureopen); if (t) t.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+  if (ds.luplan) { let a; try { a = JSON.parse(ds.luplan); } catch (er) { return; } if (runAct({ kind: "plan", d: a.d, start: a.start, mins: a.mins || 90, type: "fish", title: String(a.title || "Fishing").slice(0, 80), place: a.place || "" })) { el.disabled = true; el.textContent = "✓ Added to plan"; } return; }
+  if (ds.baitpick) { const i = state.mybait.indexOf(ds.baitpick); if (i >= 0) state.mybait.splice(i, 1); else state.mybait.push(ds.baitpick); store.set("ef_mybait", state.mybait); renderChat(); return; }
+  if (ds.baitai) { runBaitAI(); return; }
   if (ds.chatstop) { if (CHAT.abort) try { CHAT.abort.abort(); } catch (er) {} return; }
   if (ds.chatclear) { if (CHAT.busy) return; state.chat = []; CHAT.img = null; saveChat(); renderChat(); return; }
-  if (ds.chatphoto) { const f = $("#chatfile"); if (f) f.click(); return; }
+  if (ds.chatphoto) { pickFile("chat"); return; }
   if (ds.chatimgx) { CHAT.img = null; renderChat(); return; }
-  if (ds.chatq != null) { if (/📷/.test(ds.chatq)) { const f = $("#chatfile"); if (f) f.click(); return; } sendChat(ds.chatq); return; }
+  if (ds.chatq != null) { if (/📷/.test(ds.chatq)) { CHAT.tab = "id"; renderChat(); if (CHAT.mode !== "helper") pickFile("scan"); return; } sendChat(ds.chatq); return; }
   if (ds.chatsend) { const t = $("#chatin"); const v = t ? t.value : ""; if (t) t.value = ""; sendChat(v); return; }
   if (ds.chatact) {
     const [i, j] = ds.chatact.split("|").map(Number), m = state.chat[i]; if (!m) return;
@@ -4267,7 +4441,25 @@ document.addEventListener("click", e => {
     if (runAct(a) && a.kind !== "open") { m.done = Object.assign({}, m.done, { [j]: 1 }); saveChat(); if (CHAT.open) paintMsg(i); }
   }
 }, true);
-document.addEventListener("change", e => { if (e.target && e.target.id === "chatfile") { chatPhoto(e.target.files && e.target.files[0]); e.target.value = ""; } });
+// one file picker that lives outside the panel, so a re-render while the picker is open can't lose the photo
+function pickFile(kind) {
+  let f = document.getElementById("aifile");
+  if (!f) { f = document.createElement("input"); f.type = "file"; f.accept = "image/*"; f.id = "aifile"; f.hidden = true; document.body.appendChild(f); }
+  CHAT.fileFor = kind; f.value = ""; f.click();
+}
+document.addEventListener("change", e => {
+  const t = e.target; if (!t || t.id !== "aifile") return;
+  const kind = CHAT.fileFor, file = t.files && t.files[0];
+  if (kind === "chat") { chatPhoto(file); t.value = ""; return; }
+  if (kind === "scan" || kind === "lure") {
+    t.value = ""; if (!file) return;
+    aiLoadImg(file).then(img => {
+      if (kind === "scan") CHAT.scan = { img, ref: CHAT.scan.ref, measured: "", busy: false, res: null, err: null, logged: null, hist: false };
+      else CHAT.lure = { img, busy: false, res: null, err: null };
+      renderChat(); const b = $("#cmsgs"); if (b) b.scrollTop = 0;
+    }).catch(() => toast("Couldn't read that photo"));
+  }
+});
 document.addEventListener("keydown", e => {
   if (e.target && e.target.id === "chatin" && e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); const v = e.target.value; e.target.value = ""; sendChat(v); }
   if (e.key === "Escape" && CHAT.open) closeChat();
@@ -4275,6 +4467,312 @@ document.addEventListener("keydown", e => {
 document.addEventListener("input", e => { if (e.target && e.target.id === "chatin") { e.target.style.height = "auto"; e.target.style.height = Math.min(120, e.target.scrollHeight) + "px"; } });
 
 window.addEventListener("scroll", () => { const b = $("#askbtn"); if (b) b.classList.toggle("mini", window.scrollY > 260); }, { passive: true });
+
+// ===================== AI tools: Fish ID, Lures, Bait =====================
+state.scans = (store.get("ef_scans", []) || []).filter(x => x && x.r).slice(0, 12);
+state.mybait = (store.get("ef_mybait", []) || []).filter(x => BAITKITBY[x]);
+const saveScans = () => { if (!store.set("ef_scans", state.scans)) store.set("ef_scans", state.scans.slice(0, 4)); };
+CHAT.tab = "chat";
+CHAT.scan = { img: null, ref: store.get("ef_ref", "hand"), measured: "", busy: false, res: null, err: null, logged: null, hist: false };
+CHAT.lure = { img: null, busy: false, res: null, err: null };
+CHAT.bait = { busy: false, res: null, err: null, key: "" };
+const REFS = {
+  mat: ["Ruler or brag mat", "a ruler or brag mat: read the marks at the tip of the snout and the end of the tail"],
+  hand: ["Hand", "an adult hand: about 18–19 cm from the wrist crease to the fingertips and 8–9 cm across the palm"],
+  phone: ["Phone", "a phone: about 16 cm long and 7.5 cm wide"],
+  can: ["Drink can", "a 375 ml drink can: about 12 cm tall and 6.6 cm wide"],
+  none: ["Nothing", "nothing: there's no size reference in the photo"]
+};
+const P_ID = (ref, measured) => `TASK: Identify the fish or other catch in the photo for someone fishing at Eden, NSW. Size reference next to it: ${ref}.${measured ? ` They measured it at ${measured} cm: use that as the length.` : ""}
+Estimate total length (tip of the snout to the end of the tail) only from the size reference. If there's no reference, or you can't see both ends, use null lengths and say why. Give a range rather than false precision.
+Reply with ONLY a JSON object, no other text:
+{"species_id": "<an id from FISH in APP DATA, or \\"other\\">", "name": "<common name used in NSW>", "scientific": "<scientific name if sure, else empty>", "confidence": "high|medium|low", "features": ["<up to 4 things in the photo that show what it is>"], "lookalikes": [{"name": "<similar fish>", "tell": "<how to tell them apart>"}], "length_cm": <number or null>, "length_low": <number or null>, "length_high": <number or null>, "length_basis": "<how you estimated it, or why you couldn't>", "rules": "<only for species not in FISH: NSW size and bag limits or protected status if you're sure, otherwise 'Check the NSW DPI FishSmart app'; empty for FISH species>", "danger": "<spines, venom, teeth or toxic to eat; empty if none>", "eating": "<how good it is to eat and one simple way to cook it; empty if it isn't eaten>", "handling": "<how to hold, unhook and release it safely>", "tip": "<one tip to catch more of these at Eden in the next day, using APP DATA>"}
+If it isn't a fish, use species_id "other" and say what it is in name. If the photo is unclear, say so in features and use low confidence.`;
+const P_LURE = `TASK: Identify the fishing lure or tackle in the photo and explain exactly how to use it at Eden in the next day, using APP DATA (sessions, spots, tides, weather and safety). If there are several, focus on the most useful one and mention the others in verdict.
+Reply with ONLY a JSON object, no other text:
+{"type": "metal|plastic|surface|hardbody|vibe|squidjig|microjig|spinner|sabiki|other", "name": "<short description, e.g. 40 g chrome metal slug>", "size": "<size or weight if you can tell>", "colour": "<colour>", "targets": ["<fish ids from FISH>"], "where": [{"spot": "<spot id from SPOTS>", "how": "<exactly where to cast there>"}], "when": "<best time in the next day, from APP DATA>", "retrieve": ["<up to 5 short steps>"], "setup": "<leader strength, knot, and snap or loop>", "verdict": "<one or two lines: how good it is here right now, and what it's not good for>"}
+If there's no lure in the photo, use type "other" and say what you can see in verdict.`;
+const P_BAIT = baits => `TASK: The person has this bait: ${baits}. Using APP DATA (sessions, spots, catch chances, tides, weather and safety), plan the best fishing with that bait in the next 24 hours.
+Reply with ONLY a JSON object, no other text:
+{"plans": [{"title": "<short title>", "date": "YYYY-MM-DD", "start": "HH:MM", "minutes": <number>, "spot": "<spot id from SPOTS>", "targets": ["<fish ids from FISH>"], "bait": "<which of their baits>", "how": "<how to rig and present it there, 1–2 sentences>", "rig": "<a rig id from RIGS, or empty>", "why": "<why this time and spot>"}], "missing": "<one bait worth getting and when to get it, or empty>", "fresh": "<one tip to keep their bait in good shape>"}
+Give 1 to 3 plans, best first. Only safe options for the conditions.`;
+const TASKERR = { off: "The AI isn't switched on, so photo checks aren't available.", limit: "The app has used today's AI messages. Try again tomorrow.", key: "The AI key on Netlify isn't working.", credit: "The AI account is out of credit.", busy: "The AI is busy. Try again in a minute.", rate_limited: "Claude is busy right now. Try again shortly.", not_granted: "Claude wasn't allowed to answer here.", bad: "The answer didn't come through properly. Try again.", net: "Couldn't reach the AI. Check your signal and try again." };
+function parseJSON(t) { const a = String(t || "").indexOf("{"), b = String(t || "").lastIndexOf("}"); if (a < 0 || b <= a) return null; try { return JSON.parse(t.slice(a, b + 1)); } catch (e) { return null; } }
+const aArr = x => Array.isArray(x) ? x : [];
+const aTxt = x => typeof x === "string" ? x : x == null ? "" : String(x);
+async function aiTask(prompt, img, task) {
+  const mode = await chatMode(true);
+  if (mode === "helper") throw Object.assign(new Error("off"), { code: navigator.onLine ? "off" : "net" });
+  const hist = [{ r: "u", t: prompt }];
+  let out;
+  try { out = mode === "claude" ? await askClaude(hist, "", img, () => {}, task) : await askArtifact(hist, "", img, () => {}, task); }
+  catch (e) { throw Object.assign(new Error("ai"), { code: e && e.code ? e.code : "net" }); }
+  const j = parseJSON(out); if (!j) throw Object.assign(new Error("bad"), { code: "bad" });
+  return j;
+}
+function aiLoadImg(file) {
+  return new Promise((res, rej) => {
+    if (!file) return rej(new Error("none"));
+    const r = new FileReader();
+    r.onerror = () => rej(new Error("read"));
+    r.onload = () => {
+      const im = new Image();
+      im.onerror = () => rej(new Error("img"));
+      im.onload = () => {
+        const mk = mx => { const s = Math.min(1, mx / Math.max(im.width, im.height)), cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(im.width * s)); cv.height = Math.max(1, Math.round(im.height * s)); cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); return cv; };
+        const big = mk(1280), url = big.toDataURL("image/jpeg", 0.82);
+        const out = { url, data: url.split(",")[1], thumb: mk(220).toDataURL("image/jpeg", 0.65), thumbBig: mk(640).toDataURL("image/jpeg", 0.75) };
+        big.toBlob(b => { out.blob = b; res(out); }, "image/jpeg", 0.82);
+      };
+      im.src = r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+const defSpot = () => state.fishing ? state.fishing.spot : (() => { const c = state.catches.slice().sort((a, b) => b.time - a.time)[0]; return c && Date.now() - c.time < 6 * HR && SPOTBY[c.spot] ? c.spot : "snugcove"; })();
+const spotSel = (id, sel) => `<select id="${id}" aria-label="Where you caught it">${SPOTS.map(s => `<option value="${s.id}" ${s.id === sel ? "selected" : ""}>${esc(s.name)}</option>`).join("")}<option value="other" ${sel === "other" ? "selected" : ""}>Somewhere else</option></select>`;
+
+// ----- Fish ID -----
+function tabId() {
+  const S = CHAT.scan, ai = CHAT.mode !== "helper";
+  let h = "";
+  if (S.res) h += idResult(S);
+  else if (S.img) h += `<section class="card idcard"><img class="idprev" src="${esc(S.img.thumbBig)}" alt="Your fish photo">
+      <h3 style="margin:12px 0 6px">What's next to the fish for size?</h3>
+      <div class="chips">${Object.entries(REFS).map(([k, v]) => `<button type="button" class="chip" aria-pressed="${S.ref === k}" data-idref="${k}">${esc(v[0])}</button>`).join("")}</div>
+      <label class="small" for="idlen" style="display:block;margin-top:10px">Measured it? Length in cm (optional)</label><input id="idlen" type="number" inputmode="decimal" min="1" max="250" step="0.5" value="${esc(S.measured)}" placeholder="e.g. 31">
+      ${S.err ? `<p class="notok small" style="margin:10px 0 0">${esc(S.err)}</p>` : ""}
+      <div class="row" style="gap:8px;margin-top:12px"><button type="button" class="btn ghost" data-idnew="1" ${S.busy ? "disabled" : ""}>Retake</button><button type="button" class="btn coral sp" data-idgo="1" ${S.busy ? "disabled" : ""}>${S.busy ? `<span class="dots"><i></i><i></i><i></i></span> Looking at your fish…` : "✨ Identify this fish"}</button></div></section>`;
+  else h += `<section class="card idhero"><div class="idbig" aria-hidden="true">📷</div><h3 style="margin:4px 0">What fish is this?</h3>
+      <p class="small mut" style="margin:4px 0 0">${ai ? "Snap your catch. Claude tells you what it is, about how long it is, whether it's legal to keep, and anything to watch out for." : navigator.onLine ? "The AI isn't switched on yet, so photo ID isn't available. Compare your fish with the list below." : "You're offline, so photo ID isn't available right now. Compare your fish with the list below."}</p>
+      ${ai ? `<button type="button" class="btn coral" data-idpick="1" style="width:100%;margin-top:12px">Take or choose a photo</button>
+      <ul class="small mut tips"><li>Side-on, with the whole fish in the shot.</li><li>Put your hand, phone or a ruler right next to it for the size.</li><li>Good light, and keep fingers off the fins and tail.</li></ul>` : ""}</section>`;
+  if (!S.img && !S.res && state.scans.length) h += `<section class="card"><h3>Recent checks</h3>${state.scans.map((x, i) => { const f = FISHBY[x.r.species_id]; const len = parseFloat(x.measured) || x.r.length_cm; return `<button type="button" class="scanrow" data-idhist="${i}"><img src="${esc(x.thumb)}" alt=""><span class="sp"><b>${esc(aTxt(x.r.name) || "Unknown")}</b><span class="small mut">${len ? Math.round(len) + " cm · " : ""}${esc(new Date(x.at).toLocaleString("en-AU", { timeZone: TZ, weekday: "short", hour: "numeric", minute: "2-digit" }))}</span></span>${f ? fishSvg(f, 40) : ""}</button>`; }).join("")}</section>`;
+  if (!S.res && (!ai || !S.img)) h += `<details class="card" ${ai ? "" : "open"}><summary><b>Compare with local fish</b></summary><div class="cmplist">${FISH.map(f => `<div class="cmp">${fishSvg(f, 64)}<div class="sp"><b>${esc(f.name)}</b><div class="small">${esc(f.id_ || "")}</div><div class="small mut">${f.min ? "Min " + f.min + " cm" : "No min size"}${f.max ? ", max " + f.max + " cm" : ""} · bag ${f.bag || "none"}</div></div></div>`).join("")}</div></details>`;
+  return h;
+}
+function idResult(S) {
+  const r = S.res, sid = FISHBY[r.species_id] ? r.species_id : null, f = sid ? FISHBY[sid] : null;
+  const meas = parseFloat(S.measured), est = typeof r.length_cm === "number" && r.length_cm > 0 ? r.length_cm : null, len = meas > 0 ? meas : est;
+  const lo = typeof r.length_low === "number" ? r.length_low : null, hi = typeof r.length_high === "number" ? r.length_high : null;
+  const lg = sid && len ? legal(sid, len) : null;
+  const near = sid && f.min && !meas && est && lo != null && hi != null && lo < f.min && hi >= f.min;
+  let st;
+  if (!sid) st = ["warn", aTxt(r.rules) || "Not in the app's list. Check the NSW DPI FishSmart app before keeping it."];
+  else if (!len) st = f.min || f.max ? ["warn", `Measure it before you keep it: ${f.min ? "minimum " + f.min + " cm" : ""}${f.min && f.max ? ", " : ""}${f.max ? "maximum " + f.max + " cm" : ""}`] : ["ok", "No size limit"];
+  else if (near) st = ["warn", `Close to the ${f.min} cm minimum. Measure it properly before you keep it.`];
+  else st = lg.ok ? ["ok", lg.msg + (meas ? "" : " (from the photo estimate)")] : ["bad", lg.msg];
+  const conf = { high: "Sure", medium: "Fairly sure", low: "Not sure" }[r.confidence] || "";
+  const w = sid && len ? estW(sid, len) : null;
+  const bt = sid ? bagToday(sid, null, todayYmd) : null;
+  const logged = S.logged && state.catches.find(c => c.id === S.logged);
+  return `<section class="card idres">
+    <div class="row" style="gap:12px;align-items:center">${S.img ? `<img class="idthumb" src="${esc(S.img.thumbBig || S.img.thumb)}" alt="Your fish">` : ""}<div class="sp"><div class="small mut">${S.hist ? "Earlier check" : "Looks like"}</div><h2 style="margin:0;font-size:24px">${esc(aTxt(r.name) || "Not sure")}</h2>${r.scientific ? `<div class="small mut"><i>${esc(aTxt(r.scientific))}</i></div>` : ""}${conf ? `<span class="pill ${r.confidence}">${conf}</span>` : ""}</div></div>
+    <div class="idstat ${st[0]}">${st[0] === "ok" ? "✓" : st[0] === "bad" ? "✕" : "!"} ${esc(st[1])}</div>
+    ${f ? `<p class="small" style="margin:8px 0 0">Bag limit: <b>${f.bag || "none"}</b>${bt && bt.n ? ` · you've kept ${bt.n} today` : ""}${bt && bt.combined ? " (shared with similar fish)" : ""}</p>` : ""}
+    <h3 class="idh">Size</h3><p style="margin:0">${len ? `<b>About ${Math.round(len)} cm</b>${!meas && lo != null && hi != null ? ` <span class="mut">(${Math.round(lo)}–${Math.round(hi)} cm)</span>` : ""}${w ? ` · ${fmtW(w)}` : ""}` : "Couldn't tell from the photo."}</p>
+    ${!meas && r.length_basis ? `<p class="small mut" style="margin:4px 0 0">${esc(aTxt(r.length_basis))}</p>` : ""}
+    ${aArr(r.features).length ? `<h3 class="idh">How Claude can tell</h3><ul class="small">${aArr(r.features).slice(0, 4).map(x => `<li>${esc(aTxt(x))}</li>`).join("")}</ul>` : ""}
+    ${aArr(r.lookalikes).length ? `<h3 class="idh">Don't confuse it with</h3><ul class="small">${aArr(r.lookalikes).slice(0, 3).map(x => `<li><b>${esc(aTxt(x && x.name))}</b>: ${esc(aTxt(x && x.tell))}</li>`).join("")}</ul>` : ""}
+    ${r.danger ? `<div class="iddanger">⚠️ ${esc(aTxt(r.danger))}</div>` : ""}
+    ${r.handling ? `<h3 class="idh">Handling</h3><p class="small" style="margin:0">${esc(aTxt(r.handling))}</p>` : ""}
+    ${r.eating ? `<h3 class="idh">Eating</h3><p class="small" style="margin:0">${esc(aTxt(r.eating))}</p>` : ""}
+    ${r.tip ? `<h3 class="idh">Catch more</h3><p class="small" style="margin:0">${esc(aTxt(r.tip))}</p>` : ""}
+    ${state.shared ? "" : logged ? `<div class="idlogged">✓ Logged as ${logged.kept ? "kept" : "released"}${logged.photo ? " with the photo" : ""}. <button type="button" class="linkbtn" data-chatgo="log">Open catch log</button></div>`
+      : `<div class="idlog"><label class="small" for="idspot">Where did you catch it?</label>${spotSel("idspot", defSpot())}
+        <div class="row" style="gap:8px;margin-top:8px"><button type="button" class="btn ${st[0] === "bad" ? "coral" : "ghost"} sp" data-idlog="0">Log it: released</button><button type="button" class="btn ${st[0] === "bad" ? "ghost" : "coral"} sp" data-idlog="1" ${st[0] === "bad" ? "disabled" : ""}>Log it: kept</button></div></div>`}
+    <div class="chips" style="margin-top:12px">${sid && !f.logOnly ? `<button type="button" class="chip" data-chatgo="target:${sid}">How to catch more</button>` : ""}<button type="button" class="chip" data-idask="How do I cook a ${esc(aTxt(r.name))}?">How do I cook it?</button><button type="button" class="chip" data-idask="Where and when can I catch more ${esc(aTxt(r.name))} here?">Where are more?</button></div>
+    <button type="button" class="btn ghost" data-idnew="1" style="width:100%;margin-top:12px">Check another fish</button>
+    <p class="small mut" style="margin:10px 0 0">AI can get it wrong. If it might be protected, venomous or close to a size limit, measure it and check the NSW DPI FishSmart app.</p></section>`;
+}
+async function runId() {
+  const S = CHAT.scan; if (!S.img || S.busy) return;
+  const m = $("#idlen"); if (m) S.measured = m.value.trim();
+  S.busy = true; S.err = null; renderChat();
+  try {
+    const r = await aiTask(P_ID(REFS[S.ref] ? REFS[S.ref][1] : REFS.none[1], parseFloat(S.measured) > 0 ? parseFloat(S.measured) : null), S.img, "id");
+    if (!r.name) throw Object.assign(new Error("bad"), { code: "bad" });
+    S.res = r; S.logged = null; S.hist = false;
+    state.scans.unshift({ id: "s" + Date.now(), at: Date.now(), thumb: S.img.thumb, r, measured: S.measured, ref: S.ref }); state.scans = state.scans.slice(0, 12); saveScans();
+  } catch (e) { S.err = TASKERR[e.code] || TASKERR.net; }
+  S.busy = false; if (CHAT.open) { renderChat(); const b = $("#cmsgs"); if (b) b.scrollTop = 0; }
+}
+async function logScan(kept) {
+  const S = CHAT.scan, r = S.res; if (!r || state.shared || S.logged) return;
+  const sid = FISHBY[r.species_id] ? r.species_id : "other", meas = parseFloat(S.measured);
+  const len = meas > 0 ? meas : typeof r.length_cm === "number" && r.length_cm > 0 ? Math.round(r.length_cm * 2) / 2 : null;
+  const spot = ($("#idspot") || {}).value || defSpot();
+  const c = { id: "c" + Date.now(), fish: sid, len, kept: !!kept, time: Date.now(), spot, bait: "", notes: `${sid === "other" ? aTxt(r.name) + ". " : ""}Identified from a photo by AI${r.confidence ? " (" + r.confidence + " confidence)" : ""}${len && !(meas > 0) ? "; length estimated from the photo" : ""}.` };
+  c.cond = catchCond(c); if (len && estW(sid, len)) c.wt = Math.round(estW(sid, len));
+  if (S.img && S.img.url) { const ok = await PH.put(c.id, S.img.url); if (ok === c.id) c.photo = true; }
+  state.catches.push(c); saveCatches(); S.logged = c.id;
+  toast(`${sid === "other" ? aTxt(r.name) : shortFish(sid)} logged`);
+  renderChat();
+}
+
+// ----- Lures -----
+function lureNow() {
+  const now = new Date(), rows = spotRows(now), safe = id => { const r = rows.find(x => x.s.id === id); return !r || r.saf.lvl !== "no"; }, opts = [];
+  for (const L of LURES) {
+    if (L.id === "sabiki") continue;
+    for (const fid of L.fish) {
+      if (!FISHPREF[fid] || fid === "yakka" || fid === "slimy") continue; // bait fish don't make a lure "best"
+      for (const e of fishDays(fid)) {
+        if (e.end <= now || (e.d !== todayYmd && e.d !== addDays(todayYmd, 1))) continue;
+        const sps = (L.fishSpots && L.fishSpots[fid]) || L.spots, inSp = sps.includes(e.sp.id);
+        const ev = ctx(e.d).ev, mid = (+e.start + +e.end) / 2, tod = mid < +ev.sunrise - HR || mid > +ev.sunset + HR ? "night" : Math.abs(mid - ev.sunrise) < 1.5 * HR ? "dawn" : Math.abs(mid - ev.sunset) < 1.5 * HR ? "dusk" : "day";
+        const sc = e.chance * (inSp ? 1 : 0.72) * (e.d === todayYmd ? 1 : 0.9) * (L.when.includes(tod) ? 1 : 0.5);
+        const sp = inSp ? e.sp : SPOTBY[sps.find(safe) || sps[0]];
+        if (sc > 0) opts.push({ L, sc, e, fid, sp });
+      }
+    }
+  }
+  // pick the best few, spreading them across different fish and spots
+  const out = [], usedL = new Set(), seen = {};
+  while (out.length < 4) {
+    let best = null, bs = 0;
+    for (const o of opts) {
+      if (usedL.has(o.L.id)) continue;
+      const adj = o.sc * Math.pow(0.6, (seen[o.fid] || 0) + (seen["@" + o.sp.id] || 0) * 0.5);
+      if (adj > bs) { bs = adj; best = o; }
+    }
+    if (!best) break;
+    usedL.add(best.L.id); seen[best.fid] = (seen[best.fid] || 0) + 1; seen["@" + best.sp.id] = (seen["@" + best.sp.id] || 0) + 1;
+    out.push(best);
+  }
+  return out;
+}
+const lureGuide = (L, open) => `<details class="lureg" ${open ? "open" : ""}><summary><span class="lic" aria-hidden="true">${L.ic}</span><span class="sp"><b>${esc(L.name)}</b><span class="small mut">${esc(L.short)}</span></span></summary>
+  <p class="small"><b>Catches:</b> ${L.fish.map(fishLow).join(", ")}${L.kids ? " · easy for kids" : ""}</p>
+  <p class="small"><b>Where at Eden:</b> ${esc(L.where)}</p>
+  <p class="small"><b>Size:</b> ${esc(L.sizes)}</p><p class="small"><b>Colour:</b> ${esc(L.colours)}</p>
+  <p class="small" style="margin-bottom:2px"><b>How to fish it:</b></p><ol class="small">${L.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+  <p class="small"><b>Common mistakes:</b> ${esc(L.mistakes)}</p>
+  ${RIGS.find(r => r.id === L.rig) ? `<p class="small mut">Rig: ${esc(RIGS.find(r => r.id === L.rig).name)} (diagram in the Guide).</p>` : ""}</details>`;
+function tabLure() {
+  const T = CHAT.lure, ai = CHAT.mode !== "helper", top = lureNow().slice(0, 3);
+  let h = `<section class="card"><h3>Best lures right now</h3><p class="small mut" style="margin:2px 0 8px">From the next sessions, tides and weather.</p>`;
+  h += top.length ? top.map((x, i) => `<div class="lurepick"><div class="row" style="gap:8px"><span class="lic" aria-hidden="true">${x.L.ic}</span><b class="sp">${i + 1}. ${esc(x.L.name)}</b><span class="pc">${x.sc >= 0.55 ? "Great" : x.sc >= 0.35 ? "Good" : "Fair"}</span></div>
+      <div class="small" style="margin:4px 0">${esc(shortFish(x.fid))} at <b>${esc(x.sp.name)}</b>, ${esc(dLab(x.e.d))} ${fmtT(x.e.start)}–${fmtT(x.e.end)} <span class="mut">(${Math.round(x.e.chance * 100)}% chance)</span></div>
+      <p class="small" style="margin:0">${esc(x.L.steps[2] || x.L.steps[0])}</p>
+      <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">${state.shared ? "" : `<button type="button" class="btn ghost sm" data-luplan="${esc(JSON.stringify({ d: x.e.d, start: fmtT0(x.e.start), mins: Math.round((x.e.end - x.e.start) / MIN), title: shortFish(x.fid) + " on a " + x.L.name.toLowerCase().split(" (")[0], place: x.sp.name }))}">＋ Add to plan</button>`}<button type="button" class="btn ghost sm" data-lureopen="${x.L.id}">How to fish it</button></div></div>`).join("")
+    : `<p class="small">No good lure windows in the next day.</p>`;
+  h += `</section>`;
+  h += `<section class="card"><h3>What lure is this?</h3>`;
+  if (T.res) {
+    const r = T.res, L = LUREBY[r.type];
+    h += `<div class="row" style="gap:12px;align-items:center">${T.img ? `<img class="idthumb" src="${esc(T.img.thumbBig)}" alt="Your lure">` : ""}<div class="sp"><h2 style="margin:0;font-size:21px">${esc(aTxt(r.name) || "Lure")}</h2><div class="small mut">${esc([aTxt(r.size), aTxt(r.colour)].filter(Boolean).join(" · "))}</div></div></div>
+      ${r.verdict ? `<p style="margin:10px 0 0"><b>${esc(aTxt(r.verdict))}</b></p>` : ""}
+      ${aArr(r.targets).length ? `<p class="small" style="margin:8px 0 0"><b>Catches:</b> ${aArr(r.targets).map(t => FISHBY[t] ? fishLow(t) : esc(aTxt(t))).join(", ")}</p>` : ""}
+      ${r.when ? `<p class="small" style="margin:6px 0 0"><b>When:</b> ${esc(aTxt(r.when))}</p>` : ""}
+      ${aArr(r.where).length ? `<p class="small" style="margin:6px 0 2px"><b>Where:</b></p><ul class="small">${aArr(r.where).slice(0, 3).map(w => `<li><b>${esc(SPOTBY[w && w.spot] ? SPOTBY[w.spot].name : aTxt(w && w.spot))}:</b> ${esc(aTxt(w && w.how))}</li>`).join("")}</ul>` : ""}
+      ${aArr(r.retrieve).length ? `<p class="small" style="margin:6px 0 2px"><b>How to fish it:</b></p><ol class="small">${aArr(r.retrieve).slice(0, 5).map(x => `<li>${esc(aTxt(x))}</li>`).join("")}</ol>` : ""}
+      ${r.setup ? `<p class="small" style="margin:6px 0 0"><b>Set-up:</b> ${esc(aTxt(r.setup))}</p>` : ""}
+      ${L ? lureGuide(L, false) : ""}
+      <button type="button" class="btn ghost" data-lurenew="1" style="width:100%;margin-top:10px">Check another lure</button>`;
+  } else if (T.img) {
+    h += `<img class="idprev" src="${esc(T.img.thumbBig)}" alt="Your lure">${T.err ? `<p class="notok small">${esc(T.err)}</p>` : ""}
+      <div class="row" style="gap:8px;margin-top:10px"><button type="button" class="btn ghost" data-lurenew="1" ${T.busy ? "disabled" : ""}>Retake</button><button type="button" class="btn coral sp" data-lurego="1" ${T.busy ? "disabled" : ""}>${T.busy ? `<span class="dots"><i></i><i></i><i></i></span> Checking…` : "✨ Check this lure"}</button></div>`;
+  } else h += ai ? `<p class="small mut" style="margin:2px 0 10px">Photo a lure from your tackle box. Claude tells you what it is and exactly how and where to use it here today.</p><button type="button" class="btn coral" data-lurepick="1" style="width:100%">Take or choose a photo</button>`
+    : `<p class="small mut">${navigator.onLine ? "Needs the AI switched on. Use the lure guide below." : "You're offline. Use the lure guide below."}</p>`;
+  h += `</section>`;
+  h += `<section class="card"><h3>Lure guide for Eden</h3>${LURES.map(L => `<div id="lg-${L.id}">${lureGuide(L, CHAT.lureOpen === L.id)}</div>`).join("")}</section>`;
+  if (ai) h += `<div class="chips"><button type="button" class="chip" data-idask="Which lure should I use right now, and how?">Ask: which lure right now?</button></div>`;
+  return h;
+}
+async function runLure() {
+  const T = CHAT.lure; if (!T.img || T.busy) return;
+  T.busy = true; T.err = null; renderChat();
+  try { T.res = await aiTask(P_LURE, T.img, "lure"); }
+  catch (e) { T.err = TASKERR[e.code] || TASKERR.net; }
+  T.busy = false; if (CHAT.open) renderChat();
+}
+
+// ----- Bait -----
+const LUREKIT = { id: "lures", name: "Lures", ic: "🪝", fish: [...new Set(LURES.flatMap(l => l.fish))], rigs: ["metal", "plastic", "squidjig"], how: "", tip: "" };
+function baitPlan(sel) {
+  const now = new Date(), cands = [], kits = sel.map(id => id === "lures" ? LUREKIT : BAITKITBY[id]).filter(Boolean);
+  for (const d of [todayYmd, addDays(todayYmd, 1)]) {
+    if (!DAYS.includes(d)) continue;
+    for (const s of sessions(d)) {
+      if (s.end <= now) continue;
+      for (const p of s.picks.slice(0, 4)) {
+        if (p.score <= 0) continue;
+        const lurePlay = ["metal", "plastic", "squidjig"].includes(p.play.rig);
+        for (const B of kits) {
+          if ((B.id === "lures") !== lurePlay) continue;
+          const tg = p.play.fish.filter(f => B.fish.includes(f)); if (!tg.length) continue;
+          const rank = Math.min(...tg.map(f => B.fish.indexOf(f)));
+          cands.push({ s, p, B, tg, d, sc: p.score * (1 - 0.05 * rank) * (B.rigs.includes(p.play.rig) ? 1 : 0.85) * (d === todayYmd ? 1 : 0.9) * (p.saf.lvl === "no" ? 0 : 1) });
+        }
+      }
+    }
+  }
+  cands.sort((a, b) => b.sc - a.sc);
+  const out = [], seen = new Set();
+  for (const c of cands) { if (c.sc <= 0) continue; const k = c.d + c.s.key + c.p.sp.id; if (seen.has(k)) continue; seen.add(k); out.push(c); if (out.length >= 3) break; }
+  return out;
+}
+function tabBait() {
+  const sel = state.mybait, B = CHAT.bait, ai = CHAT.mode !== "helper", now = new Date();
+  let h = `<section class="card"><h3>What bait have you got?</h3><p class="small mut" style="margin:2px 0 8px">Tap everything you've got with you.</p>
+    <div class="chips">${BAITKIT.map(b => `<button type="button" class="chip" aria-pressed="${sel.includes(b.id)}" data-baitpick="${b.id}">${b.ic} ${esc(b.name)}</button>`).join("")}</div></section>`;
+  if (sel.length) {
+    const plan = baitPlan(sel);
+    h += `<section class="card"><h3>Best plan with your bait</h3>`;
+    h += plan.length ? plan.map((c, i) => { const rig = RIGS.find(r => r.id === c.p.play.rig); return `<div class="lurepick"><div class="row" style="gap:8px"><span class="lic" aria-hidden="true">${c.B.ic}</span><b class="sp">${i + 1}. ${esc(c.p.sp.name)}, ${esc(dLab(c.d))} ${fmtT(c.s.start)}–${fmtT(c.s.end)}</b><span class="pc">${c.p.score >= 65 ? "Great" : c.p.score >= 45 ? "Good" : "Fair"}</span></div>
+        <div class="small" style="margin:4px 0">${esc(c.tg.map(fishLow).join(", "))} on <b>${esc(c.B.name.toLowerCase())}</b>${rig ? ` · ${esc(rig.name)}` : ""}</div>
+        <p class="small" style="margin:0">${esc(c.B.id === "lures" ? c.p.play.bait + ". " + c.p.play.tip : c.B.how)}</p>
+        ${state.shared ? "" : `<button type="button" class="btn ghost sm" style="margin-top:8px" data-luplan="${esc(JSON.stringify({ d: c.d, start: fmtT0(c.s.start), mins: Math.round((c.s.end - c.s.start) / MIN), title: c.tg.slice(0, 2).map(shortFish).join(" & ") + " on " + c.B.name.toLowerCase(), place: c.p.sp.name }))}">＋ Add to plan</button>`}</div>`; }).join("")
+      : `<p class="small">None of your bait suits the next good sessions. ${(() => { const s = sessions(todayYmd).concat(sessions(addDays(todayYmd, 1))).find(x => x.end > now); const p = s && s.picks.find(y => y.score > 0); return p ? esc(`The next one wants: ${p.play.bait}.`) : ""; })()}</p>`;
+    const tips = sel.map(id => BAITKITBY[id]).filter(b => b && b.tip && b.id !== "lures");
+    if (tips.length) h += `<details style="margin-top:8px"><summary class="small"><b>Keep your bait in good shape</b></summary><ul class="small">${tips.map(b => `<li><b>${esc(b.name)}:</b> ${esc(b.tip)}</li>`).join("")}</ul></details>`;
+    if (sel.includes("lures")) h += `<button type="button" class="linkbtn small" data-ctab="lure">Best lures right now ›</button>`;
+    h += `</section>`;
+    if (ai) {
+      const key = sel.join(",") + "|" + Math.floor(Date.now() / (30 * MIN));
+      h += `<section class="card"><h3>Claude's plan for your bait</h3>`;
+      if (B.res && B.key === key) {
+        const r = B.res;
+        h += aArr(r.plans).slice(0, 3).map((p, i) => { const sp = SPOTBY[p && p.spot]; const ok = p && DAYS.includes(p.date) && /^\d\d:\d\d$/.test(p.start || ""); return `<div class="lurepick"><b>${i + 1}. ${esc(aTxt(p && p.title))}</b><div class="small" style="margin:4px 0">${ok ? esc(dLab(p.date) + " " + fmtT(hm(p.date, p.start))) : ""}${sp ? " · " + esc(sp.name) : ""}${aArr(p && p.targets).length ? " · " + aArr(p.targets).map(t => FISHBY[t] ? fishLow(t) : esc(aTxt(t))).join(", ") : ""}</div>
+          <p class="small" style="margin:0"><b>${esc(aTxt(p && p.bait))}:</b> ${esc(aTxt(p && p.how))}</p>${p && p.why ? `<p class="small mut" style="margin:4px 0 0">${esc(aTxt(p.why))}</p>` : ""}
+          ${ok && !state.shared ? `<button type="button" class="btn ghost sm" style="margin-top:8px" data-luplan="${esc(JSON.stringify({ d: p.date, start: p.start, mins: clamp(parseInt(p.minutes) || 90, 15, 480), title: aTxt(p.title).slice(0, 60), place: sp ? sp.name : "" }))}">＋ Add to plan</button>` : ""}</div>`; }).join("")
+          + (r.missing ? `<p class="small" style="margin:8px 0 0"><b>Worth getting:</b> ${esc(aTxt(r.missing))}</p>` : "") + (r.fresh ? `<p class="small" style="margin:4px 0 0"><b>Tip:</b> ${esc(aTxt(r.fresh))}</p>` : "");
+      } else h += `<p class="small mut" style="margin:2px 0 10px">Claude looks at your bait, the tides, weather and spots, and plans exactly where and when to use it.</p>${B.err ? `<p class="notok small">${esc(B.err)}</p>` : ""}<button type="button" class="btn coral" data-baitai="1" style="width:100%" ${B.busy ? "disabled" : ""}>${B.busy ? `<span class="dots"><i></i><i></i><i></i></span> Planning…` : "✨ Plan it for me"}</button>`;
+      h += `</section>`;
+    }
+  }
+  const bw = [];
+  for (const d of [todayYmd, addDays(todayYmd, 1)]) for (const w of baitWindows(d)) if (!w.none && w.end > now && w.score >= 40) bw.push(w);
+  h += `<section class="card"><h3>Get fresh bait</h3>${bw.length ? bw.slice(0, 5).map(w => `<div class="row small" style="gap:8px;padding:6px 0;border-top:1px solid var(--line)"><b class="sp">${esc(w.b.name)}</b><span>${esc(dLab(w.ymd || ymdOf(w.start)))} ${fmtT(w.start)}–${fmtT(w.end)}</span><span class="mut">${esc(baitWord(w.score))}</span></div>`).join("") : `<p class="small">No good bait-gathering windows in the next day.</p>`}
+    <p class="small mut" style="margin:8px 0 0">Step-by-step guides for pipis, worms, nippers and prawns are in the Guide.</p></section>`;
+  return h;
+}
+async function runBaitAI() {
+  const B = CHAT.bait, sel = state.mybait; if (B.busy || !sel.length) return;
+  B.busy = true; B.err = null; renderChat();
+  try { B.res = await aiTask(P_BAIT(sel.map(id => BAITKITBY[id].name).join(", ")), null, "bait"); B.key = sel.join(",") + "|" + Math.floor(Date.now() / (30 * MIN)); }
+  catch (e) { B.err = TASKERR[e.code] || TASKERR.net; }
+  B.busy = false; if (CHAT.open) renderChat();
+}
+
+// ----- catch form: identify from the photo you picked -----
+async function formId(btn) {
+  const fi = $("#c_photo"), out = $("#c_aiid"), file = fi && fi.files && fi.files[0];
+  if (!file) { toast("Choose a photo first"); return; }
+  btn.disabled = true; if (out) out.textContent = "Looking at your fish…";
+  try {
+    const img = await aiLoadImg(file);
+    const r = await aiTask(P_ID(REFS.none[1] + " (unless you can see a ruler, hand or phone next to it: then use that)", null), img, "id");
+    const sid = FISHBY[r.species_id] ? r.species_id : "other", sel = $("#c_fish"), len = $("#c_len");
+    if (sel) sel.value = sid;
+    if (len && !len.value && typeof r.length_cm === "number" && r.length_cm > 0) len.value = Math.round(r.length_cm * 2) / 2;
+    const notes = $("#c_notes"); if (notes && sid === "other" && !notes.value) notes.value = aTxt(r.name);
+    checkCatch();
+    if (out) out.textContent = `Looks like ${aTxt(r.name)}${r.confidence ? " (" + ({ high: "sure", medium: "fairly sure", low: "not sure" }[r.confidence] || r.confidence) + ")" : ""}${typeof r.length_cm === "number" ? `, about ${Math.round(r.length_cm)} cm from the photo` : ""}. Check it before you save.`;
+  } catch (e) { if (out) out.textContent = TASKERR[e.code] || TASKERR.net; }
+  btn.disabled = false;
+}
 
 }
 

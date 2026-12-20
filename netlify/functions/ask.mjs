@@ -5,6 +5,8 @@
 import { getStore } from "@netlify/blobs";
 
 const MODEL = process.env.ANTHROPIC_MODEL || "claude-haiku-5-5";
+// photos (fish ID, lure check, size) go to a stronger vision model; falls back to MODEL if this one isn't available
+const PHOTO_MODEL = process.env.ANTHROPIC_PHOTO_MODEL || "claude-sonnet-5-5";
 const DAILY_MAX = +process.env.ASK_DAILY_MAX || 400;   // messages per day for the whole app
 const PER_IP_MAX = +process.env.ASK_PER_PHONE_MAX || 150; // messages per day from one connection
 const MAX_BODY = 3_000_000;
@@ -35,7 +37,7 @@ function cleanMessages(arr) {
   const out = [];
   for (const m of arr) {
     if (!m || (m.role !== "user" && m.role !== "assistant")) return null;
-    const text = str(m.text, 4000).trim();
+    const text = str(m.text, 6000).trim();
     if (!text && !m.image) return null;
     if (out.length && out[out.length - 1].role === m.role) out[out.length - 1].text += "\n\n" + text; // merge same-role turns
     else out.push({ role: m.role, text, image: null });
@@ -90,17 +92,23 @@ export default async (req, context) => {
     role: m.role,
     content: m.image ? [{ type: "image", source: { type: "base64", media_type: m.image.type, data: m.image.data } }, { type: "text", text: m.text || "What fish is this?" }] : m.text
   }));
-  let up;
+  const hasImg = msgs.some(m => m.image);
+  const call = model => fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
+    body: JSON.stringify({ model, max_tokens: 1500, stream: true, system: [{ type: "text", text: SYSTEM }, { type: "text", text: `MODE: ${mode}\n\nAPP DATA:\n${appData}` }], messages })
+  });
+  let up, detail = "";
   try {
-    up = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: MODEL, max_tokens: 1000, stream: true, system: [{ type: "text", text: SYSTEM }, { type: "text", text: `MODE: ${mode}\n\nAPP DATA:\n${appData}` }], messages })
-    });
+    up = await call(hasImg ? PHOTO_MODEL : MODEL);
+    if (hasImg && PHOTO_MODEL !== MODEL && !up.ok && (up.status === 404 || up.status === 400 || up.status === 403)) {
+      try { detail = str((await up.json()).error.message, 200); } catch (e) {}
+      if (up.status !== 400 || /model/i.test(detail)) { up = await call(MODEL); detail = ""; }
+    }
   } catch (e) { return json({ ok: false, error: "unreachable" }, 502); }
   if (!up.ok || !up.body) {
     const status = up.status;
-    let detail = ""; try { detail = str((await up.json()).error.message, 200); } catch (e) {}
+    if (!detail) { try { detail = str((await up.json()).error.message, 200); } catch (e) {} }
     const error = status === 401 || status === 403 ? "key" : status === 429 || status === 529 ? "busy" : status === 400 && /credit|billing|balance/i.test(detail) ? "credit" : "upstream";
     return json({ ok: false, error, status, detail }, 502);
   }
