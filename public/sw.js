@@ -1,5 +1,5 @@
 // Offline support for the Eden fishing app
-const CACHE = 'eden-fish-v5';
+const CACHE = 'eden-fish-v6';
 const TILES = 'eden-tiles-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './vendor/leaflet.js', './vendor/leaflet.css', './report.json'];
 self.addEventListener('install', e => {

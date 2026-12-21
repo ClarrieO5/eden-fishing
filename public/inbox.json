@@ -1,11 +1,245 @@
 {
-  "note": "Catches Claude adds for you. The app on your phone imports each one once, then ignores it.",
-  "catches": [
-    { "id": "20261219pj1", "fish": "portjackson", "time": "2026-12-19T21:00:00+11:00", "spot": "snugcove", "kept": false, "notes": "Navy wharf. Added by Claude (time set to 9pm)" },
-    { "id": "20261219tr1", "fish": "trevally", "time": "2026-12-19T21:00:00+11:00", "spot": "snugcove", "kept": false, "notes": "Navy wharf. Added by Claude (time set to 9pm)" },
-    { "id": "20261219tr2", "fish": "trevally", "time": "2026-12-19T21:00:00+11:00", "spot": "snugcove", "kept": false, "notes": "Navy wharf. Added by Claude (time set to 9pm)" },
-    { "id": "20261219tr3", "fish": "trevally", "time": "2026-12-19T21:00:00+11:00", "spot": "snugcove", "kept": false, "notes": "Navy wharf. Added by Claude (time set to 9pm)" },
-    { "id": "20261219sw1", "fish": "sweep", "time": "2026-12-19T21:00:00+11:00", "spot": "snugcove", "kept": false, "notes": "Navy wharf. Added by Claude (time set to 9pm)" },
-    { "id": "20261219sw2", "fish": "sweep", "time": "2026-12-19T21:00:00+11:00", "spot": "snugcove", "kept": false, "notes": "Navy wharf. Added by Claude (time set to 9pm)" }
-  ]
+ "note": "Catches Claude adds for you. The app on your phone imports each one once, then ignores it.",
+ "catches": [
+  {
+   "id": "20261219pj1",
+   "fish": "portjackson",
+   "time": "2026-12-19T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Navy wharf. Added by Claude (time set to 9pm)"
+  },
+  {
+   "id": "20261219tr1",
+   "fish": "trevally",
+   "time": "2026-12-19T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Navy wharf. Added by Claude (time set to 9pm)"
+  },
+  {
+   "id": "20261219tr2",
+   "fish": "trevally",
+   "time": "2026-12-19T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Navy wharf. Added by Claude (time set to 9pm)"
+  },
+  {
+   "id": "20261219tr3",
+   "fish": "trevally",
+   "time": "2026-12-19T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Navy wharf. Added by Claude (time set to 9pm)"
+  },
+  {
+   "id": "20261219sw1",
+   "fish": "sweep",
+   "time": "2026-12-19T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Navy wharf. Added by Claude (time set to 9pm)"
+  },
+  {
+   "id": "20261219sw2",
+   "fish": "sweep",
+   "time": "2026-12-19T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Navy wharf. Added by Claude (time set to 9pm)"
+  },
+  {
+   "id": "20261220yk1",
+   "fish": "yakka",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220yk2",
+   "fish": "yakka",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220yk3",
+   "fish": "yakka",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220yk4",
+   "fish": "yakka",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220yk5",
+   "fish": "yakka",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220yk6",
+   "fish": "yakka",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220yk7",
+   "fish": "yakka",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220yk8",
+   "fish": "yakka",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220yk9",
+   "fish": "yakka",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220yk10",
+   "fish": "yakka",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220tr1",
+   "fish": "trevally",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220tr2",
+   "fish": "trevally",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220tr3",
+   "fish": "trevally",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220tr4",
+   "fish": "trevally",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220tr5",
+   "fish": "trevally",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220tr6",
+   "fish": "trevally",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220sw1",
+   "fish": "sweep",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220sw2",
+   "fish": "sweep",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220sw3",
+   "fish": "sweep",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220sw4",
+   "fish": "sweep",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220sw5",
+   "fish": "sweep",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220sw6",
+   "fish": "sweep",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220sw7",
+   "fish": "sweep",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  },
+  {
+   "id": "20261220sw8",
+   "fish": "sweep",
+   "time": "2026-12-20T21:00:00+11:00",
+   "spot": "snugcove",
+   "kept": false,
+   "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
+  }
+ ]
 }
