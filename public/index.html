@@ -830,6 +830,28 @@ button.tag{min-height:34px;padding:5px 11px;margin:3px 5px 3px 0}
 details.gp>summary,details.howto>summary,details.dayadd>summary{min-height:44px}
 @media (max-width:430px){.ctabs button .ico{display:none}.ctabs button{padding:7px 10px}}
 
+/* ---- second pass ---- */
+.nw{white-space:nowrap}
+.kv .pc,.nw .pc{display:inline;margin:0}
+.donel{margin:-2px 4px 14px}
+.dayrank .drw{display:block;font-size:14px;margin-top:2px}
+.fishpick.scroll{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.ititle{flex-wrap:nowrap;align-items:flex-start}
+.ititle .ico{flex:none;margin-top:1px}
+.ititle span{min-width:0}
+.iwhere{font-size:14.5px;color:var(--ink);opacity:.85;margin-top:1px}
+.spot .smeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.spot .sdist{display:block;margin-top:2px;line-height:1.35}
+.spot .nm{display:block}
+.cmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+.cmeta .kb{margin-left:0}
+.mcount{font-weight:700;color:var(--coral)}
+.rates{display:flex;flex-wrap:wrap;column-gap:12px;row-gap:0}
+.rates i{font-style:normal;letter-spacing:1px;color:var(--sand)}
+.rates{display:flex;flex-wrap:wrap;column-gap:12px;row-gap:0}
+.rates i{font-style:normal;letter-spacing:1px;color:var(--sand)}
+#days button:has(.wxi){padding-right:19px}
+
 </style>
 </head>
 <body>
@@ -1012,6 +1034,10 @@ const BAIT_RULES = [
 // ===== Rigs =====
 // parts drawn top to bottom: [kind, label]  kinds: line, leader, swivel, ball, bomb, star, hook, gang, loop, float, jig, metal, plastic, snap, split, snell
 const RIGS = [
+  { id: "livebait", name: "Live bait rig (kingfish)", rod: "surf", for: "Kingfish, and big snapper or salmon, on a live yakka or slimy",
+    parts: [["line", "20–30 lb braid"], ["float", "Big float (optional, keeps it off the weed)"], ["swivel", "Strong swivel"], ["leader", "1.5 m of 40–60 lb fluorocarbon"], ["hook", "5/0–6/0 circle hook, through the nose"]],
+    steps: ["Tie a strong swivel to your braid with a double uni knot.", "Tie 1.5 m of 40–60 lb fluorocarbon to the swivel and a 5/0–6/0 circle hook on the end (snell or uni knot).", "Hook the yakka through the top of the nose, in front of the eyes, through the gristle (not the brain), so the point and gap stay clear.", "Let it swim near the structure with the bail open and a finger on the line, or clip on a big float in deeper water.", "When it runs hard, close the bail and let the line come tight. Don't strike: wind until the rod loads, lift, then pull hard away from the rocks."],
+    tip: "Shade the bait bucket and change a third of the water every 15–20 minutes. A lively yakka gets eaten; a tired one gets ignored." },
   { id: "paternoster", name: "Beach paternoster (2 droppers)", rod: "surf", for: "Whiting, bream, tarwhine, salmon, flathead off the beach",
     parts: [["line", "20 lb braid"], ["leader", "30 lb leader (your 1.5 m)"], ["swivel", "Swivel"], ["loop", "Dropper loop 1 + 15 cm snood"], ["hook", "#2–1/0 long-shank"], ["loop", "Dropper loop 2 (30 cm lower)"], ["hook", "#2–1/0 long-shank"], ["star", "Star sinker 2–4 oz"]],
     steps: ["Tie a swivel to your leader with a uni knot.", "Off the swivel, run 70 cm of 30 lb line. Tie two dropper loops about 30 cm apart.", "Cut each loop on one side to make a 15 cm snood and tie on a hook (snell or uni).", "Tie a loop at the bottom for the sinker. Use a star sinker: it grips the sand in the surf.", "Pipis or beach worms for whiting and bream. A pilchard half for salmon."],
@@ -1105,7 +1131,8 @@ const SPOTS = [
     plays: [
       { when: ["dawn", "dusk", "day"], tide: "any", title: "Berley up for trevally & snapper", fish: ["trevally", "snapper", "yakka"], rod: "light", rig: "floater", bait: "Yakka fillet, half pilchard or squid strip", tip: "Catch yakkas first on the bait jig, then float a fillet down the berley trail." },
       { when: ["night", "dusk"], tide: "any", title: "Squid under the wharf lights", fish: ["squid"], rod: "light", rig: "squidjig", bait: "Size 2.5–3.0 squid jig", tip: "Fish the edge of the light where it meets the dark. Pink or glow jigs at night." },
-      { when: ["dawn", "dusk"], tide: "rising", title: "Salmon & bonito busting up", fish: ["salmon", "bonito"], rod: "surf", rig: "metal", bait: "20–40 g metal slug", tip: "Watch for surface splashes and birds. Cast past them and wind fast." }
+      { when: ["dawn", "dusk"], tide: "rising", title: "Salmon & bonito busting up", fish: ["salmon", "bonito"], rod: "surf", rig: "metal", bait: "20–40 g metal slug", tip: "Watch for surface splashes and birds. Cast past them and wind fast." },
+      { when: ["dawn", "dusk", "day"], tide: "moving", title: "Live yakka for kingfish", fish: ["kingfish"], rod: "surf", rig: "livebait", bait: "Live yakka or slimy, hooked through the nose", tip: "Catch yakkas on the bait jig first and keep them lively. Swim one off the end of the breakwall or the deep side of the wharf. Don't strike: let it run, wind tight and lift, then pull it away from the pylons." }
     ] },
   { id: "cocora", area: "eden", name: "Cocora Beach", type: "beach", access: "near", time: "About 40 min walk or 7 min drive", maps: "Cocora Beach, Eden NSW",
     bad: ["E", "NE"], swellMax: 3.5, base: 0.8, sheltered: true, fish: ["whiting", "bluespot", "salmon", "bream", "trevally"],
@@ -1235,7 +1262,7 @@ const FISHPREF = {
   bluespot: { light: [0.7, 0.9, 0.6, 0.3], tide: "moving", types: { wharf: 1, beach: 0.8, estuary: 0.6, rocks: 0.2 } },
   snapper:  { light: [1, 0.3, 0.95, 0.85], tide: "moving", types: { wharf: 1, rocks: 0.9, beach: 0.3, estuary: 0.2 } },
   mulloway: { light: [0.55, 0.1, 0.8, 1], tide: "high", types: { beach: 1, estuary: 0.8, wharf: 0.5, rocks: 0.5 } },
-  kingfish: { light: [1, 0.6, 0.7, 0.1], tide: "moving", types: { rocks: 1, wharf: 0.45, beach: 0.1, estuary: 0.1 } },
+  kingfish: { light: [1, 0.6, 0.8, 0.3], tide: "moving", types: { rocks: 1, wharf: 0.6, beach: 0.1, estuary: 0.1 } }, // wharf and after-dark raised: you hooked two on live yakka at Snug Cove at night
   trevally: { light: [0.85, 0.7, 0.85, 0.5], tide: "moving", types: { wharf: 1, estuary: 0.85, beach: 0.5, rocks: 0.5 } },
   luderick: { light: [0.8, 0.9, 0.6, 0.1], tide: "rising", types: { rocks: 1, estuary: 0.85, wharf: 0.5, beach: 0.2 } },
   drummer:  { light: [0.85, 0.9, 0.7, 0.2], tide: "rising", types: { rocks: 1, beach: 0.2, wharf: 0.2, estuary: 0 } },
@@ -1532,12 +1559,12 @@ const DETAIL = {
     mistakes: "Stale bait, giving up early, and drag set too tight on the first run."
   },
   kingfish: {
-    find: "Kingfish hunt in packs along deep rocky points and around structure in clear, current-swept water, chasing baitfish. Look for bait being smashed at the surface and diving birds.",
-    cast: "The tip of Red Point at Boyds Tower in calm seas, the end of the Snug Cove breakwall, and around the floats off the wall's tip.",
-    bait: "Live yakka or slimy mackerel under a float or swimming free, 40–80 g metal slugs, stickbaits and poppers.",
-    steps: ["Catch live yakkas first with a bait jig at the wharf and keep them alive in a bucket with fresh seawater.", "Hook a yakka lightly through the back or nose on a 5/0 hook with 40–60 lb leader.", "Let it swim near the structure, or cast metals and wind as fast as you can.", "When a king takes, lock the drag and lift hard immediately: they head straight for the rocks."],
-    land: "Pull hard and don't give line near structure.",
-    mistakes: "Light drag and light leader: kings bust you off on the rocks in seconds."
+    find: "Kingfish hunt in packs along deep rocky points and around structure in clear, current-swept water, chasing baitfish. Look for bait being smashed at the surface and diving birds. Around Snug Cove they patrol the end of the breakwall and the deep side of the wharves, often at first light.",
+    cast: "The end of the Snug Cove breakwall and the deep side of the wharves (where you had two on), the floats off the wall's tip, and the tip of Red Point at Boyds Tower in calm seas.",
+    bait: "Live yakka or slimy mackerel swimming free or under a float, 40–80 g metal slugs, stickbaits and poppers.",
+    steps: ["Catch live yakkas first with a bait jig at the wharf. Keep them in a shaded bucket and change a third of the water every 15–20 minutes (or use a small battery aerator).", "Use the Live bait rig: 40–60 lb fluorocarbon leader and a 5/0–6/0 circle hook. Hook the yakka through the top of the nose, in front of the eyes, so the point and gap stay clear. Hooking through the back can hide the hook in the bait.", "Let it swim near the structure with the bail open and a finger on the line, or under a float.", "When a king grabs it, don't strike. Let it run 2–3 seconds, close the bail, wind until the rod loads and lift. The circle hook sets itself in the corner of the jaw.", "Then pull hard and steer it away from pylons and rocks straight away."],
+    land: "Keep heavy, steady pressure the whole way in: most kingfish come off in the last few metres when the line goes slack or they lunge at the rocks. Keep the rod low and to the side, let the drag work on the last runs, and have a big landing net ready. Never lift one by the line.",
+    mistakes: "Striking a circle hook (it pulls straight out), a hook point buried in the bait, a leader that's too light, and slack line near the end."
   },
   trevally: {
     find: "Silver trevally school around wharves, breakwalls and channels, often mid-water, and come up hard into berley. They have soft mouths and fight well for their size.",
@@ -1659,7 +1686,7 @@ const LURES = [
     sizes: "20–30 g off the wharf or in light wind; 40–60 g off the beach or into the wind.",
     colours: "Chrome or silver at first light and in bright sun. Gold, pink or green-backed when it's overcast or the water is cloudy.",
     where: "Aslings: cast past the breakers into the deepest (darkest, calmest-looking) gutter, and at any birds diving or nervous water. Snug Cove: off the end of the breakwater wharf into the channel at dawn for bonito, salmon and kingfish. North Head and Boyds Tower only when the swell is small.",
-    steps: ["Cast as far as you can, aiming at birds, bait or the darkest gutter.", "Let it sink 2–5 seconds. Count it down so you can repeat whatever depth works.", "Wind fast with the rod tip low. Salmon and bonito love speed.", "Every few metres give it a sharp rip to make it flash, then keep winding.", "When a fish hits, keep winding until the rod loads up. Don't strike like you would with bait."],
+    steps: ["Cast as far as you can, aiming at birds, bait or the darkest gutter.", "Let it sink 2–5 seconds. Count it down so you can repeat whatever depth works.", "Wind fast with the rod tip low. Salmon, tailor, trevally and bonito all chase a fast lure.", "Every few metres give it a sharp rip to make it flash, then keep winding.", "When a fish hits, keep winding until the rod loads up. Don't strike like you would with bait."],
     mistakes: "Winding too slowly, standing at one spot all morning instead of walking the beach, and not checking the leader for nicks after a tailor.", kids: true },
   { id: "plastic", name: "Soft plastic (paddle-tail or grub)", ic: "🪱", short: "A soft rubber fish or grub on a jighead that you hop along the bottom.", fish: ["dusky", "flounder", "bream", "trevally", "bluespot"], spots: ["curalo", "kiah", "snugcove"], when: ["dawn", "day", "dusk"], rig: "plastic",
     sizes: "2–3 inch for bream and flounder, 3–4 inch paddle-tails for flathead. Jighead 1/16–1/8 oz in the shallows, 1/4 oz in current or the deeper channels.",
@@ -2522,7 +2549,7 @@ function tideChart(ymd) {
   if (ev.sunrise) g += `<rect x="${padL}" y="${top - 14}" width="${X(ev.sunrise) - padL}" height="${bot - top + 14}" fill="var(--night)"/>`;
   if (ev.sunset) g += `<rect x="${X(ev.sunset)}" y="${top - 14}" width="${W - padR - X(ev.sunset)}" height="${bot - top + 14}" fill="var(--night)"/>`;
   // best bite windows
-  for (const w of windows(ymd)) g += `<rect x="${X(w.start)}" y="${top - 4}" width="${Math.max(2, X(w.end) - X(w.start))}" height="${bot - top + 4}" fill="var(--coral)" opacity=".10"/><text x="${(X(w.start) + X(w.end)) / 2}" y="${bot - 4}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--coral)">best</text>`;
+  { let lastX = -99; for (const w of windows(ymd)) { const cx = (X(w.start) + X(w.end)) / 2; g += `<rect x="${X(w.start)}" y="${top - 4}" width="${Math.max(2, X(w.end) - X(w.start))}" height="${bot - top + 4}" fill="var(--coral)" opacity=".10"/>`; if (cx - lastX > 26) { g += `<text x="${cx}" y="${bot - 4}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--coral)">best</text>`; lastX = cx; } } }
   // sunrise / sunset
   for (const [t, up] of [[ev.sunrise, 1], [ev.sunset, 0]]) if (t) g += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 4}" y2="${bot}" stroke="#ffb347" stroke-width="1" stroke-dasharray="2 3"/><text x="${clamp(X(t) + (up ? 3 : -3), padL + 2, W - padR - 2)}" y="${top + 8}" text-anchor="${up ? "start" : "end"}" font-size="9" fill="#ffb347">${up ? "↑" : "↓"}${esc(fmtT(t))}</text>`;
   // solunar bands
@@ -2827,7 +2854,9 @@ function confidence(ymd) {
   const why = ["official tide tables", "sun and moon"];
   why.push(live ? (diff > 3 ? "weather forecast (less certain this far out)" : "live wind, swell and water temperature") : w && w.src === "manual" ? "the conditions you set" : "no weather yet");
   if (L.on) why.push(`tuned to your ${L.n} catches`);
-  return { lvl, why };
+  const sh = ["tides", live ? (diff > 3 ? "the forecast" : "live weather") : w && w.src === "manual" ? "your conditions" : null, L.on ? `your ${L.n} catches` : null].filter(Boolean);
+  const short = sh.length > 1 ? sh.slice(0, -1).join(", ") + " and " + sh[sh.length - 1] : sh[0];
+  return { lvl, why, short };
 }
 
 // ----- spot × time heatmap -----
@@ -2895,7 +2924,9 @@ const wxLine = d => { const w = dayWx(d); if (!w) return ""; const p = []; if (w
 // ----- charts -----
 const PAL = ["#ff6b4d", "#19b3a6", "#ffc857", "#6aa8ff", "#c38bff", "#8bd17c", "#ff9fb2", "#b0bec5"];
 function svgBars(vals, labels, o = {}) {
-  const W = 330, H = o.h || 130, pl = 22, pb = 22, pt = 10, n = vals.length, mx = Math.max(1, ...vals), bw = (W - pl - 4) / n;
+  // round the top of the scale up to a tidy even number so the axis reads 0 / 20 / 40, never 21.5
+  const raw = Math.max(1, ...vals), mx = [2, 4, 6, 8, 10, 12, 16, 20, 30, 40, 50, 60, 80, 100, 120, 160, 200, 300, 400, 500].find(x => x >= raw) || Math.ceil(raw / 100) * 100;
+  const W = 330, H = o.h || 130, pl = 22, pb = 22, pt = 10, n = vals.length, bw = (W - pl - 4) / n;
   let g = "";
   if (o.shade) o.shade.forEach(([a, b]) => { g += `<rect x="${(pl + a * bw).toFixed(1)}" y="${pt}" width="${((b - a) * bw).toFixed(1)}" height="${H - pt - pb}" fill="var(--night)"/>`; });
   for (const k of [0, 0.5, 1]) { const y = H - pb - k * (H - pt - pb); g += `<line x1="${pl}" x2="${W - 4}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl - 4}" y="${y + 4}" text-anchor="end" font-size="9" fill="var(--mut)">${Math.round(k * mx * 10) / 10}</text>`; }
@@ -2926,7 +2957,7 @@ function rStats(cs) {
   const keptW = cs.filter(c => c.kept).reduce((a, c) => a + (estW(c.fish, c.len) || 0), 0);
   const hr = new Array(24).fill(0); cs.forEach(c => { hr[hourOf(new Date(c.time))]++; });
   const bestH = hr.indexOf(Math.max(...hr));
-  const tiles = [[cs.length, "fish"], [nsp, "species"], [kept, "kept"], [own && hours ? hours.toFixed(1) + " h" : "–", "fishing"], [own && hours ? (ownCs.length / hours).toFixed(1) : "–", "fish / hour"], [`${fmtT(hm(todayYmd, String(bestH).padStart(2, "0") + ":00")).replace(":00", "")}`, "best hour"], [big ? big.len + " cm" : "–", big ? "biggest " + shortFish(big.fish).toLowerCase() : "biggest"], [keptW ? fmtW(keptW).slice(1) : "–", "kept weight"]];
+  const tiles = [[cs.length, "fish"], [nsp, "species"], [kept, "kept"], [own && hours ? hours.toFixed(1) + " h" : "–", "fishing"], [own && hours ? (ownCs.length / hours).toFixed(1) : "–", "fish / hour"], [`${fmtT(hm(todayYmd, String(bestH).padStart(2, "0") + ":00")).replace(":00", "")}`, "best hour"], [big ? big.len + " cm" : "–", big ? "biggest: " + shortFish(big.fish) : "biggest"], [keptW ? fmtW(keptW).slice(1) : "–", "kept weight"]];
   // days vs prediction
   const days = DAYS.filter(d => d <= TRIP.end && d <= todayYmd), perDay = days.map(d => cs.filter(c => ymdOf(new Date(c.time)) === d).length);
   // hours
@@ -3167,9 +3198,17 @@ function sheetSave() {
   const msg = `${a.famEdit || a.ownEdit ? "Changed" : "Added to"} ${a.d === todayYmd ? "today's" : dayLabel(a.d, { weekday: "long", day: undefined, month: undefined }) + "'s"} plan`;
   state.add = null; renderSheet(); const y = window.scrollY; render(); window.scrollTo(0, y); toast(msg + (canLive ? " · family can see it" : ""));
 }
+// the add sheet behaves like a page: the phone's back gesture (or Escape) closes it instead of leaving the app
+let SHEETPOP = false;
+window.addEventListener("popstate", () => { if (state.add) { SHEETPOP = true; state.add = null; renderSheet(); SHEETPOP = false; } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && state.add) closeAdd(); });
 function renderSheet() {
   const el = $("#sheet"); if (!el) return;
-  const a = state.add; el.hidden = !a; document.body.classList.toggle("sheeton", !!a);
+  const a = state.add, was = !!renderSheet.was;
+  if (a && !was) { try { history.pushState({ sheet: 1 }, ""); } catch (e) {} }
+  if (!a && was && !SHEETPOP && history.state && history.state.sheet) { try { history.back(); } catch (e) {} }
+  renderSheet.was = !!a;
+  el.hidden = !a; document.body.classList.toggle("sheeton", !!a);
   if (!a) { el.innerHTML = ""; return; }
   const head = (title) => `<div class="shhead">${a.step > 1 ? `<button class="btn ghost sm" type="button" data-addback="1">‹ Back</button>` : "<span></span>"}<b>${esc(title)}</b><button class="btn ghost sm" type="button" data-addclose="1" aria-label="Close">✕</button></div><div class="shsteps">${[1, 2, 3, 4].map(i => `<i class="${i <= a.step ? "on" : ""}"></i>`).join("")}</div>`;
   let body = "";
@@ -3304,13 +3343,16 @@ function rReport() {
   if (!r && !call) return "";
   const age = r ? Date.now() - Date.parse(r.updated) : 0;
   const chip = id => { const x = FISHBY[id] || BAITBY[id]; return `<button type="button" class="tag" data-tfish="${id}" data-go="target">${esc(x.name.split(" (")[0])}</button>`; };
+  let stale = false;
   return `<section class="card report">
     <div class="row"><h3 class="sp mh2">${MI.news}Today's fishing report</h3>${r ? `<span class="small mut">${esc(ago(age))}</span>` : ""}</div>
     ${call}
-    ${r ? `<p style="margin:10px 0 0">${esc(r.headline)}</p>
-    ${r.hot.length ? `<div style="margin-top:8px"><span class="small mut">Reported biting nearby: </span>${r.hot.map(chip).join("")}</div>` : ""}
-    ${age > 3 * 864e5 ? `<p class="small" style="color:var(--warn);margin:6px 0 0">The local report is ${esc(ago(age))}. The best bet above is worked out live from today's tides, light and weather.</p>` : ""}
-    <details style="margin-top:6px"><summary class="small" style="color:var(--teal);font-weight:600">Full local report</summary>
+    ${r ? `${(() => { const ds = (r.sources || []).map(s => s.date && Date.parse(s.date + "T12:00:00+11:00")).filter(Boolean), last = ds.length ? Math.max(...ds) : 0, sa = last ? Date.now() - last : 0; return stale = sa > 4 * 864e5, stale ? `<p class="small mut" style="margin:10px 0 0">The newest local fishing report is from ${esc(dayLabel(ymdOf(new Date(last)), { weekday: "long", day: "numeric", month: "long" }))}, so the best bet above is worked out live from today's tides, light and weather.</p>` : ""; })()}
+    ${stale ? "" : `<p style="margin:10px 0 0">${esc(r.headline)}</p>
+    ${r.hot.length ? `<div style="margin-top:8px"><span class="small mut">Reported biting nearby: </span>${r.hot.map(chip).join("")}</div>` : ""}`}
+    ${!stale && age > 3 * 864e5 ? `<p class="small" style="color:var(--warn);margin:6px 0 0">The local report is ${esc(ago(age))}. The best bet above is worked out live from today's tides, light and weather.</p>` : ""}
+    <details style="margin-top:6px"><summary class="small" style="color:var(--teal);font-weight:600">${stale ? "Read the last local report" : "Full local report"}</summary>
+      ${stale ? `<p style="margin:6px 0">${esc(r.headline)}</p>${r.hot.length ? `<div style="margin:0 0 6px"><span class="small mut">Reported biting then: </span>${r.hot.map(chip).join("")}</div>` : ""}` : ""}
       ${r.sections.map(s => `<div class="rp-sec"><b>${esc(s.area)}</b><ul class="tight">${s.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}
       ${r.water ? `<p class="small" style="margin:6px 0"><b>Water:</b> ${esc(r.water)}</p>` : ""}
       <p class="small mut" style="margin:6px 0 0">Summarised in our own words from local reports. Updated every morning. Sources: ${r.sources.map(s => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>${s.date ? " (" + esc(dayLabel(s.date, { weekday: undefined })) + ")" : ""}` : esc(s.name)).join(" · ")}</p>
@@ -3462,9 +3504,11 @@ function upNext(c) {
   for (const d of [todayYmd, addDays(todayYmd, 1)]) { if (d > TRIP.end) break; for (const s of sessions(d)) if (s.end > n && !next) next = s; }
   const top = next && next.picks.find(p => p.score > 0);
   const bait = [todayYmd, addDays(todayYmd, 1)].flatMap(d => baitWindows(d)).find(w => !w.none && w.end > n && w.score >= 45 && inTrip(w.ymd, w.start));
+  const wn = condAt(n), pt = wn && wn.presTrend, ptxt = pt == null ? "" : pt <= -4 ? `Air pressure is dropping fast (${pt.toFixed(1)} hPa in 3 hours): a front is coming, so bites can switch off. Watch the weather.` : pt <= -1 ? `Air pressure is falling slowly (${pt.toFixed(1)} hPa in 3 hours): fish often feed hard before a change.` : pt >= 2.5 ? `Air pressure is rising fast (+${pt.toFixed(1)} hPa in 3 hours) after a change: bites can be slow for a while.` : "";
   return `<section class="card bestbet"><div class="row">${tideClock()}<div class="sp"><div class="mut small">Right now</div><b style="font-size:18px">${td ? `Tide ${td.rising ? "rising" : "falling"}, <span style="white-space:nowrap">${td.h.toFixed(1)} m</span>` : "No tide data"}</b><div class="small mut">${nx ? `Next ${nx.type === "H" ? "high" : "low"} ${fmtT(nx.t)}` : ""}</div></div><div style="text-align:right"><b class="fn" style="font-size:34px">${b}</b><div class="mut small">bite now</div></div></div>
-    ${next && top ? `<div class="pick"><div class="mut small">Up next · ${next.start > n ? esc(inText(next.start - n)) : "on now"}</div><div class="nm">${esc(next.label)} at ${esc(top.sp.name)}</div><div class="small">${fmtT(next.start)}–${fmtT(next.end)} · ${esc(top.play.title)}</div><div class="small mut">Bring: ${esc(ROD[top.play.rod])}, ${esc(RIGBY[top.play.rig].name.toLowerCase())}, ${esc(top.play.bait.split(",")[0].toLowerCase())}</div><div class="row" style="margin-top:8px"><a class="btn sm" href="${mapsUrl(top.sp.maps)}" target="_blank" rel="noopener">Directions</a>${state.shared ? "" : `<button class="btn ghost sm" type="button" data-act="quickcatch">Log a catch</button>`}</div></div>` : ""}
+    ${next && top ? `<div class="pick"><div class="mut small">Up next, ${next.start > n ? esc(inText(next.start - n)) : "on now"}</div><div class="nm">${esc(next.label)} at ${esc(top.sp.name)}</div><div class="small">${fmtT(next.start)}–${fmtT(next.end)} · ${esc(top.play.title)}</div><div class="small mut">Bring: ${esc(ROD[top.play.rod])}, ${esc(RIGBY[top.play.rig].name.toLowerCase())}, ${esc(top.play.bait.split(",")[0].toLowerCase())}</div><div class="row" style="margin-top:8px"><a class="btn sm" href="${mapsUrl(top.sp.maps)}" target="_blank" rel="noopener">Directions</a>${state.shared ? "" : `<button class="btn ghost sm" type="button" data-act="quickcatch">Log a catch</button>`}</div></div>` : ""}
     ${bait ? `<p class="small" style="margin:10px 0 0"><b>Bait:</b> ${esc(bait.b.name)} ${fmtT(bait.start)}–${fmtT(bait.end)} (${esc(baitWord(bait.score).toLowerCase())})</p>` : ""}
+    ${ptxt ? `<p class="small" style="margin:8px 0 0">${esc(ptxt)}</p>` : ""}
   </section>`;
 }
 function rToday() {
@@ -3477,7 +3521,10 @@ function rToday() {
   const approx = c.ext.some(e => e.approx);
   const isToday = ymd === todayYmd;
   let nowHtml = "";
-  if (isToday) nowHtml = upNext(c) + askCard(false);
+  if (isToday) nowHtml = upNext(c);
+  // on today, things that have already finished shrink to one quiet line so the page starts with what's next
+  const nowT = Date.now(), winsOn = isToday ? wins.filter(w => +w.end > nowT) : wins, winsDone = isToday ? wins.filter(w => +w.end <= nowT) : [];
+  const sessOn = isToday ? sess.filter(s => +s.end > nowT) : sess, sessDone = isToday ? sess.filter(s => +s.end <= nowT) : [];
   if (false) {
     const n = new Date(), td = tideAt(n), b = Math.max(...KINDS.map(k => bite(n, k, c)));
     const nx = TIDES.find(x => x.t > n && !x.est);
@@ -3493,7 +3540,7 @@ function rToday() {
         <h2>${WORD[st]} fishing day</h2>
         ${fishes(st)}
         <div class="small">${(bw => bw ? `${isToday ? "Best still to come" : "Best"}: <b>${fmtT(bw.start)}–${fmtT(bw.end)}</b> (${esc(bw.why.join(", "))})` : isToday && wins.length ? "Today's best bite times are over." : "")(bestWin(ymd))}</div>
-        ${(cf => cf ? `<div class="small mut" style="margin-top:4px">Confidence: <b style="color:var(--ink)">${cf.lvl}</b> · ${esc(cf.why.join(", "))}</div>` : "")(confidence(ymd))}
+        ${(cf => cf ? `<div class="small mut" style="margin-top:4px"><b style="color:var(--ink)">${cf.lvl} confidence</b>, from ${esc(cf.short)}</div>` : "")(confidence(ymd))}
       </div>
     </div>
     ${notes.map(n => `<p class="small" style="margin:10px 0 0;color:var(--sand);font-weight:600">${esc(n)}</p>`).join("")}
@@ -3508,9 +3555,11 @@ function rToday() {
   </section>
   <section class="card">
     <h3 style="margin-bottom:8px">Best times ${isToday ? "today" : "this day"}</h3>
-    ${wins.length ? wins.map(w => `<div class="win"><div class="t">${fmtT(w.start)}–${fmtT(w.end)}</div><div class="sp small">${esc(w.why.join(" · "))}<div class="bar" style="margin-top:5px"><i style="width:${w.peak}%"></i></div></div></div>`).join("") : `<p class="mut">You're travelling for most of this day.</p>`}
+    ${winsOn.length ? winsOn.map(w => `<div class="win"><div class="t">${fmtT(w.start)}–${fmtT(w.end)}</div><div class="sp small">${esc(w.why.join(", "))}<div class="bar" style="margin-top:5px"><i style="width:${w.peak}%"></i></div></div></div>`).join("") : isToday && wins.length ? `<p class="mut" style="margin:0">Today's best bite times are over.${(n => n ? ` Next: <b style="color:var(--ink)">${relDay(n.ymd, n.w.start)}, ${fmtT(n.w.start)}–${fmtT(n.w.end)}</b>.` : "")((() => { const d2 = addDays(todayYmd, 1); if (d2 > TRIP.end) return null; const w2 = windows(d2)[0]; return w2 ? { ymd: d2, w: w2 } : null; })())}</p>` : `<p class="mut">You're travelling for most of this day.</p>`}
+    ${winsDone.length ? `<p class="small mut" style="margin:8px 0 0">Earlier today: ${winsDone.map(w => `${fmtT(w.start)}–${fmtT(w.end)}`).join(", ")}</p>` : ""}
   </section>
-  ${sess.map(rSession).join("")}
+  ${sessOn.map(rSession).join("")}
+  ${sessDone.length ? `<p class="small mut donel">Done for today: ${sessDone.map(s => { const tp = s.picks.find(p => p.score > 0); return `${esc(s.label.toLowerCase())}${tp ? ` at ${esc(SHORT[tp.sp.id] || tp.sp.name)}` : ""} (${fmtT(s.start)}–${fmtT(s.end)})`; }).join(", ")}.</p>` : ""}
   ${isToday ? rReport() : ""}
   <h3 class="sechead foldhead">More for ${isToday ? "today" : esc(dayLabel(ymd, { weekday: "long" }))}</h3>
   ${ymd <= TRIP.end ? fold("Every spot, next 48 hours", "Heat map of where the bite is best", heatCard(ymd)) : ""}
@@ -3541,7 +3590,7 @@ function rSession(s) {
       <p style="margin:8px 0 0;font-weight:700">${esc(pl.title)}</p>
       <dl class="kv">
         <dt>Target</dt><dd>${pl.fish.map(f => `<a href="#guide" data-fish="${f}">${esc(FISHBY[f].name)}</a>`).join(", ")}</dd>
-        <dt>Chance</dt><dd>${pl.fish.map(f => `${esc(FISHBY[f].name.replace(/ \(.*\)/, ""))} <b class="pc">${pct(sessChance(f, top.sp, s))}</b>`).join(" · ")}</dd>
+        <dt>Chance</dt><dd>${pl.fish.map(f => `<span class="nw">${esc(FISHBY[f].name.replace(/ \(.*\)/, ""))} <b class="pc">${pct(sessChance(f, top.sp, s))}</b></span>`).join(", ")}</dd>
         <dt>Rod</dt><dd>${esc(ROD[pl.rod])}</dd>
         <dt>Rig</dt><dd><a href="#guide" data-rig="${pl.rig}">${esc(rig.name)}</a></dd>
         <dt>Bait</dt><dd>${esc(pl.bait)}</dd>
@@ -3639,7 +3688,7 @@ function rPlan() {
         <div class="small mut">${ext.map(e => `${e.type === "H" ? "High" : "Low"} ${fmtT(e.t)}`).join(" · ")} · Sunset ${fmtT(ev.sunset)}</div>
         ${timeline(d, items)}
         ${!ro && d >= todayYmd && items.some(i => i.sug) ? `<button class="btn ghost sm" type="button" data-addall="${d}" style="margin-top:6px">Add all suggested sessions</button>` : ""}
-        ${items.map(i => `<div class="item ${i.sug ? "sug" : ""}"><span class="dot ${i.type}"></span><div class="tm">${fmtT(i.start)}${i.end > i.start ? `<br><span class="mut small">to ${fmtT(i.end)}</span>` : ""}</div><div class="sp"><div class="ititle">${ico("t_" + (TICON[i.type] ? i.type : "other"), 20)}<span>${esc(i.title)}</span>${i.spot && !i.title.includes(spotName(i.spot)) ? ` · ${esc(spotName(i.spot))}` : ""}${i.place ? ` · <span class="mut">${esc(i.place)}</span>` : ""}</div><div class="kind">${i.sug ? "Suggested" : (KIND[i.type] || "Other") + (i.fam ? ` · added by ${esc(i.by || "family")}` : "")}</div>${i.clash && i.clash.length ? `<div class="clash">Clashes with ${esc(i.clash.join(", "))}</div>` : ""}</div>${i.fam ? `<span class="row" style="gap:4px;flex:none"><button class="btn ghost sm" type="button" data-famedit="${i.id}" aria-label="Change ${esc(i.title)}">✎</button><button class="btn ghost sm" type="button" data-famdel="${i.id}" aria-label="Delete ${esc(i.title)}">✕</button></span>` : ro ? "" : i.key ? `<button class="btn sm ${i.sug ? "" : "ghost"}" type="button" data-plantoggle="${d}|${i.key}">${i.sug ? "Add" : "Remove"}</button>` : `<span class="row" style="gap:4px;flex:none"><button class="btn ghost sm" type="button" data-editblock="${d}|${i.id}" aria-label="Change ${esc(i.title)}">✎</button><button class="btn ghost sm" type="button" data-delblock="${d}|${i.id}" aria-label="Delete ${esc(i.title)}">✕</button></span>`}</div>${!ro && state.editBlock === d + "|" + i.id ? editBlockForm(d, i.id) : ""}`).join("") || `<p class="mut small">Nothing planned.</p>`}
+        ${items.map(i => `<div class="item ${i.sug ? "sug" : ""}"><span class="dot ${i.type}"></span><div class="tm">${fmtT(i.start)}${i.end > i.start ? `<br><span class="mut small">to ${fmtT(i.end)}</span>` : ""}</div><div class="sp"><div class="ititle">${ico("t_" + (TICON[i.type] ? i.type : "other"), 20)}<span>${esc(i.title)}</span></div>${(i.spot && !i.title.includes(spotName(i.spot))) || i.place ? `<div class="iwhere">${[i.spot && !i.title.includes(spotName(i.spot)) ? esc(spotName(i.spot)) : "", i.place ? esc(i.place) : ""].filter(Boolean).join(", ")}</div>` : ""}<div class="kind">${i.sug ? "Suggested" : (KIND[i.type] || "Other") + (i.fam ? `, added by ${esc(i.by || "family")}` : "")}</div>${i.clash && i.clash.length ? `<div class="clash">Clashes with ${esc(i.clash.join(", "))}</div>` : ""}</div>${i.fam ? `<span class="row" style="gap:4px;flex:none"><button class="btn ghost sm" type="button" data-famedit="${i.id}" aria-label="Change ${esc(i.title)}">✎</button><button class="btn ghost sm" type="button" data-famdel="${i.id}" aria-label="Delete ${esc(i.title)}">✕</button></span>` : ro ? "" : i.key ? `<button class="btn sm ${i.sug ? "" : "ghost"}" type="button" data-plantoggle="${d}|${i.key}">${i.sug ? "Add" : "Remove"}</button>` : `<span class="row" style="gap:4px;flex:none"><button class="btn ghost sm" type="button" data-editblock="${d}|${i.id}" aria-label="Change ${esc(i.title)}">✎</button><button class="btn ghost sm" type="button" data-delblock="${d}|${i.id}" aria-label="Delete ${esc(i.title)}">✕</button></span>`}</div>${!ro && state.editBlock === d + "|" + i.id ? editBlockForm(d, i.id) : ""}`).join("") || `<p class="mut small">Nothing planned.</p>`}
         ${wxLine(d)}
         ${ro ? "" : `<details class="dayadd"><summary>＋ Add to this day</summary>${d < todayYmd ? "" : `<div class="qadd">${QUICK.map(q => `<button type="button" data-quick="${d}|${q.join("|")}">+ ${esc(q[1])}</button>`).join("")}</div>`}<details style="margin-top:8px"><summary class="small" style="color:var(--teal);font-weight:600">Something else</summary>
           <form data-addblock="${d}" style="margin-top:6px">
@@ -3729,12 +3778,18 @@ function rSimplePlan() {
   main.innerHTML = `<div class="simp"><h2 style="margin-bottom:10px">${who ? esc(who) + "'s trip" : "The trip"}</h2><button class="btn coral addbig" type="button" data-addopen="1">＋ Add to the plan</button>` + (state.shared ? "" : liveCard()) +
     days.filter(d => d >= todayYmd || todayYmd > TRIP.end).map(d => `<section class="card ${d === todayYmd ? "pday today" : ""}"><h3 class="mh">${MI.cal}${d === todayYmd ? "Today · " : ""}${esc(dayLabel(d, { weekday: "long", day: "numeric", month: "long" }))}</h3>${wxLine(d)}${simplePlanList(d)}<button class="btn ghost sm" type="button" data-addopen="1" data-addday="${d}" style="margin-top:8px">＋ Add to this day</button></section>`).join("") + ideasCard(true) + `</div>`;
 }
+// identical quick catches (same fish, place and half hour, no length or photo) show as one "×10" row
+function simpleRuns(cs) {
+  const out = [], by = {};
+  for (const c of cs) { const quick = !c.len && !c.photo, k = c.fish + "|" + c.spot + "|" + Math.round(c.time / (30 * MIN)); if (quick && by[k]) { by[k].push(c); continue; } const r = [c]; out.push(r); if (quick) by[k] = r; }
+  return out;
+}
 function rSimpleLog() {
   const cs = catchesOf().slice().sort((a, b) => b.time - a.time), who = state.shared ? state.shared.n : state.name;
   const big = cs.filter(c => c.len).sort((a, b) => b.len - a.len)[0];
   main.innerHTML = `<div class="simp"><h2 style="margin-bottom:10px">${who ? esc(who) + "'s catches" : "Catches"}</h2>
     <section class="card"><div class="line"><span>Fish caught</span><b>${cs.length}</b></div>${big ? `<div class="line"><span>Biggest</span><b>${esc(FISHBY[big.fish] ? FISHBY[big.fish].name : "Fish")}, ${big.len} cm</b></div>` : ""}</section>
-    <section class="card">${cs.length ? cs.map(c => { const f = FISHBY[c.fish]; return `<div class="catch"><div class="noimg" data-ph="${c.photo ? c.id : ""}">${f ? fishSvg(f, 56) : ""}</div><div class="sp"><b>${esc(f ? f.name : "Fish")}</b>${c.len ? `, ${c.len} cm` : ""}<div class="mut">${esc(new Date(c.time).toLocaleString("en-AU", { timeZone: TZ, weekday: "long", hour: "numeric", minute: "2-digit" }))}${SPOTBY[c.spot] ? " · " + esc(SPOTBY[c.spot].name) : ""}</div></div></div>`; }).join("") : `<p class="empty">No fish yet. Check back soon!</p>`}</section></div>`;
+    <section class="card">${cs.length ? simpleRuns(cs).map(r => { const c = r[0], f = FISHBY[c.fish]; return `<div class="catch"><div class="noimg" data-ph="${c.photo ? c.id : ""}">${f ? fishSvg(f, 56) : ""}</div><div class="sp"><b>${esc(f ? f.name : "Fish")}</b>${r.length > 1 ? ` <span class="mcount">×${r.length}</span>` : c.len ? `, ${c.len} cm` : ""}<div class="mut">${esc(new Date(c.time).toLocaleString("en-AU", { timeZone: TZ, weekday: "long", hour: "numeric", minute: "2-digit" }))}${SPOTBY[c.spot] ? ", " + esc(SHORT[c.spot] || SPOTBY[c.spot].name) : ""}</div></div></div>`; }).join("") : `<p class="empty">No fish yet. Check back soon!</p>`}</section></div>`;
   main.querySelectorAll("[data-ph]").forEach(async el => { const id = el.dataset.ph; if (!id) return; const v = await PH.get(id); if (v) el.outerHTML = `<img src="${v}" alt="Catch photo">`; });
 }
 
@@ -3873,7 +3928,7 @@ function chanceHtml(fid, r, big) {
   return `<div class="chance"><div class="when"><b>${esc(relDay(r.d, r.start).replace(/^(\w+day) (\d+) (\w+)$/, "$1 $2"))}</b><span class="small">${fmtT(r.start)}–${fmtT(r.end)}</span></div><div class="sp"><b>${esc(r.sp.name)}</b> <span class="safe ${saf.lvl}">${esc(saf.txt)}</span> <b class="pc">${pct(r.chance)}</b><div class="small mut">${esc(tideLine(r))}</div><div class="why">${whyOf(r).map(x => `<span>${esc(x)}</span>`).join("")}</div><div class="small" style="margin-top:4px">${esc(RIGBY[m.rig].name)}: ${esc(m.bait)}</div><div style="margin-top:6px">${add}</div></div></div>`;
 }
 function pickerHtml(fid) {
-  return `<div class="fishpick scroll" role="group" aria-label="Choose a fish">${FISH.filter(x => FISHPREF[x.id]).map(x => { const fp = fishPlan(x.id); return `<button type="button" data-tfish="${x.id}" aria-pressed="${x.id === fid}">${fishSvg(x, 64)}${esc(x.name.replace(/ \(.*\)/, ""))}<span class="pc">${fp[0] ? pct(fp[0].chance) : "–"}</span></button>`; }).join("")}</div>
+  return `<div class="fishpick scroll" role="group" aria-label="Choose a fish">${FISH.filter(x => FISHPREF[x.id]).map(x => { const fp = fishPlan(x.id); return `<button type="button" data-tfish="${x.id}" aria-pressed="${x.id === fid}">${fishSvg(x, 64)}${esc(x.name.replace(/ \(.*\)/, ""))}<span class="pc">${fp[0] ? pct(fp[0].chance) : "–"}</span></button>`; }).join("")}</div><div class="small mut" style="margin:6px 2px 0">The % on each fish is its best single session left in your trip.</div>
     <div class="mut small" style="margin:10px 0 4px">Bait & prawns</div><div class="fishpick scroll baitpick" role="group" aria-label="Choose a bait">${BAITS.map(x => `<button type="button" data-tfish="${x.id}" aria-pressed="${x.id === fid}">${baitSvg(x, 64)}${esc(x.name.replace(/ \(.*\)/, ""))}</button>`).join("")}</div>`;
 }
 function rTargetBait(b) {
@@ -3914,7 +3969,7 @@ function rTarget() {
   };
   const dayRow = (r, k) => {
     const m = methodFor(fid, r.sp, r.pk.t), why = dayWhy(fid, r, avg), alts = (r.alts || []).filter(a => a.chance >= r.chance * 0.6);
-    return `<details class="card dayrank"><summary><span class="rk">${k + 1}</span><span class="sp"><b>${esc(relDay(r.d, r.start).replace(/^(\w+day) (\d+) (\w+)$/, "$1 $2"))}</b> · ${fmtT(r.start)}–${fmtT(r.end)}<span class="small mut"> · ${esc(r.sp.name)}</span><span class="bar" style="margin-top:6px"><i style="width:${Math.round(r.chance * 100 / Math.max(0.01, days[0] ? Math.max(...days.map(x => x.chance)) : 1))}%"></i></span></span><b class="pc">${pct(r.chance)}</b></summary>
+    return `<details class="card dayrank"><summary><span class="rk">${k + 1}</span><span class="sp"><b>${esc(relDay(r.d, r.start).replace(/^(\w+day) (\d+) (\w+)$/, "$1 $2"))}</b><span class="drw">${fmtT(r.start)}–${fmtT(r.end)}, <span class="mut">${esc(SHORT[r.sp.id] || r.sp.name)}</span></span><span class="bar" style="margin-top:6px"><i style="width:${Math.round(r.chance * 100 / Math.max(0.01, days[0] ? Math.max(...days.map(x => x.chance)) : 1))}%"></i></span></span><b class="pc">${pct(r.chance)}</b></summary>
       <div class="dr-body"><p class="small" style="margin:6px 0"><b>Why it's ${k === 0 ? "the best day" : "good"}:</b></p><ul class="tight">${why.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
         <dl class="kv"><dt>Rig</dt><dd><a href="#guide" data-rig="${m.rig}">${esc(RIGBY[m.rig].name)}</a></dd><dt>Bait</dt><dd>${esc(m.bait)}</dd></dl>
         ${m.tip ? `<p class="small" style="margin:0 0 6px">${esc(m.tip)}</p>` : ""}
@@ -3923,7 +3978,7 @@ function rTarget() {
   };
   main.innerHTML = `<h2 style="margin-bottom:4px">Target a fish</h2><p class="mut" style="margin-top:0">Pick a fish. Today's best chance is at the top, then every other day of your trip from best to worst. Tap a day to see why.</p>
     ${pickerHtml(fid)}
-    <section class="card fishhead" style="margin-top:12px"><div class="fishcard">${fishSvg(f, 100)}<div><h2 style="font-size:28px">${esc(f.name)}</h2><div class="lim small">${esc(lim)}</div><div class="small mut">Fun ${"●".repeat(f.fun)}${"○".repeat(5 - f.fun)} · Eating ${"●".repeat(f.eat)}${"○".repeat(5 - f.eat)}</div></div></div>
+    <section class="card fishhead" style="margin-top:12px"><div class="fishcard">${fishSvg(f, 100)}<div><h2 style="font-size:28px">${esc(f.name)}</h2><div class="lim small">${esc(lim)}</div><div class="small mut rates"><span class="nw">Fight <i aria-label="${f.fun} out of 5">${"●".repeat(f.fun)}${"○".repeat(5 - f.fun)}</i></span><span class="nw">Eating <i aria-label="${f.eat} out of 5">${"●".repeat(f.eat)}${"○".repeat(5 - f.eat)}</i></span></div></div></div>
       ${days.length ? `<div class="row" style="margin-top:8px"><span class="small sp">Fish your top 3 days and your chance of at least one is about</span><b class="fn" style="font-size:30px;color:var(--ink)">${pct(tripOdds(days.slice().sort((a, b) => b.chance - a.chance), 3))}</b></div>` : ""}</section>
     ${today ? todayCard(today) : days.length ? (inTripNow ? `<section class="card"><p class="small" style="margin:0">No good window left today for ${esc(f.name.toLowerCase())}${spots.length ? "" : " at the Eden spots"}.</p></section>` + todayCard(rest[0]) : todayCard(rest[0])) : `<section class="card"><p class="mut">No good windows left in your trip for this fish${spots.length ? " (conditions look too rough at its spots)" : ""}. Try Merimbula or another fish.</p></section>`}
     ${rest.length > (today ? 0 : 1) ? `<h3 class="sechead">Best days ${today ? "after today" : "coming up"}, ranked</h3>${(today ? rest : rest.slice(1)).map((r, k) => dayRow(r, k)).join("")}` : ""}
@@ -4114,7 +4169,7 @@ function rSpots() {
     </section>` +
     list.map(s => {
       const saf = safety(s, w), sc = bite(t, s.type, c);
-      return `<details class="card spot" id="s-${s.id}"><summary><span class="ic">${TYPEICON[s.type]}</span><span class="sp"><span class="nm">${esc(s.name)}</span><br><span class="mut small">${TYPENAME[s.type]} · ${esc(s.time)}</span></span><span class="safe ${saf.lvl}">${esc(saf.txt)}</span></summary>
+      return `<details class="card spot" id="s-${s.id}"><summary><span class="ic">${TYPEICON[s.type]}</span><span class="sp"><span class="nm">${esc(s.name)}</span><span class="smeta"><span class="safe ${saf.lvl}">${esc(saf.txt)}</span><span class="mut small">${TYPENAME[s.type]}</span></span><span class="mut small sdist">${esc(s.time)}</span></span></summary>
         <p style="margin:0 0 6px">${esc(s.about)}</p>
         <p style="margin:0 0 6px"><b>Best time:</b> ${esc(s.best)}</p>
         <p style="margin:0 0 6px"><b>How to fish it:</b> ${esc(s.how)}</p>
@@ -4158,8 +4213,8 @@ function catchRow(c, ro, inGroup) {
   const where = SPOTBY[c.spot] ? (SHORT[c.spot] || SPOTBY[c.spot].name) : c.spot === "merimbula" ? "Merimbula" : "Elsewhere";
   const more = condChips(c) + (c.bait ? `<div class="small">Bait: ${esc(c.bait)}</div>` : "") + (c.notes ? `<div class="small mut">${esc(c.notes)}</div>` : "");
   return `<div class="catch c2">${inGroup ? "" : `<div class="noimg" data-ph="${c.photo ? c.id : ""}">${f ? fishSvg(f, 56) : ""}</div>`}<div class="sp">
-    <div class="cr1"><b>${esc(f ? (inGroup ? (c.len ? c.len + " cm" : shortFish(c.fish)) : f.name) : "Other fish")}</b>${!inGroup && c.len ? `<span class="cl">${c.len} cm${w ? ` · ${fmtW(w)}` : ""}</span>` : inGroup && w ? `<span class="cl">${fmtW(w)}</span>` : ""}<span class="kb ${c.kept ? "kept" : ""}">${c.kept ? "Kept" : "Released"}</span></div>
-    <div class="small mut">${esc(when)}, ${esc(where)}</div>
+    <div class="cr1"><b>${esc(f ? (inGroup ? (c.len ? c.len + " cm" : shortFish(c.fish)) : f.name) : "Other fish")}</b>${!inGroup && c.len ? `<span class="cl">${c.len} cm${w ? `, ${fmtW(w)}` : ""}</span>` : inGroup && w ? `<span class="cl">${fmtW(w)}</span>` : ""}</div>
+    <div class="cmeta"><span class="small mut">${esc(when)}, ${esc(where)}</span><span class="kb ${c.kept ? "kept" : ""}">${c.kept ? "Kept" : "Released"}</span></div>
     ${lg && !lg.ok && c.kept ? `<div class="small notok">${esc(lg.msg)}</div>` : ""}
     ${more ? `<details class="cmore"><summary>Conditions${c.notes || c.bait ? " and notes" : ""}</summary>${more}</details>` : ""}
   </div>${ro ? "" : `<details class="kebab"><summary aria-label="Options for this catch">⋯</summary><div class="kmenu"><button type="button" data-sharecatch="${c.id}">Share card</button><button type="button" data-editcatch="${c.id}">Edit</button><button type="button" data-delcatch="${c.id}" class="danger">Delete</button></div></details>`}</div>`;
@@ -4175,7 +4230,7 @@ function catchList(cs, ro) {
     for (const r of runs) {
       if (r.cs.length === 1) { out.push(catchRow(r.cs[0], ro)); continue; }
       const c = r.cs[0], f = FISHBY[c.fish];
-      out.push(`<details class="cgroup"><summary class="catch c2"><div class="noimg">${f ? fishSvg(f, 56) : ""}</div><div class="sp"><div class="cr1"><b>${esc(f ? f.name : "Other fish")}</b><span class="cl">×${r.cs.length}</span><span class="kb ${c.kept ? "kept" : ""}">${c.kept ? "Kept" : "Released"}</span></div><div class="small mut">${esc(fmtT(new Date(c.time)))}, ${esc(SPOTBY[c.spot] ? (SHORT[c.spot] || SPOTBY[c.spot].name) : "Elsewhere")}</div></div></summary><div class="gbody">${r.cs.map(x => catchRow(x, ro, true)).join("")}</div></details>`);
+      out.push(`<details class="cgroup"><summary class="catch c2"><div class="noimg">${f ? fishSvg(f, 56) : ""}</div><div class="sp"><div class="cr1"><b>${esc(f ? f.name : "Other fish")}</b><span class="cl">×${r.cs.length}</span></div><div class="cmeta"><span class="small mut">${esc(fmtT(new Date(c.time)))}, ${esc(SPOTBY[c.spot] ? (SHORT[c.spot] || SPOTBY[c.spot].name) : "Elsewhere")}</span><span class="kb ${c.kept ? "kept" : ""}">${c.kept ? "All kept" : "Released"}</span></div></div></summary><div class="gbody">${r.cs.map(x => catchRow(x, ro, true)).join("")}</div></details>`);
     }
   }
   return out.join("");
@@ -4211,7 +4266,7 @@ function rLog() {
   </form>` : ""}
   <section class="card"><div class="stats"><div><b>${cs.length}</b>caught</div><div><b>${kept}</b>kept</div><div><b>${species}</b>species</div></div>
     ${cs.some(c => c.kept && estW(c.fish, c.len)) ? `<p class="small" style="margin:10px 0 0">Kept so far weighs about <b>${fmtW(cs.filter(c => c.kept).reduce((a, c) => a + (estW(c.fish, c.len) || 0), 0)).slice(1)}</b> (from lengths you entered).</p>` : ""}
-    ${bestSpot ? `<p class="small" style="margin:10px 0 0">Best spot: <b>${esc(SPOTBY[bestSpot[0]] ? SPOTBY[bestSpot[0]].name : bestSpot[0])}</b> (${bestSpot[1]})${bestBait ? ` · Best bait: <b>${esc(bestBait[0])}</b> (${bestBait[1]})` : ""}</p>` : ""}
+    ${bestSpot ? `<p class="small" style="margin:10px 0 0">Best spot: <b>${esc(SPOTBY[bestSpot[0]] ? SPOTBY[bestSpot[0]].name : bestSpot[0])}</b> (${bestSpot[1]})${bestBait && bestBait[1] >= 3 ? `. Best bait: <b>${esc(bestBait[0])}</b> (${bestBait[1]})` : ""}</p>` : ""}
   </section>
   ${Object.keys(todayKept).length ? `<section class="card"><h3>Kept today vs bag limit</h3>${Object.entries(todayKept).map(([k, n]) => { const f = FISHBY[k] || FISH.find(x => x.group === k); const bag = f ? f.bag : 20; return `<div class="bagrow"><span>${esc(f && !FISHBY[k] ? k[0].toUpperCase() + k.slice(1) + " (combined)" : f ? f.name : k)}</span><b class="${n >= bag ? "notok" : "ok"}">${n} of ${bag}</b></div>`; }).join("")}</section>` : ""}
   ${ro ? "" : sizeCard()}
@@ -4262,7 +4317,7 @@ function insights(cs) {
   const tally = (arr) => { const m = {}; arr.forEach(x => { if (x) m[x] = (m[x] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
   const bars = (title, list) => `<div style="margin-top:10px"><div class="small mut">${title}</div>${list.map(([k, n]) => `<div class="row" style="gap:8px;margin:4px 0"><span style="width:84px" class="small">${esc(k[0].toUpperCase() + k.slice(1))}</span><div class="bar sp"><i style="width:${Math.round(n / cs.length * 100)}%"></i></div><b class="small">${n}</b></div>`).join("")}</div>`;
   const tod = tally(conds.map(k => k.tod)), tide = tally(conds.map(k => k.tide)), spots = tally(cs.map(c => SPOTBY[c.spot] ? SPOTBY[c.spot].name : null)), baits = tally(cs.map(c => c.bait ? c.bait.toLowerCase() : null));
-  return `<section class="card"><h3>What's working</h3><p class="small" style="margin:6px 0 0">Most of your fish came <b>${esc({ dawn: "at dawn", day: "during the day", dusk: "at dusk", night: "at night" }[tod[0][0]] || tod[0][0])}</b>${tide[0] ? ` on a <b>${esc(tide[0][0])}</b> tide` : ""}${spots[0] ? ` at <b>${esc(spots[0][0])}</b>` : ""}${baits[0] ? ` on <b>${esc(baits[0][0])}</b>` : ""}.</p>${bars("Time of day", tod)}${tide.length ? bars("Tide", tide) : ""}${bars("Spot", spots.slice(0, 4))}${baits.length ? bars("Bait or lure", baits.slice(0, 4)) : ""}</section>`;
+  return `<section class="card"><h3>What's working</h3><p class="small" style="margin:6px 0 0">Most of your fish came <b>${esc({ dawn: "at dawn", day: "during the day", dusk: "at dusk", night: "at night" }[tod[0][0]] || tod[0][0])}</b>${tide[0] ? ` on a <b>${esc(tide[0][0])}</b> tide` : ""}${spots[0] ? ` at <b>${esc(spots[0][0])}</b>` : ""}${baits[0] && baits[0][1] >= 3 && baits[0][1] >= 0.4 * cs.filter(c => c.bait).length && (baits.length < 2 || baits[0][1] > baits[1][1]) ? ` on <b>${esc(baits[0][0])}</b>` : ""}.</p>${baits.length && cs.filter(c => c.bait).length < cs.length / 2 ? `<p class="small mut" style="margin:4px 0 0">Add the bait when you log fish and the app will work out which bait is best (${cs.filter(c => c.bait).length} of ${cs.length} have one).</p>` : ""}${bars("Time of day", tod)}${tide.length ? bars("Tide", tide) : ""}${bars("Spot", spots.slice(0, 4))}${baits.length ? bars("Bait or lure", baits.slice(0, 4)) : ""}</section>`;
 }
 const MEDAL = on => `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 3h6l3 10h-6zM27 3h-6l-3 10h6z" fill="${on ? "var(--teal)" : "var(--line)"}"/><circle cx="20" cy="25" r="11" fill="${on ? "var(--coral)" : "var(--line)"}"/><path d="M20 18l2 4.2 4.6.6-3.4 3.2.9 4.6-4.1-2.3-4.1 2.3.9-4.6-3.4-3.2 4.6-.6z" fill="${on ? "#fff" : "var(--bg2)"}"/></svg>`;
 function badgeState(cs) {
@@ -4298,16 +4353,22 @@ function compress(file) {
 // ===================== render: guide =====================
 const GSEC = [["fish", "Fish ID"], ["bait", "Bait & prawns"], ["rigs", "Rigs"], ["knots", "Knots"], ["tips", "Catch more"], ["rules", "Rules & licence"], ["safety", "Safety"], ["gear", "Gear list"], ["app", "Install & offline"]];
 function hl(s) { const q = state.gq.trim(); const e = esc(s); if (!q) return e; return e.replace(new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), '<mark class="hl">$1</mark>'); }
+// the guide lists the everyday Eden fish first and the oddities (Port Jackson sharks) last
+function guideOrder() {
+  const ids = FISH.filter(f => FISHPREF[f.id] || f.min != null || f.bag).map(f => f.id).filter(id => id !== "portjackson" && id !== "sweep");
+  const at = ids.indexOf("luderick"); ids.splice(at < 0 ? ids.length : at + 1, 0, "sweep"); ids.push("portjackson");
+  return ids.map(id => FISHBY[id]).filter(Boolean);
+}
 function rGuide() {
   const q = state.gq.trim().toLowerCase(), has = (...xs) => !q || xs.join(" ").toLowerCase().includes(q);
   let body = "";
   const sec = state.gsec;
-  if (sec === "fish") body = FISH.filter(f => has(f.name, f.id_, f.where, f.how, f.note)).map(f => `<details class="card" id="fish-${f.id}" ${state.openFish === f.id ? "open" : ""}><summary class="fishcard">${fishSvg(f, 110)}<div><b class="fn">${hl(f.name)}</b><div class="lim small">${f.min ? `Min ${f.min} cm` : "No size limit"}${f.max ? ` · max ${f.max} cm` : ""} · bag ${f.bag}</div><div class="small mut">Fun ${"●".repeat(f.fun)}${"○".repeat(5 - f.fun)} · Eating ${"●".repeat(f.eat)}${"○".repeat(5 - f.eat)}</div></div></summary>
+  if (sec === "fish") body = guideOrder().filter(f => has(f.name, f.id_, f.where, f.how, f.note)).map(f => `<details class="card" id="fish-${f.id}" ${state.openFish === f.id ? "open" : ""}><summary class="fishcard">${fishSvg(f, 110)}<div><b class="fn">${hl(f.name)}</b><div class="lim small">${f.min ? `Min ${f.min} cm` : "No size limit"}${f.max ? `, max ${f.max} cm` : ""}, bag ${f.bag}</div><div class="small mut rates"><span class="nw">Fight <i aria-label="${f.fun} out of 5">${"●".repeat(f.fun)}${"○".repeat(5 - f.fun)}</i></span><span class="nw">Eating <i aria-label="${f.eat} out of 5">${"●".repeat(f.eat)}${"○".repeat(5 - f.eat)}</i></span></div></div></summary>
       <p style="margin:8px 0 4px"><b>How to tell:</b> ${hl(f.id_)}</p><p style="margin:4px 0"><b>Where:</b> ${hl(f.where)}</p><p style="margin:4px 0"><b>How to catch:</b> ${hl(f.how)}</p><p class="small" style="margin:4px 0">${hl(f.note)}</p>${LW[f.id] && f.min ? `<p class="small mut" style="margin:4px 0">A legal ${f.min} cm one weighs ${fmtW(estW(f.id, f.min))}.</p>` : ""}${CLEANCOOK[f.id] ? `<details class="fix" style="margin:8px 0"><summary>Clean and cook</summary>${cleanCook(f.id)}</details>` : ""}<button class="btn sm" type="button" data-tfish="${f.id}" data-go="target">Best times & spots this trip</button></details>`).join("");
   if (sec === "rigs") body = RIGS.filter(r => has(r.name, r.for, r.steps.join(" "), r.tip)).map(r => `<details class="card" id="rig-${r.id}" ${state.openRig === r.id ? "open" : ""}><summary><b class="fn">${hl(r.name)}</b><div class="small mut">${hl(r.for)} · ${esc(ROD[r.rod])}</div></summary><div class="rigwrap">${rigSvg(r.parts)}<ol class="steps">${r.steps.map(s => `<li>${hl(s)}</li>`).join("")}</ol><p class="small" style="margin:0"><b>Tip:</b> ${hl(r.tip)}</p></div></details>`).join("");
   if (sec === "bait") body = BAITS.filter(b => has(b.name, b.when, b.steps.join(" "), b.rule)).map(b => `<details class="card"><summary class="fishcard">${baitSvg(b, 110)}<div><b class="fn">${hl(b.name)}</b><div class="small mut">${hl(b.when)}</div></div></summary><ol class="steps">${b.steps.map(x => `<li>${hl(x)}</li>`).join("")}</ol><p class="small"><b>Rules:</b> ${hl(b.rule)}</p><button class="btn sm" type="button" data-tfish="${b.id}" data-go="target">Best times this trip</button></details>`).join("");
   if (sec === "knots") body = KNOTS.filter(k => has(k.name, k.use, k.steps.join(" "))).map(k => `<details class="card"><summary><b class="fn">${hl(k.name)}</b><div class="small mut">${hl(k.use)}</div></summary><ol class="steps">${k.steps.map(s => `<li>${hl(s)}</li>`).join("")}</ol><p class="small mut" style="margin:0">Always wet a knot before pulling it tight.</p></details>`).join("");
-  if (sec === "tips") body = TIPS.filter(t => has(t.t, t.b.join(" "))).map(t => `<section class="card"><h3>${hl(t.t)}</h3><ul class="tight">${t.b.map(b => `<li>${hl(b)}</li>`).join("")}</ul></section>`).join("");
+  if (sec === "tips") body = (has(...Object.values(FIXER).flatMap(F => [F.t, ...F.tips.flat()])) ? fixerHtml(null) : "") + TIPS.filter(t => has(t.t, t.b.join(" "))).map(t => `<section class="card"><h3>${hl(t.t)}</h3><ul class="tight">${t.b.map(b => `<li>${hl(b)}</li>`).join("")}</ul></section>`).join("");
   if (sec === "rules") body = `<section class="card"><h3>Fishing licence</h3><ul class="tight"><li>Anyone 18 or over needs a NSW recreational fishing licence; under 18s don't.</li><li>A 3-day licence costs $7 and a 1-month licence is $14. For 9 days the 1-month one is cheapest.</li><li>Buy it on the Service NSW website or app, or by calling 1300 369 365. Carry the receipt or the digital licence.</li><li>It also covers collecting bait like pipis and worms.</li></ul></section>
     <section class="card"><h3>Bag & size limits</h3><table class="lim-t"><thead><tr><th>Fish</th><th>Size</th><th>Bag</th></tr></thead><tbody>${FISH.filter(f => has(f.name)).map(f => `<tr><td>${hl(f.name)}</td><td>${f.min ? f.min + (f.max ? "–" + f.max : "+") + " cm" : "None"}</td><td>${f.bag}${f.group ? "*" : ""}</td></tr>`).join("")}</tbody></table><p class="small mut">* Combined bag with related species. Measure from the tip of the snout to the end of the tail. A fish right on the limit can shrink, so leave a margin.</p></section>
     <section class="card"><h3>Bait collecting rules</h3>${BAIT_RULES.map(([a, b]) => `<p style="margin:6px 0"><b>${esc(a)}:</b> ${esc(b)}</p>`).join("")}<p class="small mut">Limits from the NSW DPIRD saltwater bag and size limits page. Rules can change: the free FishSmart app always has the latest.</p><p class="small"><a href="https://www.dpird.nsw.gov.au/fishing/recreational/fishing-rules-and-regs/saltwater-bag-and-size-limits" target="_blank" rel="noopener">Check the official limits</a></p></section>`;
@@ -4328,6 +4389,7 @@ function go(tab) { if (location.hash !== "#" + tab) location.hash = tab; else { 
 window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (TABS.includes(t)) { state.tab = t; if (t === "plan") state.planScrolled = false; window.scrollTo(0, 0); render(); animateIn(); } });
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target && e.target.closest && e.target.closest("#sheet") && e.target.tagName === "INPUT") { e.preventDefault(); const b = $("#sheet [data-addnext]") || $("#sheet [data-addsave]"); if (b) b.click(); } });
 document.addEventListener("click", async e => {
+  document.querySelectorAll("details.kebab[open]").forEach(k => { if (!k.contains(e.target)) k.open = false; });
   if (state.menu && !e.target.closest("#viewmenu,#viewbtn")) { state.menu = false; $("#viewmenu").hidden = true; $("#viewbtn").setAttribute("aria-expanded", "false"); }
   const hmEl = e.target.closest && e.target.closest("[data-hm]");
   if (hmEl) { const [sp, t] = hmEl.dataset.hm.split("|"); state.hm = state.hm && state.hm.sp === sp && state.hm.t === +t ? null : { sp, t: +t }; const y = window.scrollY; render(); window.scrollTo(0, y); return; }
@@ -5393,7 +5455,8 @@ function spotOdds(sp, win, skip) {
 }
 function catchNow() {
   const win = windowNow(2.5); if (!win) return null;
-  const w = condAt(win.start), travel = { walk: 1, near: .97, drive: .9, far: .72 };
+  // distance is already priced into each chance, so this is only a light nudge towards the closer of two near-equal spots
+  const w = condAt(win.start), travel = { walk: 1, near: .99, drive: .96, far: .88 };
   // Plans A and B go after proper fish: baitfish only count towards the back-up plan
   const rows = SPOTS.filter(s => s.area === "eden").map(sp => Object.assign(spotOdds(sp, win, BAITFISH), { saf: safety(sp, w) }))
     .filter(r => r.ch.length && r.saf.lvl !== "no").map(r => Object.assign(r, { rank: r.any * (travel[r.sp.access] || .85) * (r.saf.lvl === "caution" ? .7 : 1) }))
