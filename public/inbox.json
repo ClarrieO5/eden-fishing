@@ -241,5 +241,25 @@
    "kept": false,
    "notes": "Snug Cove wharf. Added by Claude (time set to 9pm). Edit if you kept any."
   }
+ ],
+ "events": [
+  {
+   "id": "20261220kl1",
+   "kind": "lost",
+   "fish": "kingfish",
+   "spot": "snugcove",
+   "bait": "live",
+   "time": "2026-12-20T21:00:00+11:00",
+   "notes": "On for about 2 minutes, came off near shore"
+  },
+  {
+   "id": "20261220kl2",
+   "kind": "lost",
+   "fish": "kingfish",
+   "spot": "snugcove",
+   "bait": "live",
+   "time": "2026-12-20T21:20:00+11:00",
+   "notes": "Big hit, about 10 seconds"
+  }
  ]
 }

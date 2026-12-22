@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
+<meta name="build" content="d6cd9db7e1c4">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Eden Fishing</title>
@@ -206,7 +207,7 @@ body.simple .tabs svg{width:28px;height:28px}
 
 /* ===== visual refresh ===== */
 body{background:radial-gradient(120% 55% at 50% -12%,color-mix(in srgb,var(--teal) 20%,transparent),transparent 62%),var(--bg);background-attachment:fixed;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
-.top,.days{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top,.days{background:color-mix(in srgb,var(--bg) 80%,transparent);}
 .card{border-radius:20px;background:linear-gradient(180deg,var(--bg2),color-mix(in srgb,var(--bg2) 86%,var(--bg)));border-color:color-mix(in srgb,var(--line) 80%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 28px rgba(0,0,0,.2)}
 body.sun .card{box-shadow:0 1px 2px rgba(7,20,25,.06),0 8px 22px rgba(7,20,25,.07)}
 .bestbet{border:2px solid transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(135deg,var(--coral),var(--teal)) border-box}
@@ -217,7 +218,7 @@ body.sun .card{box-shadow:0 1px 2px rgba(7,20,25,.06),0 8px 22px rgba(7,20,25,.0
 .btn{background:linear-gradient(180deg,var(--teal),color-mix(in srgb,var(--teal) 78%,#000));box-shadow:0 6px 16px color-mix(in srgb,var(--teal) 28%,transparent)}
 .btn.coral{background:linear-gradient(180deg,var(--coral),color-mix(in srgb,var(--coral) 80%,#000));box-shadow:0 6px 16px color-mix(in srgb,var(--coral) 32%,transparent)}
 .btn.ghost{background:transparent;box-shadow:none}
-.tabs{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding-bottom:0;border-radius:22px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.tabs{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding-bottom:0;border-radius:22px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 82%,transparent);box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .tabs a{min-height:60px}
 .tabs a[aria-current=page] svg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--coral) 55%,transparent))}
 .toast{bottom:calc(100px + env(safe-area-inset-bottom))}
@@ -254,7 +255,7 @@ b.pc{display:inline}
 .score{transition:--p 1s cubic-bezier(.2,.8,.2,1)}
 .skywrap{position:relative;margin:-14px -14px 12px;border-radius:20px 20px 0 0;overflow:hidden;height:132px}
 .sky{display:block;width:100%;height:100%}
-.skylabel{position:absolute;left:12px;top:10px;background:rgba(0,0,0,.35);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;backdrop-filter:blur(6px)}
+.skylabel{position:absolute;left:12px;top:10px;background:rgba(0,0,0,.35);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;}
 .wv{transform-box:view-box}
 .wv1{animation:wave 11s linear infinite}
 .wv2{animation:wave 7s linear infinite reverse;opacity:.95}
@@ -483,12 +484,6 @@ details.card>summary::marker{color:var(--coral)}
 /* ---------- AI chat ---------- */
 body{padding-bottom:calc(150px + var(--lift,0px) + env(safe-area-inset-bottom))}
 #totop{bottom:calc(150px + var(--lift,0px) + env(safe-area-inset-bottom))}
-#askbtn{position:fixed;right:14px;bottom:calc(90px + var(--lift,0px) + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:7px;height:50px;padding:0 18px 0 15px;border-radius:25px;border:0;background:linear-gradient(135deg,var(--coral),#ff9d5c);color:#fff;font:700 16px/1 Archivo,system-ui,sans-serif;letter-spacing:.2px;box-shadow:0 10px 24px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.18);cursor:pointer}
-#askbtn:active{transform:scale(.96)}
-#askbtn svg{flex:none}
-body.sheeton #askbtn,body.chaton #askbtn,body.chaton #totop{display:none}
-body.simple #askbtn{height:56px;padding:0 22px 0 18px;font-size:18px;border-radius:28px}
-body.sun #askbtn,body.simple.sun #askbtn{box-shadow:0 8px 20px rgba(60,40,10,.25)}
 .chat{position:fixed;left:0;right:0;top:0;height:100%;z-index:150;background:var(--bg);display:flex;flex-direction:column;color:var(--ink)}
 .chat[hidden]{display:none}
 body.chaton{overflow:hidden}
@@ -542,10 +537,6 @@ body.simple .cchips .chip{font-size:16px;min-height:46px}
 .askcard{display:flex;align-items:center;gap:12px;cursor:pointer}
 .askcard .sp{flex:1;min-width:0}
 .askcard i{font-style:normal;font-size:28px}
-#askbtn.mini{width:54px;padding:0;justify-content:center;gap:0}
-#askbtn.mini span{display:none}
-#askbtn.mini svg{width:24px;height:24px}
-body.simple #askbtn.mini{width:58px}
 
 /* ---------- AI tools ---------- */
 .ctabs{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--bg2);overflow-x:auto;flex:none;scrollbar-width:none}
@@ -650,9 +641,9 @@ a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}
 .score b,.tides b,.astro b,.win .t,.item .tm,.stats b,.tiles b,.odds b,.npc b,.pc,.hours b,.kv dd,.cl,.days button b{font-variant-numeric:tabular-nums}
 
 /* header */
-.top{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.top{background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .brand{font:condensed 780 22px/1 Archivo,system-ui,sans-serif;letter-spacing:-.01em}
-.days{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.days{background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .days button{background:transparent;border-color:var(--line);border-radius:14px}
 .days button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#06231d}
 
@@ -691,7 +682,7 @@ body.simple .mumhi{letter-spacing:0;font-size:17px}
 .sesbar{background:linear-gradient(90deg,color-mix(in srgb,var(--teal) 20%,var(--bg2)),var(--bg2));border:0}
 
 /* docked tab bar */
-.tabs{left:0;right:0;bottom:var(--lift,0px);border-radius:0;border:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding-bottom:env(safe-area-inset-bottom);box-shadow:none}
+.tabs{left:0;right:0;bottom:var(--lift,0px);border-radius:0;border:0;border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom);box-shadow:none}
 .tabs a{min-height:62px;padding:8px 0 8px;font-size:12px;letter-spacing:.01em}
 .tabs a[aria-current=page]{color:var(--teal)}
 .tabs a[aria-current=page]::before{top:6px;width:54px;height:30px;border-radius:15px;background:color-mix(in srgb,var(--teal) 17%,transparent)}
@@ -701,8 +692,6 @@ body.simple:not(.sun) .tabs{background:rgba(16,23,42,.95);border:0;border-top:1p
 body.simple:not(.sun) .tabs a[aria-current=page]{color:var(--coral)}
 body.simple:not(.sun) .tabs a[aria-current=page]::before{background:color-mix(in srgb,var(--coral) 17%,transparent)}
 body.simple.sun .tabs{box-shadow:0 -6px 20px rgba(60,40,10,.08)}
-#askbtn{bottom:calc(76px + var(--lift,0px) + env(safe-area-inset-bottom));right:12px;background:var(--coral);color:#2a0d04;box-shadow:0 10px 24px rgba(0,0,0,.38)}
-body.sun #askbtn{color:#fff}
 #totop{bottom:calc(138px + var(--lift,0px) + env(safe-area-inset-bottom))}
 
 /* toasts drop from the top so they never sit on the tab bar or a button */
@@ -852,12 +841,141 @@ details.gp>summary,details.howto>summary,details.dayadd>summary{min-height:44px}
 .rates i{font-style:normal;letter-spacing:1px;color:var(--sand)}
 #days button:has(.wxi){padding-right:19px}
 
+/* =====================================================================
+   Third pass: one clear answer on Today, fishing mode, alerts, speed
+   ===================================================================== */
+.top,.days,.tabs{background:var(--bg)}
+body.simple:not(.sun) .tabs{background:#10172a}
+.skywrap.still *{animation-play-state:paused!important}
+.hero{align-items:start;margin-top:14px;gap:14px}
+.hero .score{width:74px;height:74px;margin-top:2px}
+.hero .score b{font-size:28px}
+.hero .score small{font-size:11px}
+.hero h2{font-size:30px;line-height:1.02;margin:2px 0 6px;text-wrap:balance}
+.hsub{font-size:16px;line-height:1.4}
+.hsub b{font-weight:700;color:var(--teal)}
+.startbtn{width:100%;margin-top:8px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px}
+.startbtn .ico{margin:0!important}
+.nowwx{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px 12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.nowwx span{display:block;font-size:13px;color:var(--mut)}
+.nowwx b{font:condensed 760 22px/1.15 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nowwx small{font:500 13px/1 Archivo,system-ui,sans-serif;color:var(--mut)}
+.wxw{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:11px 12px;border-radius:14px;background:var(--bg3)}
+.wxw.hot{background:color-mix(in srgb,var(--warn) 17%,var(--bg2))}
+.wxw .ico{flex:none;margin:1px 0 0!important}
+.wxw b{display:block;font-size:15.5px}
+.wxw span{font-size:14px;line-height:1.4;display:block;margin-top:2px}
+.alnudge .btn{width:100%;margin-top:2px}
+details.sess>summary{display:flex;align-items:center;gap:10px}
+details.sess>summary .sp b{display:block;font:condensed 760 19px/1.15 Archivo,system-ui,sans-serif}
+details.sess .pick{border-top:0;margin-top:0;padding-top:14px}
+.trk{display:grid;gap:0}
+.trk>div{display:grid;grid-template-columns:1.25fr .9fr .9fr 1fr;gap:6px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px;align-items:baseline;font-variant-numeric:tabular-nums}
+.trk .trh{border-top:0;color:var(--mut);font-size:12.5px;padding:0 0 6px}
+.trk .up{color:var(--teal);font-weight:650}.trk .dn{color:var(--warn);font-weight:650}
+
+/* fishing mode: one hand, wet fingers, in the dark */
+body.liveon{overflow:hidden}
+.live{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.live[hidden]{display:none}
+.lvtop{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 6px;min-height:60px}
+.lvtop b{display:block;font:condensed 780 22px/1.1 Archivo,system-ui,sans-serif}
+.lvtop small{display:block;font-size:13.5px;color:var(--mut)}
+.lvx{flex:none;width:48px;height:48px;display:grid;place-items:center;background:none;border:0;color:var(--ink);border-radius:14px}
+.lvred{flex:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;min-height:40px;padding:0 14px;font-weight:600;font-size:14px}
+.lvred[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lvbody{flex:1;min-height:0;overflow-y:auto;padding:4px 16px 14px;overscroll-behavior:contain}
+.lvfoot{flex:none;padding:10px 16px 14px;border-top:1px solid var(--line);background:var(--bg)}
+.lvfoot p{margin:8px 0 0;text-align:center;max-width:none}
+.lvfoot.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lvbig{width:100%;min-height:64px;font:condensed 780 21px/1.1 Archivo,system-ui,sans-serif}
+.lvbig:disabled{opacity:.4}
+.lvnow{display:flex;gap:16px;align-items:center;margin:4px 0 12px}
+.lvbite{flex:none}
+.lvbite b{display:block;font:condensed 820 46px/.95 Archivo,system-ui,sans-serif;color:var(--teal)}
+.lvbite small{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.lvfacts{display:grid;gap:2px;font-size:15px;line-height:1.35;border-left:1px solid var(--line);padding-left:16px}
+.lvcoach{margin:12px 0;padding:14px 16px 10px;border-radius:18px;background:var(--bg2)}
+.lvcoach.go{background:color-mix(in srgb,var(--teal) 17%,var(--bg2))}
+.lvcoach.warn{background:color-mix(in srgb,var(--warn) 20%,var(--bg2))}
+.lvcoach.bad{background:color-mix(in srgb,var(--bad) 24%,var(--bg2))}
+.lvcoach h3{font-size:23px}
+.lvcoach p{margin:6px 0 8px;font-size:16px;line-height:1.42}
+.lvcoach .row{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lvcoach .linkbtn{min-height:44px;margin-left:auto}
+.lvbait{display:flex;align-items:center;gap:12px;padding:6px 0}
+.lvbn{flex:1;min-width:0;text-align:left;background:none;border:0;padding:6px 0;color:var(--ink);min-height:48px}
+.lvbn small,.lvbt small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.lvbn b{font-size:16.5px;font-weight:650;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.lvbt{text-align:right;font-variant-numeric:tabular-nums}
+.lvbt b{font:condensed 780 21px/1.1 Archivo,system-ui,sans-serif}
+.lvbait.over .lvbt b,.lvbait.over .lvbt small{color:var(--warn)}
+.lvtally{display:flex;align-items:center;gap:16px;font-size:14.5px;color:var(--mut);margin-bottom:8px}
+.lvtally b{color:var(--ink);font:condensed 780 19px/1 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.lvtally .linkbtn{margin-left:auto;color:var(--mut);min-height:44px;padding:0 6px}
+.lvacts{padding-top:2px}
+.lv3{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px}
+.lv3 button{min-height:92px;border:0;border-radius:20px;font:condensed 800 24px/1.05 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bg3);touch-action:manipulation}
+.lv3 .b2{color:var(--sand)}
+.lv3 .b3{background:var(--coral);color:#2a0d04}
+.lv3 button:active{transform:scale(.97)}
+body.sun .lv3 .b3{color:#fff}
+.lvtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lvtiles button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:98px;border:0;border-radius:18px;background:var(--bg2);color:var(--ink);font-size:16px;font-weight:650;touch-action:manipulation}
+.lvtiles .wide{grid-column:1/-1;min-height:62px;background:var(--bg3)}
+.lvtiles button:active{background:var(--bg3)}
+.lvother{display:block;margin-top:14px;font-size:14px;color:var(--mut)}
+.lvother select,.lvbody select{width:100%;margin-top:6px;min-height:52px;font-size:16px}
+.lvlab{display:block;font:condensed 740 19px/1.2 Archivo,system-ui,sans-serif;margin:16px 0 6px}
+.lvodds{margin:12px 0 4px;font-size:16px;line-height:1.5}
+.lvodds b{color:var(--teal)}
+.lvch{display:flex;flex-wrap:wrap;gap:8px}
+.lvch .chip{min-height:48px;padding:0 16px;font-size:16px}
+.lvsize{display:flex;flex-direction:column;justify-content:center}
+.lvart{display:grid;place-items:center;margin-bottom:14px}
+.lvstep{display:grid;grid-template-columns:1fr 1fr 1.7fr 1fr 1fr;gap:8px;align-items:center}
+.lvstep button{min-height:66px;border:0;border-radius:16px;background:var(--bg3);color:var(--ink);font:condensed 760 21px/1 Archivo,system-ui,sans-serif;touch-action:manipulation}
+.lvstep output{text-align:center;font-variant-numeric:tabular-nums}
+.lvstep output b{font:condensed 820 52px/1 Archivo,system-ui,sans-serif}
+.lvstep output small{color:var(--mut);margin-left:3px;font-size:15px}
+.lvleg{text-align:center;font-size:17px;font-weight:650;margin:16px auto 0}
+.lvleg.ok{color:var(--good)}.lvleg.no{color:var(--bad)}
+.lvsay{font-size:20px;line-height:1.4;margin:8px 0 14px}
+.lvgot{display:flex;flex-wrap:wrap;gap:10px}
+.lvgot>div{flex:1 1 96px;max-width:150px;text-align:center;background:var(--bg2);border-radius:16px;padding:12px 8px}
+.lvgot b{display:block;font-size:14.5px}.lvgot span{color:var(--mut);font-weight:700}
+.lvsum{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0;text-align:center}
+.lvsum b{display:block;font:condensed 800 32px/1 Archivo,system-ui,sans-serif}.lvsum small{color:var(--mut);font-size:14px}
+.lvexp{margin:8px 0 16px}
+.lvexp>div{display:grid;grid-template-columns:1.4fr .7fr 1fr;padding:8px 0;border-top:1px solid var(--line);font-size:15.5px}
+.lvexp span:last-child{text-align:right;color:var(--mut)}.lvexp .ok{color:var(--good)!important;font-weight:650}
+@media (max-height:700px){.lv3 button{min-height:76px}.lvbite b{font-size:38px}.lvcoach h3{font-size:20px}}
+
+/* Ask lives in the header, which is always on screen, so it never sits on top of what you're reading */
+#askbtn{display:flex;align-items:center;gap:5px;flex:none;min-height:38px;padding:5px 12px 5px 9px;border-radius:99px;border:0;background:color-mix(in srgb,var(--teal) 18%,var(--bg2));color:var(--teal);font:condensed 740 16px/1 Archivo,system-ui,sans-serif}
+.top .brand{flex:1;min-width:0}
+.top .net.on{display:none}
+body.liveon #totop,body.chaton #totop{display:none}
+#totop{bottom:calc(76px + var(--lift,0px) + env(safe-area-inset-bottom))}
+@media (max-width:365px){#askbtn span{display:none}#askbtn{padding:5px 10px}}
+@media (max-width:420px){.top:has(.net:not(.on)) .brand span{display:none}}
+.lvbait .btn,.lvcoach .btn{min-height:46px}
+.toast,#toast{width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.toast.snack,#toast.snack{text-align:left}
+.tides+.win{margin-top:12px}
+@media (max-height:690px){.lvmain>svg{display:none}.lvcoach{margin:8px 0;padding:10px 14px 6px}.lvnow{margin:0 0 6px}.lv3 button{min-height:70px}.lvfoot{padding-bottom:10px}}
+a.btn{text-decoration:none}
+body.sun .days button[aria-pressed=true]{color:#fff}
+.trk>div{grid-template-columns:1.5fr 1fr 1fr .7fr}
+.trk span:last-child{text-align:right}
+
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" class="logo"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5468"/><stop offset=".6" stop-color="#e0865f"/><stop offset=".63" stop-color="#1a7f7c"/><stop offset="1" stop-color="#073039"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36e"/><stop offset="1" stop-color="#ff6b4d"/></linearGradient><clipPath id="lgc"><rect width="32" height="32" rx="8"/></clipPath></defs><g clip-path="url(#lgc)"><rect width="32" height="32" fill="url(#lg1)"/><path d="M9 20.2a7 7 0 0 1 14 0z" fill="url(#lg2)"/><path d="M11.5 22.6h9M13.2 24.6h5.6" stroke="#ffbe66" stroke-width="1.1" stroke-linecap="round" opacity=".85"/><g transform="translate(17.2 13.4) rotate(-28) scale(1.2)"><path d="M8.3 0C5.4-2.7-1.3-3.1-5.3-1L-6.1-.5C-7.2-1.4-8.3-2.9-9.8-3.8-9.3-2.1-8.6-.8-7.9 0-8.6.8-9.3 2.1-9.8 3.8-8.3 2.9-7.2 1.4-6.1.5L-5.3 1C-1.3 3 5.4 2.6 8.3 0Z" fill="#0b2a37" stroke="#ffb06a" stroke-width=".7"/><circle cx="5.9" cy="-.7" r=".6" fill="#ffd890"/></g></g></svg><span>Eden<span class="bx"> Fishing</span></span></div>
   <button id="netbtn" class="net" type="button" aria-label="Weather status"><i></i><span id="nettxt">Offline</span></button>
+  <button id="askbtn" type="button" aria-label="Ask the fishing AI"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9zM5 15l.7 1.8 1.8.7-1.8.7L5 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span>Ask</span></button>
   <button id="mumbtn" class="mumpill" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Mum mode</span></button>
   <button id="viewbtn" class="sunbtn" type="button" aria-label="Mum mode and display options" aria-expanded="false" aria-controls="viewmenu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
 </header>
@@ -879,11 +997,11 @@ details.gp>summary,details.howto>summary,details.dayadd>summary{min-height:44px}
   <a href="#guide" data-tab="guide" class="adv"><svg viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4zM20 4h-6a3 3 0 0 0-1 .2M20 4v13.5h-6.5A2.5 2.5 0 0 0 11 20"/></svg><span>Guide</span></a>
 </nav>
 <button id="totop" type="button" aria-label="Back to top">↑</button>
-<button id="askbtn" type="button" aria-label="Ask the fishing AI"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9zM5 15l.7 1.8 1.8.7-1.8.7L5 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span>Ask AI</span></button>
 <div id="chat" class="chat" hidden role="dialog" aria-modal="true" aria-label="Ask the fishing AI"></div>
+<div id="live" class="live" hidden role="dialog" aria-modal="true" aria-label="Fishing mode"></div>
 <div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Add to the plan"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script type="application/json" id="report-seed">{"updated":"2026-12-21T04:52:00+11:00","headline":"Still no new reports since 13 December, so this is the latest available: whiting and bream are in the shallow beach gutters, salmon are on the deeper beaches, and snapper and flathead are biting outside. Prawns have been running in the Merimbula and Pambula lakes on falling tides at night.","water":"Around 20°C inshore off Tathra (cooler underneath off Merimbula), about 24°C in the backs of the Merimbula and Pambula lakes, up to 27°C in the Bega River, and about 22°C out on the shelf.","sections":[{"area":"Eden & Twofold Bay","items":["Still no Eden-only report. The nearest reef news is from Long Point and the Haycock reefs just north of Eden, where snapper to about 50 cm and some morwong were biting in mid-December.","Fishbrain catch logs for Snug Cove (undated) are led by silver trevally, salmon and snapper, and Twofold Bay logs add kingfish, so a berley trail off the Eden wharf is a good bet for a mixed bag."]},{"area":"Beaches","items":["Salmon are on the beaches with deeper gutters: Tathra, Bournda, Dolphin Cove and Tura Beach were the picks.","Merimbula Main Beach and Pambula Beach down to the river mouth have shallower gutters with plenty of 30 cm whiting and the odd bream around half tide. Fresh beach worms work best."]},{"area":"Estuaries","items":["Merimbula front lake has bream, trevally, blackfish (luderick) and whiting. The top lake has tailor, trevally, dusky flathead and the odd mulloway.","Pambula has lots of whiting at the entrance on beach worms and on poppers along the back edges, plus trevally, bream and dusky flathead up the river on the tide changes.","The Bega River is still closed to the sea and is giving up bream, whiting, the odd trevally and some big dusky flathead.","Prawns have been caught in the Merimbula and Pambula lakes on the falling tide into the night. General tip: prawns run best on dark nights, and the moon is full on Christmas Eve, so this week try the dark hours after moonset, before dawn."]},{"area":"Offshore","items":["Sand and tiger flathead around 42–45 cm in 35–50 m, best between Bournda Island and the Wallagoot Lake entrance and off Haycock. Expect the odd gurnard or gummy shark.","Snapper to about 50 cm and morwong on the Long Point and Haycock reefs. A few kingfish were caught off Tathra Wharf in early December.","Game fishing has been quiet locally, but boats out of Batemans Bay found yellowfin, albacore and mahi mahi, and the warmer water was expected to push down to Merimbula before Christmas."]}],"hot":["whiting","bream","salmon","trevally","snapper","dusky","tailor","luderick","morwong","prawns"],"sources":[{"name":"Tackle World Merimbula fishing report","url":"https://tackleworldmerimbula.com.au/fishing-report/","date":"2026-12-13"},{"name":"Merimbula Big Game & Lakes Angling Club report, week 49","url":"https://www.mbglac.com.au/fishing-report-week-49-december-6th-2026/","date":"2026-12-07"},{"name":"Fishbrain: Snug Cove (Eden)","url":"https://fishbrain.com/fishing-waters/XppPYfKU/snug-cove-eden","date":""},{"name":"Fishbrain: Twofold Bay","url":"https://fishbrain.com/fishing-waters/IkXtPvOk/twofold-bay","date":""}]}</script>
+<script type="application/json" id="report-seed">{"updated":"2026-12-22T04:53:13+11:00","headline":"No newer report turned up today, so this is the latest we have, from 7 and 13 December: whiting and bream in the shallow beach gutters, salmon on the deeper beaches, and snapper and flathead biting outside. Prawns were running in the Merimbula and Pambula lakes on falling tides at night.","water":"In early to mid December: around 20°C inshore off Tathra (cooler underneath off Merimbula), about 24°C in the backs of the Merimbula and Pambula lakes, up to 27°C in the Bega River, and about 22°C out on the shelf.","sections":[{"area":"Eden & Twofold Bay","items":["No Eden-only report found. The nearest reef news is from Long Point and the Haycock reefs, up the coast between Eden and Merimbula, where snapper to about 50 cm and some morwong were biting in mid-December.","Fishbrain catch logs (undated, so a guide only): silver trevally, salmon and snapper are caught most at Snug Cove, with some tailor. In Twofold Bay it's salmon, snapper and kingfish."]},{"area":"Beaches","items":["Salmon were on the beaches with deeper gutters: Tathra, Bournda, Dolphin Cove and Tura Beach were the picks.","Merimbula Main Beach and Pambula Beach down to the river mouth have shallower gutters, with plenty of 30 cm whiting and the odd bream around half tide. Fresh beach worms worked best."]},{"area":"Estuaries","items":["Merimbula front lake had bream, trevally, blackfish (luderick) and whiting. The top lake had tailor, trevally, dusky flathead and the odd mulloway.","Pambula had lots of whiting at the entrance on beach worms and on poppers along the edges at high tide, plus trevally, bream and dusky flathead up the river on the tide changes.","The Bega River was closed to the sea at last report and giving up bream, whiting, the odd trevally and some big dusky flathead.","General prawn tip: they run best in the dark, and the moon is full on Christmas Eve. The best dark gap tonight is short, about 4 to 4:30 am Wednesday. From Boxing Day, try from about 9:30 pm until the moon rises (about 10:30 pm that night, later after that)."]},{"area":"Offshore","items":["Sand and tiger flathead around 42–45 cm in 35–50 m, best between Bournda Island and the Wallagoot Lake entrance and off Haycock. Expect the odd gurnard or gummy shark.","Snapper to about 50 cm and morwong on the Long Point and Haycock reefs. A few kingfish were caught off Tathra Wharf in early December.","Game fishing was quiet locally, but boats out of Batemans Bay found yellowfin, albacore and mahi mahi, and the warmer water was expected to push down to Merimbula before Christmas."]}],"hot":["whiting","bream","salmon","trevally","snapper","dusky","tailor","luderick","morwong","prawns"],"sources":[{"name":"Tackle World Merimbula fishing report","url":"https://tackleworldmerimbula.com.au/fishing-report/","date":"2026-12-13"},{"name":"Merimbula Big Game & Lakes Angling Club report, week 49","url":"https://www.mbglac.com.au/fishing-report-week-49-december-6th-2026/","date":"2026-12-07"},{"name":"Fishbrain: Snug Cove (Eden)","url":"https://fishbrain.com/fishing-waters/XppPYfKU/snug-cove-eden","date":""},{"name":"Fishbrain: Twofold Bay","url":"https://fishbrain.com/fishing-waters/IkXtPvOk/twofold-bay","date":""}]}</script>
 <script>
 // ===== Data for the Eden + Merimbula fishing app =====
 // Tide predictions: Bureau of Meteorology, Eden (Twofold Bay), times in AEDT (UTC+11), heights in metres above chart datum.
@@ -2171,14 +2289,24 @@ const TZ = "Australia/Sydney";
 const $ = s => document.querySelector(s);
 const main = $("#main");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const fmtT = d => d ? d.toLocaleTimeString("en-AU", { timeZone: TZ, hour: "numeric", minute: "2-digit" }).replace(/\s/g, "").toLowerCase() : "–";
-const ymdOf = d => d.toLocaleDateString("en-CA", { timeZone: TZ });
+// Time formatting. The browser's own time-zone formatter is slow (tens of microseconds a call) and the predictions need it
+// tens of thousands of times, so while Sydney is on daylight time (4 Oct 2026 to 4 Apr 2027) use plain arithmetic: UTC+11.
+const DST0 = Date.UTC(2026, 9, 3, 16), DST1 = Date.UTC(2027, 3, 3, 16), OFF = 39600000, DAYMS = 86400000;
+const fast = ms => ms >= DST0 && ms < DST1;
+const p2 = n => (n < 10 ? "0" : "") + n;
+const YMDC = new Map();
+const minOf = ms => Math.floor((((ms + OFF) % DAYMS) + DAYMS) % DAYMS / 60000);
+const fmtT = d => { if (!d) return "–"; const ms = +d; if (fast(ms)) { const m = minOf(ms), h = Math.floor(m / 60); return (h % 12 || 12) + ":" + p2(m % 60) + (h < 12 ? "am" : "pm"); } return new Date(ms).toLocaleTimeString("en-AU", { timeZone: TZ, hour: "numeric", minute: "2-digit" }).replace(/\s/g, "").toLowerCase(); };
+const rng = (a, b) => { const x = fmtT(a), y = fmtT(b); return (x.slice(-2) === y.slice(-2) ? x.slice(0, -2) : x) + "–" + y; }; // "6:40–9:10pm"
+const ymdOf = d => { const ms = +d; if (fast(ms)) { const k = Math.floor((ms + OFF) / DAYMS); let s = YMDC.get(k); if (!s) { s = new Date(k * DAYMS).toISOString().slice(0, 10); YMDC.set(k, s); } return s; } return new Date(ms).toLocaleDateString("en-CA", { timeZone: TZ }); };
 const dayStart = ymd => new Date(ymd + "T00:00:00+11:00");
 const addDays = (ymd, n) => ymdOf(new Date(dayStart(ymd).valueOf() + n * 864e5 + 3 * 3600e3));
-const dayLabel = (ymd, o) => dayStart(ymd).toLocaleDateString("en-AU", Object.assign({ timeZone: TZ, weekday: "short", day: "numeric", month: "short" }, o || {}));
+const LBLC = new Map();
+const dayLabel = (ymd, o) => { const k = ymd + (o ? JSON.stringify(o, (kk, v) => v === undefined ? "-" : v) : ""); let s = LBLC.get(k); if (s === undefined) { s = dayStart(ymd).toLocaleDateString("en-AU", Object.assign({ timeZone: TZ, weekday: "short", day: "numeric", month: "short" }, o || {})); LBLC.set(k, s); } return s; };
 const hm = (ymd, s) => new Date(ymd + "T" + s + ":00+11:00");
-const hourOf = d => { const p = d.toLocaleTimeString("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false }).split(":"); return (+p[0] % 24) + +p[1] / 60; };
-const hhmm = d => d.toLocaleTimeString("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false });
+const hourOf = d => { const ms = +d; if (fast(ms)) return minOf(ms) / 60; const p = d.toLocaleTimeString("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false }).split(":"); return (+p[0] % 24) + +p[1] / 60; };
+const hhmm = d => { const ms = +d; if (fast(ms)) { const m = minOf(ms); return p2(Math.floor(m / 60)) + ":" + p2(m % 60); } return hhmmSlow(d); };
+const hhmmSlow = d => d.toLocaleTimeString("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false });
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const gauss = (x, s) => Math.exp(-(x * x) / (2 * s * s));
 const MIN = 6e4, HR = 3.6e6;
@@ -2229,7 +2357,7 @@ if (!state.plan) {
   store.set("ef_plan", state.plan);
 }
 const P = ymd => (state.plan[ymd] = state.plan[ymd] || { blocks: [], added: {} });
-const savePlan = () => { store.set("ef_plan", state.plan); schedulePush(); };
+const savePlan = () => { store.set("ef_plan", state.plan); schedulePush(); syncAlerts(); };
 const PV = ymd => (state.shared ? state.shared.plan[ymd] : state.plan[ymd]) || { blocks: [], added: {} };
 const catchesOf = () => state.shared ? state.shared.catches : state.catches;
 const isSimple = () => state.simple === null ? !!state.shared : state.simple;
@@ -2242,19 +2370,24 @@ function wxTide(t) {
   const x = (t.valueOf() - k) / HR, h = a.sl + (b.sl - a.sl) * x + 0.95;
   return { h, rate: b.sl - a.sl, rising: b.sl > a.sl, approx: true };
 }
+let TI = 0; // last tide looked up: times are nearly always asked for in order, so start from there
 function tideAt(t) {
-  const ms = t.valueOf();
-  for (let i = 0; i < TIDES.length - 1; i++) {
+  const ms = +t, n = TIDES.length - 1;
+  if (ms >= +TIDES[0].t && ms < +TIDES[n].t) {
+    let i = TI; if (i >= n || ms < +TIDES[i].t) i = 0;
+    while (ms >= +TIDES[i + 1].t) i++;
+    TI = i;
     const a = TIDES[i], b = TIDES[i + 1];
-    if (ms >= a.t && ms < b.t) {
+    {
       const T = b.t - a.t, x = (ms - a.t) / T;
       return { h: a.h + (b.h - a.h) * (1 - Math.cos(Math.PI * x)) / 2, rate: (b.h - a.h) * Math.PI / (2 * T) * Math.sin(Math.PI * x) * HR, rising: b.h > a.h, prev: a, next: b };
     }
   }
   return wxTide(t);
 }
+const TIDESBY = {}; for (const x of TIDES) if (!x.est) { const k = ymdOf(x.t); (TIDESBY[k] = TIDESBY[k] || []).push(x); }
 function tideExt(ymd) {
-  const list = TIDES.filter(x => !x.est && ymdOf(x.t) === ymd);
+  const list = TIDESBY[ymd] || [];
   if (list.length) return list;
   // fallback: turning points of the forecast sea level
   const out = [], s = dayStart(ymd).valueOf();
@@ -2269,11 +2402,14 @@ function tideExt(ymd) {
   }
   return out;
 }
-const HIGHS = TIDES.filter(x => x.type === "H" && !x.est), allHighs = () => HIGHS;
+const HIGHS = TIDES.filter(x => x.type === "H" && !x.est), HIGHT = HIGHS.map(x => +x.t);
+let HI = 0;
 function hrsToHigh(t) { // signed hours from the nearest high (negative = before it)
-  let best = null;
-  for (const h of allHighs()) { const d = (t - h.t) / HR; if (best == null || Math.abs(d) < Math.abs(best)) best = d; }
-  return best != null && Math.abs(best) < 7 ? best : null;
+  const ms = +t, n = HIGHT.length; let i = HI; if (i >= n || (i > 0 && ms < HIGHT[i - 1])) i = 0;
+  while (i < n - 1 && ms > HIGHT[i]) i++;
+  HI = i;
+  const a = (ms - HIGHT[i]) / HR, b = i > 0 ? (ms - HIGHT[i - 1]) / HR : Infinity, best = Math.abs(b) < Math.abs(a) ? b : a;
+  return Math.abs(best) < 7 ? best : null;
 }
 
 // ===================== weather =====================
@@ -2306,7 +2442,9 @@ async function loadWx(force) {
   if (force) toast("Weather updated");
 }
 const MAN = { swell: { flat: 0.3, small: 0.8, medium: 1.4, big: 2.4, huge: 3.6 }, wind: { light: 8, moderate: 20, strong: 32, gale: 46 } };
-function condAt(t) {
+let CND = new Map();
+function condAt(t) { const k = Math.floor(+t / HR); if (CND.has(k)) return CND.get(k); const v = condAt0(t); CND.set(k, v); return v; }
+function condAt0(t) {
   const H = state.wx && state.wx.hours;
   const k = Math.floor(t.valueOf() / HR) * HR;
   const live = H && H[k];
@@ -2321,7 +2459,9 @@ function condAt(t) {
   }
   return null;
 }
-function safety(sp, w) {
+// the same spot in the same hour's weather always gets the same answer, so work it out once
+function safety(sp, w) { if (!w) return safety0(sp, w); let m = SAFC.get(w); if (!m) SAFC.set(w, m = {}); return m[sp.id] || (m[sp.id] = safety0(sp, w)); }
+function safety0(sp, w) {
   if (!w && sp.sheltered) return { lvl: "go", txt: "Sheltered", why: "Calm water in most weather." };
   if (!w) return { lvl: "unknown", txt: "Check the swell", why: "No wind or swell info for this time. Look at the water before you go, or set your own conditions on the Today tab." };
   if (w.code >= 95) return { lvl: "no", txt: "Storms", why: "Thunderstorms forecast. Get off the beach and rocks: graphite rods conduct lightning." };
@@ -2347,7 +2487,8 @@ function safety(sp, w) {
 // ===================== day context & scoring =====================
 let CTX = {}, SER = {}, SLOTS = {}, BW = {}, FP = {};
 let FDC = {};
-const resetCache = () => { CTX = {}; SER = {}; SLOTS = {}; BW = {}; FP = {}; FDC = {}; PSF = null; };
+let CAL = null, DSC = {}, WIN = {}, SES = {}, RPF = {}, SAFC = new Map();
+const resetCache = () => { CTX = {}; SER = {}; SLOTS = {}; BW = {}; FP = {}; FDC = {}; PSF = null; CAL = null; DSC = {}; WIN = {}; SES = {}; RPF = {}; CND = new Map(); SAFC = new Map(); };
 // rain in the 48 hours before t (mm), from the live forecast's past and future hours
 function rain48(t) { const H = state.wx && state.wx.hours; if (!H || state.useManual) return null; const k = Math.floor(t / HR) * HR; let s = 0, n = 0; for (let i = 1; i <= 48; i++) { const o = H[k - i * HR]; if (o && o.pmm != null) { s += o.pmm; n++; } } return n >= 24 ? s : null; }
 // your own catches: how often each fish has come from each spot (Bayesian-shrunk, so one lucky night can't dominate)
@@ -2358,7 +2499,8 @@ function psf(fid, spid) {
   return 1 + 0.2 * n / (n + 4) + 0.04 * Math.min(1, (m - n) / 6);
 }
 // the local fishing report: species it says are biting get a nudge, smaller the older the report's sources are
-function reportF(fid) {
+function reportF(fid) { return fid in RPF ? RPF[fid] : (RPF[fid] = reportF0(fid)); }
+function reportF0(fid) {
   const r = state.report; if (!r || !r.hot || !r.hot.includes(fid)) return 1;
   const dates = (r.sources || []).map(s => s.date && Date.parse(s.date)).filter(Boolean), last = dates.length ? Math.max(...dates) : Date.parse(r.updated);
   const age = (Date.now() - last) / (24 * HR);
@@ -2420,13 +2562,15 @@ function inTrip(ymd, t) {
   if (ymd === TRIP.end && t > hm(ymd, TRIP.leave)) return false;
   return true;
 }
-function dayScore(ymd) {
+function dayScore(ymd) { return ymd in DSC ? DSC[ymd] : (DSC[ymd] = dayScore0(ymd)); }
+function dayScore0(ymd) {
   const v = series(ymd).filter(p => { const h = hourOf(p.t); return h >= 4 && h <= 23 && inTrip(ymd, p.t); }).map(p => p.all).sort((a, b) => b - a).slice(0, 8);
   return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : 0;
 }
 const stars = sc => sc >= 80 ? 5 : sc >= 72 ? 4 : sc >= 64 ? 3 : sc >= 56 ? 2 : 1;
 const WORD = ["", "Slow", "Fair", "Good", "Very good", "Excellent"];
-function windows(ymd) {
+function windows(ymd) { return WIN[ymd] || (WIN[ymd] = windows0(ymd)); }
+function windows0(ymd) {
   const c = ctx(ymd), pts = series(ymd).filter(p => { const h = hourOf(p.t); return h >= 4 && h <= 23.9 && inTrip(ymd, p.t); });
   if (!pts.length) return [];
   const mx = Math.max(...pts.map(p => p.all)), th = Math.max(45, mx - 10), out = [];
@@ -2451,7 +2595,8 @@ function windows(ymd) {
   return out.sort((a, b) => b.peak - a.peak).slice(0, 3).sort((a, b) => a.start - b.start);
 }
 function bestWin(ymd) { return windows(ymd).filter(w => ymd !== todayYmd || w.end.valueOf() > Date.now()).sort((a, b) => b.peak - a.peak)[0] || null; }
-function sessions(ymd) {
+function sessions(ymd) { return SES[ymd] || (SES[ymd] = sessions0(ymd)); }
+function sessions0(ymd) {
   const c = ctx(ymd), ev = c.ev, out = [];
   const mk = (key, label, start, end, when) => ({ key, label, start, end, when, mid: new Date((start.valueOf() + end.valueOf()) / 2) });
   if (ev.sunrise) out.push(mk("dawn", "Dawn session", new Date(ev.sunrise - 50 * MIN), new Date(+ev.sunrise + 90 * MIN), "dawn"));
@@ -2470,7 +2615,15 @@ function sessions(ymd) {
     if (ymd === TRIP.end && s.end > hm(ymd, "11:30")) s.end = hm(ymd, "11:30");
     s.mid = new Date((s.start.valueOf() + s.end.valueOf()) / 2);
     return true;
-  }).map(s => Object.assign(s, { picks: picks(s, c) }));
+  }).map(s => Object.assign(s, { picks: picks(s, c) })).map((s, i, all) => {
+    // The best few spots are often within a few points of each other, which is closer than any forecast can call. So spread
+    // sessions around: a spot already used earlier that day, or for the same session the day before, has to be clearly better to be picked again.
+    const y = addDays(ymd, -1), prev = y >= TRIP.start ? sessions(y).find(x => x.key === s.key) : null, pt = prev && prev.picks.find(p => p.score > 0);
+    const used = p => all.slice(0, i).reduce((k, x) => { const t = x.picks.find(q => q.score > 0); return t && t.sp === p.sp ? k * (t.play === p.play ? 0.74 : 0.9) : k; }, 1) * (pt && pt.sp === p.sp && pt.play === p.play ? 0.88 : 1);
+    const w = new Map(s.picks.map(p => [p, (p.score > 0 ? 1 : 0) + p.rank * used(p)]));
+    s.picks.sort((a, b) => w.get(b) - w.get(a));
+    return s;
+  });
 }
 function picks(sess, c) {
   const t = sess.mid, w = condAt(t), td = tideAt(t), nh = hrsToHigh(t);
@@ -2485,13 +2638,21 @@ function picks(sess, c) {
       if (!best || m > best.m) best = { p, m };
     }
     if (!best) continue;
+    // of the methods that suit this time of day, use the one with the best real chance of a fish (baitfish only count if that's all there is)
+    let any = -1, other = null;
+    for (const p of sp.plays) {
+      if (!p.when.includes(sess.when)) continue;
+      const big = p.fish.filter(f => !["yakka", "slimy"].includes(f)), ids = big.length ? big : p.fish;
+      const m = p.tide === "any" ? 0.95 : (p.tide === tstate || (p.tide === "high" && nearHigh) || (p.tide === "rising" && nearHigh && td && td.rising)) ? 1 : 0.8;
+      const v = (1 - ids.reduce((q, f) => q * (1 - sessChance(f, sp, sess)), 1)) * m * (big.length ? 1 : 0.5); if (v > any) { if (any > 0.08) other = { p: best.p, v: any }; any = v; best = { p, m: best.m }; } else if (v > 0.08 && (!other || v > other.v)) other = { p, v };
+    }
     const k = bite(t, sp.type, c) / 100;
     const acc = { walk: 1, near: 0.93, drive: 0.86, far: 0.6 }[sp.access] || 0.8;
     const sf = saf.lvl === "no" ? 0 : saf.lvl === "caution" ? 0.6 : (saf.lvl === "unknown" && sp.type === "rocks") ? 0.5 : 1;
     const closed = sp.id === "curalo" && state.curalo === "closed";
-    res.push({ sp, play: best.p, saf, score: Math.round(100 * k * (closed ? 0.9 : best.m) * sp.base * acc * sf * faceF(sp, w) * (sp.id === "aslings" && state.curalo === "open" ? 1.04 : 1)), tstate: closed ? "no tide (lake closed)" : nearHigh ? "high" : tstate });
+    res.push({ sp, play: best.p, other: other && other.p !== best.p ? other.p : null, saf, rank: any * ({ walk: 1, near: 0.98, drive: 0.93, far: 0.72 }[sp.access] || 0.85) * (saf.lvl === "caution" ? 0.7 : saf.lvl === "unknown" && sp.type === "rocks" ? 0.6 : 1), score: Math.round(100 * k * (closed ? 0.9 : best.m) * sp.base * acc * sf * faceF(sp, w) * (sp.id === "aslings" && state.curalo === "open" ? 1.04 : 1)), tstate: closed ? "no tide (lake closed)" : nearHigh ? "high" : tstate });
   }
-  return res.sort((a, b) => b.score - a.score);
+  return res.sort((a, b) => (b.score > 0) - (a.score > 0) || b.rank - a.rank);
 }
 
 // ===================== drawing =====================
@@ -2540,7 +2701,7 @@ function rigSvg(parts) {
 
 function tideChart(ymd) {
   const svg = document.getElementById("tchart"); if (!svg) return;
-  const W = Math.max(300, svg.clientWidth || 340), H = 210, padL = 30, padR = 8, top = 22, bot = 150, s0 = dayStart(ymd).valueOf();
+  const W = Math.max(300, svg.clientWidth || 340), H = 226, padL = 30, padR = 8, top = 42, bot = 166, s0 = dayStart(ymd).valueOf();
   const X = t => padL + (t - s0) / (24 * HR) * (W - padL - padR);
   const Y = h => bot - (h / 2.3) * (bot - top);
   const c = ctx(ymd), ev = c.ev, ser = series(ymd);
@@ -2549,13 +2710,13 @@ function tideChart(ymd) {
   if (ev.sunrise) g += `<rect x="${padL}" y="${top - 14}" width="${X(ev.sunrise) - padL}" height="${bot - top + 14}" fill="var(--night)"/>`;
   if (ev.sunset) g += `<rect x="${X(ev.sunset)}" y="${top - 14}" width="${W - padR - X(ev.sunset)}" height="${bot - top + 14}" fill="var(--night)"/>`;
   // best bite windows
-  { let lastX = -99; for (const w of windows(ymd)) { const cx = (X(w.start) + X(w.end)) / 2; g += `<rect x="${X(w.start)}" y="${top - 4}" width="${Math.max(2, X(w.end) - X(w.start))}" height="${bot - top + 4}" fill="var(--coral)" opacity=".10"/>`; if (cx - lastX > 26) { g += `<text x="${cx}" y="${bot - 4}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--coral)">best</text>`; lastX = cx; } } }
+  { let lastX = -99; for (const w of windows(ymd)) { const cx = (X(w.start) + X(w.end)) / 2; g += `<rect x="${X(w.start)}" y="${top - 4}" width="${Math.max(2, X(w.end) - X(w.start))}" height="${bot - top + 4}" fill="var(--coral)" opacity=".12"/>`; lastX = cx; } }
   // sunrise / sunset
-  for (const [t, up] of [[ev.sunrise, 1], [ev.sunset, 0]]) if (t) g += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 4}" y2="${bot}" stroke="#ffb347" stroke-width="1" stroke-dasharray="2 3"/><text x="${clamp(X(t) + (up ? 3 : -3), padL + 2, W - padR - 2)}" y="${top + 8}" text-anchor="${up ? "start" : "end"}" font-size="9" fill="#ffb347">${up ? "↑" : "↓"}${esc(fmtT(t))}</text>`;
+  for (const [t, up] of [[ev.sunrise, 1], [ev.sunset, 0]]) if (t) g += `<line x1="${X(t)}" x2="${X(t)}" y1="${top - 4}" y2="${bot}" stroke="var(--sand)" stroke-width="1" stroke-dasharray="2 3"/><text x="${clamp(X(t), padL + 30, W - padR - 30)}" y="13" text-anchor="middle" font-size="11" fill="var(--sand)">${up ? "Sunrise" : "Sunset"} ${esc(fmtT(t).replace(/[ap]m/, ""))}</text>`;
   // solunar bands
   for (const s of c.sol) {
     const half = s.kind === "major" ? HR : 30 * MIN, a = Math.max(s0, s.t - half), b = Math.min(s0 + 24 * HR, +s.t + half);
-    if (b > a) g += `<rect x="${X(a)}" y="${top - 14}" width="${X(b) - X(a)}" height="8" rx="3" fill="${s.kind === "major" ? "var(--teal)" : "color-mix(in srgb,var(--teal) 45%,transparent)"}"/>`;
+    if (b > a) g += `<rect x="${X(a)}" y="20" width="${X(b) - X(a)}" height="6" rx="3" fill="${s.kind === "major" ? "var(--teal)" : "color-mix(in srgb,var(--teal) 45%,transparent)"}"/>`;
   }
   // grid
   for (const h of [0, 1, 2]) g += `<line x1="${padL}" x2="${W - padR}" y1="${Y(h)}" y2="${Y(h)}" stroke="var(--line)" stroke-width="1"/><text x="${padL - 6}" y="${Y(h) + 4}" text-anchor="end" font-size="11" fill="var(--mut)">${h}m</text>`;
@@ -2571,7 +2732,7 @@ function tideChart(ymd) {
   // H/L labels
   for (const e of c.ext) {
     const px = X(e.t), py = Y(e.h);
-    g += `<circle cx="${px}" cy="${py}" r="3.5" fill="var(--ink)"/><text x="${clamp(px, padL + 22, W - padR - 22)}" y="${e.type === "H" ? py - 8 : py + 16}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${fmtT(e.t)}</text>`;
+    g += `<circle cx="${px}" cy="${py}" r="3.5" fill="var(--ink)"/><text x="${clamp(px, padL + 22, W - padR - 22)}" y="${e.type === "H" || py + 18 > bot ? py - 9 : py + 17}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" stroke="var(--bg2)" stroke-width="3" paint-order="stroke">${fmtT(e.t)}</text>`;
   }
   // bite strip
   const bw = (W - padL - padR) / 96;
@@ -2581,7 +2742,7 @@ function tideChart(ymd) {
   const now = Date.now();
   if (now >= s0 && now <= s0 + 24 * HR) {
     const px = X(now), tn = tideAt(new Date(now));
-    g += `<line x1="${px}" x2="${px}" y1="${top - 14}" y2="${bot + 32}" stroke="var(--sand)" stroke-width="2"/><text x="${clamp(px, padL + 14, W - padR - 14)}" y="${top - 16}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sand)">now</text>`;
+    g += `<line x1="${px}" x2="${px}" y1="${top - 10}" y2="${bot + 10}" stroke="var(--ink)" stroke-width="2"/><rect x="${clamp(px, padL + 17, W - padR - 17) - 17}" y="${bot + 12}" width="34" height="18" rx="9" fill="var(--ink)"/><text x="${clamp(px, padL + 17, W - padR - 17)}" y="${bot + 25}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bg)">now</text>`;
     if (tn) g += `<circle cx="${px}" cy="${Y(tn.h)}" r="6" fill="var(--sand)" opacity=".4">${REDUCED ? "" : `<animate attributeName="r" values="6;14;6" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;0;.45" dur="2.2s" repeatCount="indefinite"/>`}</circle><circle cx="${px}" cy="${Y(tn.h)}" r="5" fill="var(--sand)" stroke="var(--ink)" stroke-width="1.5"/>`;
   }
   g += `<g id="scrub"></g>`;
@@ -2772,17 +2933,10 @@ function staleSession() {
   state.sessions.push({ id: "s" + f.start, start: f.start, end: Math.min(Date.now(), Math.max(last + 30 * MIN, f.start + HR)), spot: f.spot });
   state.fishing = null; saveSessions();
 }
-function startFishing(spot) { state.fishing = { start: Date.now(), spot: SPOTBY[spot] ? spot : "snugcove" }; saveSessions(); const y = window.scrollY; render(); window.scrollTo(0, y); toast("Session started. Tap a fish each time you land one."); }
-function stopFishing() {
-  const f = state.fishing; if (!f) return;
-  const end = Date.now(), n = state.catches.filter(c => c.time >= f.start && c.time <= end).length;
-  if (end - f.start >= 5 * MIN) state.sessions.push({ id: "s" + f.start, start: f.start, end, spot: f.spot });
-  state.fishing = null; saveSessions(); const y = window.scrollY; render(); window.scrollTo(0, y);
-  toast(end - f.start >= 5 * MIN ? `Session saved: ${fmtDur(end - f.start)}, ${n} fish` : "Session cancelled (under 5 minutes)");
-}
+function startFishing(spot) { lvOpen("setup", { spot: SPOTBY[spot] ? spot : "snugcove" }); }
 // time you spent fishing: recorded sessions, plus an estimate around catches logged outside a session
 function exposure() {
-  const rec = (state.sessions || []).map(s => ({ t0: s.start, t1: s.end, spot: s.spot, rec: true }));
+  const rec = (state.sessions || []).map(s => ({ t0: s.start, t1: s.end, spot: s.spot, bait: s.bait || null, rec: true }));
   if (state.fishing) rec.push({ t0: state.fishing.start, t1: Date.now(), spot: state.fishing.spot, rec: true });
   const loose = state.catches.filter(c => !rec.some(s => c.time >= s.t0 - 10 * MIN && c.time <= s.t1 + 10 * MIN)).sort((a, b) => a.time - b.time);
   const groups = []; let cur = null;
@@ -2808,7 +2962,8 @@ function hrsFromHigh(t) { const T = +t; let best = null; for (const x of TIDES) 
 
 // ----- quick log -----
 const QDEF = { wharf: ["trevally", "yakka", "slimy", "squid", "snapper", "sweep", "salmon", "bream"], beach: ["salmon", "whiting", "bream", "tailor", "dusky", "trevally"], estuary: ["bream", "dusky", "whiting", "flounder", "trevally", "luderick"], rocks: ["drummer", "luderick", "salmon", "bream", "trevally", "tailor"] };
-const shortFish = id => FISHBY[id] ? FISHBY[id].name.split(" (")[0].replace("Yellowtail scad", "Yakka").replace("Bluespotted", "Bluespot") : "Fish";
+const SHORTF = { salmon: "Salmon", bream: "Bream", whiting: "Whiting", bluespot: "Sand flathead", kingfish: "Kingfish", trevally: "Trevally", drummer: "Drummer", yakka: "Yakka", sweep: "Sweep", morwong: "Morwong", portjackson: "Port Jackson" };
+const shortFish = id => SHORTF[id] || (FISHBY[id] ? FISHBY[id].name.split(" (")[0] : "Fish");
 function quickList(spot) {
   const sp = SPOTBY[spot], recent = [...new Set(state.catches.slice().sort((a, b) => b.time - a.time).map(c => c.fish))].filter(id => FISHBY[id]).slice(0, 4);
   return [...new Set([...recent, ...(QDEF[sp ? sp.type : "wharf"] || [])])].slice(0, 8);
@@ -2831,19 +2986,19 @@ function sessionCard() {
   const f = state.fishing;
   if (!f) {
     const last = state.sessions.length ? state.sessions[state.sessions.length - 1].spot : spotRows(new Date())[0].s.id;
-    return `<section class="card sescard"><h3 class="mh2">${MI.clock}Fishing session</h3><p class="small" style="margin:4px 0 8px">Start a session when you start fishing. Log each fish with one tap, and the app works out your catch rate and learns when and where you do best.</p>
+    return `<section class="card sescard"><h3 class="mh2">${MI.clock}Fishing session</h3><p class="small" style="margin:4px 0 8px">Start fishing mode when you get to the water. It coaches you as you go, times your bait, and learns from bites and lost fish as well as catches.</p>
       <div class="row"><select id="ses_spot" class="sp" aria-label="Where are you fishing?">${SPOTS.map(s => `<option value="${s.id}" ${s.id === last ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select><button class="btn" type="button" data-act="sesstart">Start fishing</button></div></section>`;
   }
   const n = state.catches.filter(c => c.time >= f.start).length, el = Date.now() - f.start;
   return `<section class="card sescard on"><div class="row"><h3 class="sp mh2">${MI.clock}Fishing at ${esc(SHORT[f.spot] || spotName(f.spot))}</h3><b class="fn ses-time" style="font-size:28px">${clockDur(el)}</b></div>
     <div class="small" style="margin:2px 0 8px"><b>${n}</b> fish${el > 20 * MIN ? ` · <b>${(n / (el / HR)).toFixed(1)}</b> per hour` : ""}. Tap a fish each time you land one (saved as released; tap ✎ later to add its size).</div>
     <div class="qlog">${quickList(f.spot).map(id => `<button type="button" data-qlog="${id}">${fishSvg(FISHBY[id], 44)}<span>${esc(shortFish(id))}</span></button>`).join("")}</div>
-    <div class="row" style="margin-top:10px"><button class="btn ghost sm" type="button" data-act="newcatch">Full catch form</button><button class="btn coral sm" type="button" data-act="sesstop">Stop fishing</button></div></section>`;
+    <div class="row" style="margin-top:10px"><button class="btn sm" type="button" data-lvopen="1">Open fishing mode</button><button class="btn ghost sm" type="button" data-act="newcatch">Full catch form</button></div></section>`;
 }
 function sesBar() {
-  const f = state.fishing; if (!f || state.shared || isSimple() || state.tab === "log") return "";
+  const f = state.fishing; if (!f || state.shared || isSimple() || ["log", "today"].includes(state.tab)) return "";
   const n = state.catches.filter(c => c.time >= f.start).length;
-  return `<div class="sesbar"><span class="livedot"></span><span class="sp">Fishing · ${esc(SHORT[f.spot] || spotName(f.spot))} · <b class="ses-time">${clockDur(Date.now() - f.start)}</b> · ${n} fish</span><button class="btn sm" type="button" data-go2="log">Log a fish</button></div>`;
+  return `<div class="sesbar"><span class="livedot"></span><span class="sp">Fishing at ${esc(SHORT[f.spot] || spotName(f.spot))}, <b class="ses-time">${clockDur(Date.now() - f.start)}</b>, ${n} fish</span><button class="btn sm" type="button" data-lvopen="1">Open</button></div>`;
 }
 
 // ----- prediction confidence -----
@@ -2955,13 +3110,13 @@ function rStats(cs) {
   const kept = cs.filter(c => c.kept).length, nsp = new Set(cs.map(c => c.fish)).size;
   const big = cs.filter(c => c.len).sort((a, b) => (estW(b.fish, b.len) || b.len) - (estW(a.fish, a.len) || a.len))[0];
   const keptW = cs.filter(c => c.kept).reduce((a, c) => a + (estW(c.fish, c.len) || 0), 0);
-  const hr = new Array(24).fill(0); cs.forEach(c => { hr[hourOf(new Date(c.time))]++; });
+  const hr = new Array(24).fill(0); cs.forEach(c => { hr[Math.floor(hourOf(new Date(c.time)))]++; });
   const bestH = hr.indexOf(Math.max(...hr));
   const tiles = [[cs.length, "fish"], [nsp, "species"], [kept, "kept"], [own && hours ? hours.toFixed(1) + " h" : "–", "fishing"], [own && hours ? (ownCs.length / hours).toFixed(1) : "–", "fish / hour"], [`${fmtT(hm(todayYmd, String(bestH).padStart(2, "0") + ":00")).replace(":00", "")}`, "best hour"], [big ? big.len + " cm" : "–", big ? "biggest: " + shortFish(big.fish) : "biggest"], [keptW ? fmtW(keptW).slice(1) : "–", "kept weight"]];
   // days vs prediction
   const days = DAYS.filter(d => d <= TRIP.end && d <= todayYmd), perDay = days.map(d => cs.filter(c => ymdOf(new Date(c.time)) === d).length);
   // hours
-  const ev = ctx(todayYmd).ev, hf = t => t ? hourOf(t) + new Date(t).getMinutes() / 60 : null, sr = hf(ev.sunrise), ss = hf(ev.sunset);
+  const ev = ctx(todayYmd).ev, hf = t => t ? hourOf(t) : null, sr = hf(ev.sunrise), ss = hf(ev.sunset);
   // tide
   const tb = new Array(13).fill(0); cs.forEach(c => { const h = hrsFromHigh(c.time); if (h != null) tb[clamp(Math.round(h), -6, 6) + 6]++; });
   // species
@@ -3004,6 +3159,7 @@ function rStats(cs) {
   }
   return `<section class="card"><h3>Trip dashboard</h3><div class="tiles">${tiles.map(([v, l]) => `<div><b>${esc(String(v))}</b><span>${esc(l)}</span></div>`).join("")}</div>
       ${own && hours ? `<p class="small mut" style="margin:8px 0 0">${recH >= 0.05 ? `${recH.toFixed(1)} h from your fishing sessions` : "No sessions recorded yet"}${hours - recH > 0.05 ? `${recH >= 0.05 ? ", plus " : ": "}${(hours - recH).toFixed(1)} h estimated around catches you logged without one` : ""}.</p>` : ""}</section>
+    ${own ? trackCard() : ""}
     ${days.length ? `<section class="card"><h3>Catches each day vs the day's prediction</h3>${svgBars(perDay, days.map(d => String(+d.slice(8))), { line: days.map(d => dayScore(d)), label: "Catches per day with predicted day score" })}<p class="small mut" style="margin:4px 0 0">Bars = fish caught. Teal line = the app's day score (0–100).</p></section>` : ""}
     <section class="card"><h3>What time you catch fish</h3>${svgBars(hr, hr.map((_, i) => i % 6 === 0 ? (i === 0 ? "12am" : i === 12 ? "12pm" : i < 12 ? i + "am" : (i - 12) + "pm") : ""), { shade: sr != null && ss != null ? [[0, sr], [ss, 24]] : null, label: "Catches by hour" })}<p class="small mut" style="margin:4px 0 0">Shaded = night. Your best hour so far: ${esc(fmtT(hm(todayYmd, String(bestH).padStart(2, "0") + ":00")))}.</p></section>
     <section class="card"><h3>Catches through the tide</h3>${svgBars(tb, tb.map((_, i) => i === 0 ? "-6h" : i === 3 ? "-3h" : i === 6 ? "High" : i === 9 ? "+3h" : i === 12 ? "+6h" : ""), { curve: x => (Math.cos((x - 0.5) * 2 * Math.PI) + 1) / 2, label: "Catches by hours from high tide" })}<p class="small mut" style="margin:4px 0 0">Hours before (−) and after (+) high tide. Dashed line = the tide's height.</p></section>
@@ -3270,6 +3426,13 @@ async function importInbox() {
       c.cond = catchCond(c); const w = c.len && estW(c.fish, c.len); if (w) c.wt = Math.round(w);
       state.catches.push(c); done.add(id); n++;
     }
+    let ne = 0;
+    for (const x of (j && Array.isArray(j.events) ? j.events : []).slice(0, 50)) {
+      const id = "i" + String(x && x.id || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 40), t = Date.parse(x && x.time);
+      if (id.length < 3 || done.has(id) || !["bite", "lost"].includes(x.kind) || isNaN(t)) continue;
+      state.events.push({ id, t, k: x.kind, spot: SPOTBY[x.spot] ? x.spot : "snugcove", fish: FISHBY[x.fish] ? x.fish : null, bait: x.bait === "live" ? "live" : null }); done.add(id); ne++;
+    }
+    if (ne) { saveEvents(); if (!n) safeRender(); }
     store.set("ef_inbox", [...done]);
     if (n) { saveCatches(); safeRender(); toast(`Added ${n} catch${n > 1 ? "es" : ""} from Claude to your log`); }
   } catch (e) {}
@@ -3305,7 +3468,7 @@ async function loadReport(force) {
   try {
     const r = await fetch("report.json", { cache: "no-store" }); if (!r.ok) return;
     const j = cleanReport(await r.json());
-    if (newerReport(j, state.report)) { state.report = j; store.set("ef_report", j); if (state.tab === "today" && !isSimple() && state.day === todayYmd) safeRender(); }
+    if (newerReport(j, state.report)) { state.report = j; resetCache(); store.set("ef_report", j); if (state.tab === "today" && !isSimple() && state.day === todayYmd) safeRender(); }
   } catch (e) {}
 }
 function bestBet(ymd) {
@@ -3334,11 +3497,9 @@ function rReport() {
   const r = state.report, after = todayYmd > TRIP.end;
   let call = "";
   if (!after) {
-    let ymd = todayYmd, b = bestBet(ymd), when = "Today";
-    if (!b && addDays(todayYmd, 1) <= TRIP.end) { ymd = addDays(todayYmd, 1); b = bestBet(ymd); when = "Tomorrow"; }
-    const w = windows(todayYmd).find(x => x.end.valueOf() > Date.now()), now = condAt(new Date());
-    call = b ? `<p class="rp-call"><b>${when}'s best bet:</b> ${esc(FISHBY[b.fid].name.split(" (")[0].toLowerCase())} at <b>${esc(b.sp.name)}</b>, ${esc(b.ses.label.toLowerCase())} ${b.ses.start.valueOf() <= Date.now() ? `(on now, until ${fmtT(b.ses.end)})` : `${fmtT(b.ses.start)}–${fmtT(b.ses.end)}`} <span class="pc" style="display:inline">${pct(b.ch)} chance</span></p>` : "";
-    call += `<p class="small" style="margin:6px 0 0">${w ? `Bite peaks <b>${fmtT(w.start)}–${fmtT(w.end)}</b> (${esc(w.why.join(", "))}). ` : ""}${nowTxt(now)}</p>`;
+    const w = windows(todayYmd).find(x => x.end.valueOf() > Date.now()), now = condAt(new Date()), H = headline();
+    call = H ? `<p class="rp-call"><b>Best bet:</b> ${esc(H.h.replace(/^Fish /, ""))}${H.odds[0] ? `, ${esc(shortFish(H.odds[0][0]).toLowerCase())} <span class="pc nw">${pct(H.odds[0][1])}</span>` : ""}. ${esc(H.top.play.title)}.</p>` : "";
+    call += `<p class="small" style="margin:6px 0 0">${w ? `Bite peaks <b>${rng(w.start, w.end)}</b> (${esc(w.why.join(", "))}). ` : ""}${nowTxt(now)}</p>`;
   }
   if (!r && !call) return "";
   const age = r ? Date.now() - Date.parse(r.updated) : 0;
@@ -3404,15 +3565,17 @@ function render() {
   else ({ today: rToday, target: rTarget, plan: rPlan, spots: rSpots, log: rLog, guide: rGuide }[state.tab] || rToday)();
   if (!simple && state.fishing && state.tab !== "log") main.insertAdjacentHTML("afterbegin", sesBar());
   restoreFolds();
+  if (SEEN) { SEEN.disconnect(); main.querySelectorAll(".skywrap").forEach(x => SEEN.observe(x)); }
   jumpNav();
 }
 // keep folded sections open across re-renders (changing a setting inside one shouldn't snap it shut)
 const FOLDS = new Set();
 const foldKey = d => { const s = d.querySelector(":scope > summary"); if (!s) return ""; const b = s.querySelector("b"); return state.tab + "|" + (d.className || "") + "|" + (b || s).textContent.trim().slice(0, 40) + "|" + (d.closest("[id]") || {}).id; };
-function restoreFolds() { main.querySelectorAll("details.fold, details.howto, details.dayadd, details.fix, details.gp").forEach(d => { if (FOLDS.has(foldKey(d))) d.open = true; }); }
+function restoreFolds() { main.querySelectorAll("details.fold, details.howto, details.dayadd, details.fix, details.gp").forEach(d => { if (FOLDS.has(foldKey(d))) { d.open = true; if (d.dataset.lazy) fillLazy(d); } }); }
 document.addEventListener("toggle", e => { const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.matches("details.fold, details.howto, details.dayadd, details.fix, details.gp")) return; const k = foldKey(d); if (!k) return; d.open ? FOLDS.add(k) : FOLDS.delete(k); }, true);
 
 // ===================== motion & atmosphere =====================
+const SEEN = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("still", !e.isIntersecting))) : null;
 const REDUCED = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } })();
 let SKYN = 0;
 function skyScene(ymd) {
@@ -3436,7 +3599,7 @@ function skyScene(ymd) {
       <circle cx="${x}" cy="${y}" r="${low ? 46 : 34}" fill="url(#sg${id})" class="glow"/><circle cx="${x}" cy="${y}" r="${low ? 13 : 11}" fill="${low ? "#ffd27a" : "#fff1b8"}"/>`;
     if (low) glints = [0, 1, 2, 3, 4].map(i => `<rect x="${x - (26 - i * 5)}" y="${hz + 4 + i * 6}" width="${(26 - i * 5) * 2}" height="1.8" rx=".9" fill="#ffd27a" opacity="${.75 - i * .13}"/>`).join("");
   } else {
-    body = [...Array(34)].map((_, i) => `<circle cx="${(i * 97 + 13) % 400}" cy="${(i * 53) % 80 + 6}" r="${i % 3 ? 0.8 : 1.4}" fill="#fff" class="tw" style="animation-delay:${(i % 7) * 0.45}s" opacity="${1 - grey * 1.4}"/>`).join("")
+    body = [...Array(34)].map((_, i) => `<circle cx="${(i * 97 + 13) % 400}" cy="${(i * 53) % 80 + 6}" r="${i % 3 ? 0.8 : 1.4}" fill="#fff" class="${i % 5 ? "" : "tw"}" style="animation-delay:${(i % 7) * 0.45}s" opacity="${1 - grey * 1.4}"/>`).join("")
       + `<g transform="translate(318 12)">${AST.moonSvg(ev.illum.phase, 34)}</g>`;
     if (ev.illum.fraction > .25) glints = [0, 1, 2, 3].map(i => `<rect x="${335 - (14 - i * 3)}" y="${hz + 4 + i * 6}" width="${(14 - i * 3) * 2}" height="1.4" rx=".7" fill="#e8f0ff" opacity="${(.55 - i * .12) * ev.illum.fraction}"/>`).join("");
   }
@@ -3497,18 +3660,16 @@ function askCard(mum) {
   return `<section class="card"><div class="askcard" data-askopen=""><i aria-hidden="true">${ico("spark", 30)}</i><div class="sp"><h3 style="margin:0">${mum ? "Ask a question" : "Ask the fishing AI"}</h3><div class="small mut">${mum ? "The plan, where Clarrie is, food, things to do, the weather" : "Tides, spots, rigs, your plan, or a photo of a fish"}</div></div><span class="mut" aria-hidden="true">›</span></div>
     <div class="chips" style="margin-top:10px">${qs.map(q => `<button type="button" class="chip" data-askopen="${esc(q)}">${chipLabel(q)}</button>`).join("")}</div></section>`;
 }
-function upNext(c) {
-  const n = new Date(), td = tideAt(n), b = Math.max(...KINDS.map(k => bite(n, k, c)));
-  const nx = TIDES.find(x => x.t > n && !x.est);
-  let next = null;
-  for (const d of [todayYmd, addDays(todayYmd, 1)]) { if (d > TRIP.end) break; for (const s of sessions(d)) if (s.end > n && !next) next = s; }
-  const top = next && next.picks.find(p => p.score > 0);
-  const bait = [todayYmd, addDays(todayYmd, 1)].flatMap(d => baitWindows(d)).find(w => !w.none && w.end > n && w.score >= 45 && inTrip(w.ymd, w.start));
-  const wn = condAt(n), pt = wn && wn.presTrend, ptxt = pt == null ? "" : pt <= -4 ? `Air pressure is dropping fast (${pt.toFixed(1)} hPa in 3 hours): a front is coming, so bites can switch off. Watch the weather.` : pt <= -1 ? `Air pressure is falling slowly (${pt.toFixed(1)} hPa in 3 hours): fish often feed hard before a change.` : pt >= 2.5 ? `Air pressure is rising fast (+${pt.toFixed(1)} hPa in 3 hours) after a change: bites can be slow for a while.` : "";
-  return `<section class="card bestbet"><div class="row">${tideClock()}<div class="sp"><div class="mut small">Right now</div><b style="font-size:18px">${td ? `Tide ${td.rising ? "rising" : "falling"}, <span style="white-space:nowrap">${td.h.toFixed(1)} m</span>` : "No tide data"}</b><div class="small mut">${nx ? `Next ${nx.type === "H" ? "high" : "low"} ${fmtT(nx.t)}` : ""}</div></div><div style="text-align:right"><b class="fn" style="font-size:34px">${b}</b><div class="mut small">bite now</div></div></div>
-    ${next && top ? `<div class="pick"><div class="mut small">Up next, ${next.start > n ? esc(inText(next.start - n)) : "on now"}</div><div class="nm">${esc(next.label)} at ${esc(top.sp.name)}</div><div class="small">${fmtT(next.start)}–${fmtT(next.end)} · ${esc(top.play.title)}</div><div class="small mut">Bring: ${esc(ROD[top.play.rod])}, ${esc(RIGBY[top.play.rig].name.toLowerCase())}, ${esc(top.play.bait.split(",")[0].toLowerCase())}</div><div class="row" style="margin-top:8px"><a class="btn sm" href="${mapsUrl(top.sp.maps)}" target="_blank" rel="noopener">Directions</a>${state.shared ? "" : `<button class="btn ghost sm" type="button" data-act="quickcatch">Log a catch</button>`}</div></div>` : ""}
-    ${bait ? `<p class="small" style="margin:10px 0 0"><b>Bait:</b> ${esc(bait.b.name)} ${fmtT(bait.start)}–${fmtT(bait.end)} (${esc(baitWord(bait.score).toLowerCase())})</p>` : ""}
-    ${ptxt ? `<p class="small" style="margin:8px 0 0">${esc(ptxt)}</p>` : ""}
+function rightNow(c) {
+  const n = new Date(), td = tideAt(n), b = Math.max(...KINDS.map(k => bite(n, k, c))), nx = TIDES.find(x => x.t > n && !x.est), w = condAt(n);
+  const bait = [todayYmd, addDays(todayYmd, 1)].flatMap(d => baitWindows(d)).find(x => !x.none && x.end > n && x.score >= 45 && inTrip(x.ymd, x.start));
+  const pt = w && w.presTrend, ptxt = pt == null ? "" : pt <= -4 ? `Air pressure is dropping fast (${pt.toFixed(1)} hPa in 3 hours): a front is coming, so bites can switch off.` : pt <= -1 ? `Air pressure is falling slowly (${pt.toFixed(1)} hPa in 3 hours): fish often feed hard before a change.` : pt >= 2.5 ? `Air pressure is rising fast (+${pt.toFixed(1)} hPa in 3 hours) after a change: bites can be slow for a while.` : "";
+  const cells = w ? [w.wind != null && ["Wind", `${Math.round(w.wind)}<small> km/h ${esc(dirTxt(w.dir))}</small>`], w.wave != null && ["Waves", `${w.wave.toFixed(1)}<small> m</small>`], w.sst != null && ["Water", `${Math.round(w.sst)}°`], w.temp != null && ["Air", `${Math.round(w.temp)}°`]].filter(Boolean) : [];
+  return `<section class="card nowcard"><div class="row">${tideClock()}<div class="sp"><div class="mut small">Right now</div><b style="font-size:18px">${td ? `Tide ${td.rising ? "rising" : "falling"}, <span class="nw">${td.h.toFixed(1)} m</span>` : "No tide data"}</b><div class="small mut">${nx ? `${nx.type === "H" ? "High" : "Low"} at ${fmtT(nx.t)}` : ""}</div></div><div style="text-align:right"><b class="fn" style="font-size:34px">${b}</b><div class="mut small">bite now</div></div></div>
+    ${cells.length ? `<div class="nowwx">${cells.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>` : ""}
+    ${wxWarn(36)}
+    ${ptxt ? `<p class="small" style="margin:10px 0 0">${esc(ptxt)}</p>` : ""}
+    ${bait ? `<p class="small mut" style="margin:10px 0 0">Next bait: <b style="color:var(--ink)">${esc(bait.b.name)}</b>, ${bait.ymd === todayYmd ? "" : "tomorrow "}${fmtT(bait.start)}–${fmtT(bait.end)} (${esc(baitWord(bait.score).toLowerCase())})</p>` : ""}
   </section>`;
 }
 function rToday() {
@@ -3519,52 +3680,54 @@ function rToday() {
   if (ymd > TRIP.end) notes.push("This day is after your trip.");
   if (ymd === "2026-12-24") notes.push("Full moon tonight: the biggest tides of your trip run from today to the 26th.");
   const approx = c.ext.some(e => e.approx);
-  const isToday = ymd === todayYmd;
-  let nowHtml = "";
-  if (isToday) nowHtml = upNext(c);
-  // on today, things that have already finished shrink to one quiet line so the page starts with what's next
-  const nowT = Date.now(), winsOn = isToday ? wins.filter(w => +w.end > nowT) : wins, winsDone = isToday ? wins.filter(w => +w.end <= nowT) : [];
-  const sessOn = isToday ? sess.filter(s => +s.end > nowT) : sess, sessDone = isToday ? sess.filter(s => +s.end <= nowT) : [];
-  if (false) {
-    const n = new Date(), td = tideAt(n), b = Math.max(...KINDS.map(k => bite(n, k, c)));
-    const nx = TIDES.find(x => x.t > n && !x.est);
-    nowHtml = `<div class="card"><div class="row"><div class="sp"><h3>Right now</h3><div class="mut small">${td ? `Tide ${td.rising ? "rising" : "falling"}, about ${td.h.toFixed(1)} m` : "No tide data"}${nx ? ` · next ${nx.type === "H" ? "high" : "low"} ${fmtT(nx.t)}` : ""}</div></div><div style="text-align:right"><b class="fn" style="font-size:30px">${b}</b><div class="mut small">bite score</div></div></div></div>`;
-  }
-  const fold = (title, sub, body, cls) => body ? `<details class="fold ${cls || ""}"><summary><span class="sp"><b>${title}</b>${sub ? `<small>${sub}</small>` : ""}</span></summary><div class="foldbody">${body}</div></details>` : "";
+  const isToday = ymd === todayYmd, nowT = Date.now(), H = isToday && ymd <= TRIP.end ? headline() : null, canFish = !state.shared && ymd >= todayYmd && ymd <= TRIP.end && nowT < +hm(TRIP.end, TRIP.leave);
+  // on today, sessions that have already finished shrink to one quiet line so the page starts with what's next
+  const sessOn = isToday ? sess.filter(s => +s.end > nowT + 25 * MIN) : sess, sessDone = isToday ? sess.filter(s => +s.end <= nowT + 25 * MIN) : [];
+  const winsOn = isToday ? wins.filter(w => +w.end > nowT) : wins, winsDone = isToday ? wins.filter(w => +w.end <= nowT) : [];
+  const nextDay = isToday && !sessOn.length && H && H.d !== ymd ? sessions(H.d).filter(s => s.picks.some(p => p.score > 0)).slice(0, 2) : [];
+  const f = state.fishing && isToday && !state.shared ? state.fishing : null, bw = bestWin(ymd), cf = confidence(ymd);
+  const h2 = f ? `Fishing at ${esc(SHORT[f.spot] || spotName(f.spot))}` : H ? esc(H.h) : `${WORD[st]} fishing day`;
+  const sub = f ? `${fmtDur(nowT - f.start)} in, ${state.catches.filter(x => x.time >= f.start).length} fish landed.`
+    : H ? `${esc(H.top.play.title)}${H.odds.length ? `. ${H.odds.slice(0, 2).map(([x, p]) => `<span class="nw">${esc(shortFish(x))} <b>${pct(p)}</b></span>`).join(", ")}` : ""}.`
+    : bw ? `Best: <b>${rng(bw.start, bw.end)}</b> (${esc(bw.why.join(", "))}).` : "";
+  const rs = reportStale();
   main.innerHTML = `<section class="card hero-card">
     ${skyScene(ymd)}
     <div class="hero">
       <div class="score" style="--p:${REDUCED ? sc : 0}" data-score="${sc}"><div><b>${REDUCED ? sc : 0}</b><small>/100</small></div></div>
       <div>
-        <div class="mut small">${esc(dayLabel(ymd, { weekday: "long", day: "numeric", month: "long" }))}</div>
-        <h2>${WORD[st]} fishing day</h2>
-        ${fishes(st)}
-        <div class="small">${(bw => bw ? `${isToday ? "Best still to come" : "Best"}: <b>${fmtT(bw.start)}–${fmtT(bw.end)}</b> (${esc(bw.why.join(", "))})` : isToday && wins.length ? "Today's best bite times are over." : "")(bestWin(ymd))}</div>
-        ${(cf => cf ? `<div class="small mut" style="margin-top:4px"><b style="color:var(--ink)">${cf.lvl} confidence</b>, from ${esc(cf.short)}</div>` : "")(confidence(ymd))}
+        <div class="mut small">${esc(dayLabel(ymd, { weekday: H || f ? "short" : "long", day: "numeric", month: "long" }))}${H || f ? `, ${WORD[st].toLowerCase()} day` : ""}</div>
+        <h2>${h2}</h2>
+        ${H || f ? "" : fishes(st)}
+        <div class="hsub">${sub}</div>
       </div>
     </div>
     ${notes.map(n => `<p class="small" style="margin:10px 0 0;color:var(--sand);font-weight:600">${esc(n)}</p>`).join("")}
-    ${ymd <= TRIP.end && ymd >= todayYmd && !state.shared && Date.now() < +hm(TRIP.end, TRIP.leave) ? `<button type="button" class="btn coral getfish" data-getfish="1">${ico("t_fish", 22)}<span>Get me a fish</span><small>The best spot, rig and bait from right now</small></button>` : ""}
+    ${canFish ? f ? `<button type="button" class="btn coral getfish" data-lvopen="1">${ico("t_fish", 22)}<span>Back to fishing mode</span><small>Log bites and fish, and see what to try next</small></button>`
+      : `<button type="button" class="btn coral getfish" data-getfish="1">${ico("t_fish", 22)}<span>Get me a fish</span><small>The best spot, rig and bait from right now</small></button>
+      ${isToday ? `<button type="button" class="btn ghost startbtn" data-lvopen="1">${ico("hook", 20)}I'm at the water: start fishing</button>` : ""}` : ""}
+    ${cf ? `<div class="small mut" style="margin-top:10px">${cf.lvl} confidence, from ${esc(cf.short)}.</div>` : ""}
   </section>
-  ${nowHtml}
+  ${isToday ? rightNow(c) : ""}
   <section class="card">
-    <div class="row"><h3 class="sp">Tides</h3></div>
+    <h3>Tides and bite times</h3>
     <svg id="tchart" class="chart" role="img" aria-label="Tide chart with bite times"></svg>
     <div class="tides">${c.ext.map(e => `<div class="${e.type}"><span class="small mut">${e.type === "H" ? "High" : "Low"}</span><b>${fmtT(e.t)}</b><span class="small">${e.h.toFixed(2)} m</span></div>`).join("") || `<div class="mut small" style="grid-column:1/-1">No tide data for this day. Open the app with signal to load forecast tides.</div>`}</div>
-    <details class="howto"><summary>How to read this chart</summary><p class="small mut">Shaded = night. Pink bands = best bite windows. Dashed orange lines = sunrise and sunset. Teal bars on top = moon feeding times. Orange strip = bite score through the day.${approx ? " Tides here are estimated from the forecast model." : ""}</p></details>
+    ${winsOn.map(w => `<div class="win"><div class="t">${rng(w.start, w.end)}</div><div class="sp small">${esc(cap1(w.why.join(", ")))}<div class="bar" style="margin-top:5px"><i style="width:${w.peak}%"></i></div></div></div>`).join("")}
+    ${!winsOn.length && !wins.length ? `<p class="mut small" style="margin:10px 0 0">You're travelling for most of this day.</p>` : ""}
+    ${winsDone.length ? `<p class="small mut" style="margin:10px 0 0">Best times already gone: ${winsDone.map(w => rng(w.start, w.end)).join(", ")}.</p>` : ""}
+    <details class="howto"><summary>How to read this chart</summary><p class="small mut">Shaded = night. Pink bands = best bite windows. Dashed lines = sunrise and sunset. Teal bars on top = moon feeding times. Orange strip = how good the bite is through the day. Slide your finger across for any time.${approx ? " Tides here are estimated from the forecast model." : ""}</p></details>
   </section>
-  <section class="card">
-    <h3 style="margin-bottom:8px">Best times ${isToday ? "today" : "this day"}</h3>
-    ${winsOn.length ? winsOn.map(w => `<div class="win"><div class="t">${fmtT(w.start)}–${fmtT(w.end)}</div><div class="sp small">${esc(w.why.join(", "))}<div class="bar" style="margin-top:5px"><i style="width:${w.peak}%"></i></div></div></div>`).join("") : isToday && wins.length ? `<p class="mut" style="margin:0">Today's best bite times are over.${(n => n ? ` Next: <b style="color:var(--ink)">${relDay(n.ymd, n.w.start)}, ${fmtT(n.w.start)}–${fmtT(n.w.end)}</b>.` : "")((() => { const d2 = addDays(todayYmd, 1); if (d2 > TRIP.end) return null; const w2 = windows(d2)[0]; return w2 ? { ymd: d2, w: w2 } : null; })())}</p>` : `<p class="mut">You're travelling for most of this day.</p>`}
-    ${winsDone.length ? `<p class="small mut" style="margin:8px 0 0">Earlier today: ${winsDone.map(w => `${fmtT(w.start)}–${fmtT(w.end)}`).join(", ")}</p>` : ""}
-  </section>
-  ${sessOn.map(rSession).join("")}
-  ${sessDone.length ? `<p class="small mut donel">Done for today: ${sessDone.map(s => { const tp = s.picks.find(p => p.score > 0); return `${esc(s.label.toLowerCase())}${tp ? ` at ${esc(SHORT[tp.sp.id] || tp.sp.name)}` : ""} (${fmtT(s.start)}–${fmtT(s.end)})`; }).join(", ")}.</p>` : ""}
-  ${isToday ? rReport() : ""}
+  ${sessOn.length ? `<h3 class="sechead foldhead">${isToday ? "Still to come today" : "Sessions"}</h3>` : nextDay.length ? `<h3 class="sechead foldhead">Tomorrow, ${esc(dayLabel(H.d, { weekday: "long", month: "long" }))}</h3>` : ""}
+  ${(sessOn.length ? sessOn : nextDay).map((s, i) => rSession(s, i === 0)).join("")}
+  ${sessDone.length ? `<p class="small mut donel">Done for today: ${sessDone.map(s => { const tp = s.picks.find(p => p.score > 0); return `${esc(s.label.toLowerCase())}${tp ? ` at ${esc(SHORT[tp.sp.id] || tp.sp.name)}` : ""} (${rng(s.start, s.end)})`; }).join(", ")}.</p>` : ""}
+  ${isToday && canFish ? alertsCard() : ""}
+  ${isToday && !rs ? rReport() : ""}
   <h3 class="sechead foldhead">More for ${isToday ? "today" : esc(dayLabel(ymd, { weekday: "long" }))}</h3>
-  ${ymd <= TRIP.end ? fold("Every spot, next 48 hours", "Heat map of where the bite is best", heatCard(ymd)) : ""}
-  ${fold("Bait and prawns", "When to pump nippers, rake pipis and net prawns", rBaitCard(ymd))}
-  ${fold("Sun and moon", `Sunrise ${fmtT(ev.sunrise)}, sunset ${fmtT(ev.sunset)}, ${esc(AST.phaseName(ev.illum.phase).toLowerCase())}`, `<section class="card"><div class="astro">
+  ${isToday && rs ? fold("report", "Local fishing report", `Nothing new since ${esc(rs)}`, () => rReport()) : ""}
+  ${ymd <= TRIP.end ? fold("heat", "Every spot, next 48 hours", "Heat map of where the bite is best", () => heatCard(ymd)) : ""}
+  ${fold("bait", "Bait and prawns", "When to pump nippers, rake pipis and net prawns", () => rBaitCard(ymd))}
+  ${fold("sun", "Sun and moon", `Sunrise ${fmtT(ev.sunrise)}, sunset ${fmtT(ev.sunset)}, ${esc(AST.phaseName(ev.illum.phase).toLowerCase())}`, () => `<section class="card"><div class="astro">
       <div><span class="mut small">Sunrise</span><b>${fmtT(ev.sunrise)}</b></div>
       <div><span class="mut small">Sunset</span><b>${fmtT(ev.sunset)}</b></div>
       <div class="row" style="gap:6px">${AST.moonSvg(ev.illum.phase, 34)}<div><span class="mut small">${esc(AST.phaseName(ev.illum.phase))}</span><b>${Math.round(ev.illum.fraction * 100)}%</b></div></div>
@@ -3573,21 +3736,28 @@ function rToday() {
       <div><span class="mut small">Major times</span><b>${[ev.transit, ev.under].filter(Boolean).sort((a, b) => a - b).map(fmtT).join(", ") || "–"}</b></div>
     </div>
     <p class="mut small" style="margin:8px 0 0">Major = moon overhead or underfoot (feeding window about 2 hours). Minor = moonrise and moonset (about 1 hour).</p></section>`)}
-  ${fold("Wind, swell and rain", state.useManual ? "Using conditions you set" : "Live forecast, or set it yourself", rConditions(ymd))}`;
+  ${fold("wx", "Wind, swell and rain", state.useManual ? "Using conditions you set" : "Live forecast, or set it yourself", () => rConditions(ymd))}
+  ${isToday && canFish && state.alerts.on ? fold("alerts", "Phone alerts", "On. Choose what buzzes you", () => `<section class="card">${alertsBody()}</section>`) : ""}`;
   requestAnimationFrame(() => { tideChart(ymd); countUp(); });
 }
-function rSession(s) {
+const cap1 = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+// a fold's contents are only worked out when it's opened, which keeps the page quick
+const LAZY = {};
+function fold(key, title, sub, body, cls) { LAZY[key] = body; return `<details class="fold ${cls || ""}" data-lazy="${key}"><summary><span class="sp"><b>${title}</b>${sub ? `<small>${sub}</small>` : ""}</span></summary><div class="foldbody"></div></details>`; }
+function fillLazy(d) { const k = d.dataset.lazy, b = k && d.querySelector(".foldbody"); if (!b || b.dataset.done || !LAZY[k]) return; b.dataset.done = "1"; b.innerHTML = LAZY[k](); }
+document.addEventListener("toggle", e => { const d = e.target; if (d instanceof HTMLDetailsElement && d.open && d.dataset.lazy) fillLazy(d); }, true);
+// the date of the newest local report if it's more than 4 days old, else null
+function reportStale() { const r = state.report; if (!r) return null; const ds = (r.sources || []).map(s => s.date && Date.parse(s.date + "T12:00:00+11:00")).filter(Boolean), last = ds.length ? Math.max(...ds) : 0; return last && Date.now() - last > 4 * 864e5 ? dayLabel(ymdOf(new Date(last)), { weekday: undefined, day: "numeric", month: "long" }) : null; }
+function rSession(s, open) {
   const top = s.picks.find(p => p.score > 0), alts = s.picks.filter(p => p !== top && p.score > 0).slice(0, 2);
-  const added = PV(state.day).added[s.key];
+  const added = PV(ymdOf(s.start)).added[s.key];
   if (!top) return `<section class="card sess"><h3>${esc(s.label)} <span>${fmtT(s.start)}–${fmtT(s.end)}</span></h3><p class="mut">Conditions look too rough everywhere for this session. Check again closer to the time.</p></section>`;
   const pl = top.play, rig = RIGBY[pl.rig];
-  return `<section class="card sess">
-    <h3>${esc(s.label)} <span>${fmtT(s.start)}–${fmtT(s.end)}</span></h3>
-    <div class="bar" style="margin-top:8px"><i style="width:${top.score}%"></i></div>
+  const bo = pl.fish.map(f => [f, sessChance(f, top.sp, s)]).sort((a, b) => b[1] - a[1])[0];
+  return `<details class="card sess" ${open ? "open" : ""}><summary><span class="sp"><b>${esc(s.label.replace(" session", ""))} ${rng(s.start, s.end)}</b><span class="small mut">${esc(SHORT[top.sp.id] || top.sp.name)}: ${esc(lcFirst(pl.title))}</span></span>${bo ? `<span class="npc"><b>${pct(bo[1]).slice(1)}</b><small>${esc(shortFish(bo[0]).toLowerCase())}</small></span>` : ""}</summary>
     <div class="pick">
       <div class="row"><span class="nm sp">${esc(top.sp.name)}</span><span class="safe ${top.saf.lvl}" title="${esc(top.saf.why)}">${esc(top.saf.txt)}</span></div>
-      <div class="mut small">${esc(top.sp.time)} · tide ${esc(top.tstate)}</div>
-      <p style="margin:8px 0 0;font-weight:700">${esc(pl.title)}</p>
+      <div class="mut small">${esc(top.sp.time)}, tide ${esc(top.tstate)}</div>
       <dl class="kv">
         <dt>Target</dt><dd>${pl.fish.map(f => `<a href="#guide" data-fish="${f}">${esc(FISHBY[f].name)}</a>`).join(", ")}</dd>
         <dt>Chance</dt><dd>${pl.fish.map(f => `<span class="nw">${esc(FISHBY[f].name.replace(/ \(.*\)/, ""))} <b class="pc">${pct(sessChance(f, top.sp, s))}</b></span>`).join(", ")}</dd>
@@ -3597,11 +3767,12 @@ function rSession(s) {
       </dl>
       <p class="small" style="margin:0">${esc(pl.tip)}</p>
       ${top.saf.lvl !== "go" ? `<p class="small" style="margin:6px 0 0;color:var(--warn)">${esc(top.saf.why)}</p>` : ""}
+      ${top.other ? `<p class="small" style="margin:8px 0 0"><b>Also here:</b> ${esc(lcFirst(top.other.title))}, ${top.other.fish.map(f => `<span class="nw">${esc(shortFish(f).toLowerCase())} <b class="pc">${pct(sessChance(f, top.sp, s))}</b></span>`).join(", ")}. ${esc(ROD[top.other.rod].split(" + ")[0])}, ${esc(lcFirst(top.other.bait))}.</p>` : ""}
       ${alts.length ? `<div class="alts">Also good: ${alts.map(a => `${esc(a.sp.name)} <span class="safe ${a.saf.lvl}">${esc(a.saf.txt)}</span>`).join(" · ")}</div>` : ""}
-      ${state.shared ? "" : `<div class="row" style="margin-top:10px"><button class="btn sm ${added ? "ghost" : ""}" type="button" data-addsess="${s.key}" data-spot="${top.sp.id}">${added ? "In your plan ✓" : "Add to plan"}</button></div>`}
+      ${state.shared ? "" : `<div class="row" style="margin-top:10px"><button class="btn sm ${added ? "ghost" : ""}" type="button" data-addsess="${s.key}" data-sday="${ymdOf(s.start)}" data-spot="${top.sp.id}">${added ? "In your plan ✓" : "Add to plan"}</button></div>`}
       ${gamePlan(s, top)}
     </div>
-  </section>`;
+  </details>`;
 }
 function rConditions(ymd) {
   const old6 = () => { const s0 = dayStart(ymd).valueOf(), hrs = [6, 9, 12, 15, 18, 21]; return `<div class="hours" style="margin-top:10px">${hrs.map(h => { const w = state.wx.hours[s0 + h * HR]; if (!w) return `<div><span class="mut">${h > 12 ? h - 12 + "pm" : h + (h === 12 ? "pm" : "am")}</span><b>–</b></div>`; return `<div><span class="mut">${h > 12 ? h - 12 + "pm" : h + (h === 12 ? "pm" : "am")}</span><b>${w.wind != null ? arrow(w.dir) + " " + Math.round(w.wind) : "–"}</b>${dirTxt(w.dir)} km/h<br><b>${w.wave != null ? w.wave.toFixed(1) + " m" : "–"}</b>waves${w.rain != null ? `<br>${w.rain}% rain` : ""}</div>`; }).join("")}</div>`; };
@@ -3732,11 +3903,12 @@ function rSimpleToday() {
   const t = ymd === todayYmd ? new Date() : new Date(dayStart(ymd).valueOf() + 12 * HR), w = condAt(t);
   const isT = ymd === todayYmd;
   main.innerHTML = `<div class="simp">
-    <section class="card hero-card">${skyScene(ymd)}<div class="mumhi">${who ? esc(who) + "'s fishing trip" : "Eden fishing trip"}</div><div class="mut">${esc(dayLabel(ymd, { weekday: "long", day: "numeric", month: "long" }))} · ${ymd <= TRIP.end ? `Day ${DAYS.indexOf(ymd) + 1} of ${DAYS.filter(d => d <= TRIP.end).length}` : "After the trip"} · Eden</div>
+    <section class="card hero-card">${skyScene(ymd)}<div class="mumhi">${who ? esc(who) + "'s fishing trip" : "Eden fishing trip"}</div><div class="mut">${esc(dayLabel(ymd, { weekday: "long", day: "numeric", month: "long" }))}, ${ymd <= TRIP.end ? `day ${DAYS.indexOf(ymd) + 1} of ${DAYS.filter(d => d <= TRIP.end).length}` : "after the trip"}</div>
       <h2 style="margin-top:6px">${WORD[st]} fishing day</h2>${fishes(st)}
       <p class="say">${(bw => bw ? `The ${isT ? "next " : ""}best fishing time is <b>${fmtT(bw.start)} to ${fmtT(bw.end)}</b>.` : isT && wins.length ? "The best fishing times today are over." : "Travel day.")(bestWin(ymd))}</p></section>
     ${isT ? simpleNow(who) : ""}
     <section class="card"><h3 class="mh">${MI.cal}${who ? esc(who) + "'s plan" : "The plan"} ${isT ? "today" : "this day"}</h3><button class="btn coral addbig" type="button" data-addopen="1" data-addday="${ymd}">＋ Add to the plan</button>${simplePlanList(ymd)}</section>
+    ${isT && ymd <= TRIP.end ? (state.alerts.on ? "" : alertsCard()) : ""}
     ${isT ? askCard(true) : ""}
     ${simpleLatest(who)}
     ${w && w.src === "live" ? `<section class="card"><h3 class="mh">${MI.wx}Weather ${isT ? "now" : "at midday"}</h3>
@@ -3845,14 +4017,19 @@ function fishVal(s, pf, sp) {
   return clamp(v * 1.12, 0, 1);
 }
 const fishSpots = fid => SPOTS.filter(sp => sp.fish.includes(fid) || sp.plays.some(p => p.fish.includes(fid)));
-const chanceFor = (fid, q) => clamp(1 - Math.pow(1 - (CATCHBASE[fid] || 0.2), Math.pow(Math.max(q, 0) / 0.8, 1.6)), 0.01, 0.95);
+const chanceRaw = (fid, q) => clamp(1 - Math.pow(1 - (CATCHBASE[fid] || 0.2), Math.pow(Math.max(q, 0) / 0.8, 1.6)), 0.01, 0.95);
+// the same chance after checking it against how your own sessions really went (see calib)
+function chanceFor(fid, q) { const p = chanceRaw(fid, q), m = calib().m[fid]; return m ? clamp(1 - Math.pow(1 - p, m), 0.01, 0.95) : p; }
 const pct = p => "~" + (p < 0.1 ? Math.max(1, Math.round(p * 100)) : Math.round(p * 20) * 5) + "%";
 const tripOdds = (plan, n) => 1 - plan.slice(0, n).reduce((a, r) => a * (1 - r.chance), 1);
 function sessChance(fid, sp, ses) {
+  return chanceQ(fid, sp, ses, chanceFor);
+}
+function chanceQ(fid, sp, ses, fn) {
   const pf = FISHPREF[fid]; if (!pf) return 0;
   const sl = daySlots(ymdOf(ses.start)).filter(x => x.t >= ses.start && x.t < ses.end);
   if (!sl.length) return 0;
-  return chanceFor(fid, sl.reduce((a, x) => a + fishVal(x, pf, sp), 0) / sl.length);
+  return fn(fid, sl.reduce((a, x) => a + fishVal(x, pf, sp), 0) / sl.length);
 }
 function fishPlan(fid) { return FP[fid] || (FP[fid] = fishPlan0(fid)); }
 function fishPlan0(fid) {
@@ -4432,7 +4609,7 @@ document.addEventListener("click", async e => {
   if (ds.addall) { const d = ds.addall, pl = P(d); for (const s2 of sessions(d)) if (!pl.added[s2.key] && +s2.end > Date.now()) { const top = s2.picks.find(p => p.score > 0); pl.added[s2.key] = { spot: top ? top.sp.id : null }; } savePlan(); const y = window.scrollY; render(); window.scrollTo(0, y); toast("Sessions added"); return; }
   if (ds.addtarget) { const [d, a, b, sp, fi] = ds.addtarget.split("|"), pl = P(d); pl.blocks.push({ id: "t" + Date.now(), type: "fish", title: `${FISHBY[fi].name} at ${SPOTBY[sp].name}`, start: a, end: b, spot: sp }); savePlan(); toast("Added to your plan for " + dayLabel(d)); el.textContent = "In your plan ✓"; el.disabled = true; return; }
   if (ds.rig) { e.preventDefault(); state.gsec = "rigs"; state.gq = ""; state.openRig = ds.rig; go("guide"); return; }
-  if (ds.addsess) { const pl = P(state.day); if (pl.added[ds.addsess]) delete pl.added[ds.addsess]; else pl.added[ds.addsess] = { spot: ds.spot }; savePlan(); render(); toast(pl.added[ds.addsess] ? "Added to your plan" : "Removed from your plan"); return; }
+  if (ds.addsess) { const pl = P(ds.sday || state.day); if (pl.added[ds.addsess]) delete pl.added[ds.addsess]; else pl.added[ds.addsess] = { spot: ds.spot }; savePlan(); render(); toast(pl.added[ds.addsess] ? "Added to your plan" : "Removed from your plan"); return; }
   if (ds.plantoggle) { const [d, k] = ds.plantoggle.split("|"), pl = P(d); if (pl.added[k]) delete pl.added[k]; else { const s = sessions(d).find(x => x.key === k), top = s && s.picks.find(p => p.score > 0); pl.added[k] = { spot: top ? top.sp.id : null }; } savePlan(); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
   if ("editblock" in ds) { state.editBlock = ds.editblock || null; const y = window.scrollY; render(); window.scrollTo(0, y); if (state.editBlock) { const n = $("#eb-n"); if (n) n.focus({ preventScroll: true }); } return; }
   if (ds.delblock) { const [d, id] = ds.delblock.split("|"), pl = P(d); pl.blocks = pl.blocks.filter(b => b.id !== id); savePlan(); const y = window.scrollY; render(); window.scrollTo(0, y); return; }
@@ -4465,7 +4642,7 @@ document.addEventListener("click", async e => {
   if (act === "locate") locateMe();
   if (act === "ics") icsExport();
   if (act === "sesstart") { const s = $("#ses_spot"); startFishing(s ? s.value : "snugcove"); }
-  if (act === "sesstop") stopFishing();
+  if (act === "sesstop") lvOpen("stop");
   if (act === "closeshare") { state.shared = null; try { history.replaceState(null, "", location.pathname + location.hash); } catch (err) {} if (store.get("ef_simple", null) === null) state.simple = null; render(); }
   if (act === "share") { await shareNow(el); }
   if (act === "golive") await makeLive();
@@ -4602,7 +4779,7 @@ function dodgeBadges() {
   let lift = 0;
   const kids = [...document.body.children, ...[...document.documentElement.children].filter(x => x !== document.body && x !== document.head)];
   for (const el of kids) {
-    if (el.id === "tabs" || el.id === "toast" || el.id === "viewmenu" || el.id === "sharebar" || el.id === "days" || el.id === "main" || el.id === "totop" || el.id === "sheet" || el.id === "askbtn" || el.id === "chat" || el.classList.contains("confetti") || el.classList.contains("top") || el.tagName === "SCRIPT") continue;
+    if (el.id === "live" || el.id === "tabs" || el.id === "toast" || el.id === "viewmenu" || el.id === "sharebar" || el.id === "days" || el.id === "main" || el.id === "totop" || el.id === "sheet" || el.id === "askbtn" || el.id === "chat" || el.classList.contains("confetti") || el.classList.contains("top") || el.tagName === "SCRIPT") continue;
     let cs; try { cs = getComputedStyle(el); } catch (e) { continue; }
     if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") continue;
     const r = el.getBoundingClientRect();
@@ -4626,8 +4803,12 @@ async function start(d) {
   if (d && d.logForm) { state.logForm = true; state.draft = d.draft || null; if (d.editId && state.catches.some(c => c.id === d.editId)) state.editId = d.editId; }
   const t = location.hash.slice(1) || (d && d.tab);
   if (TABS.includes(t)) state.tab = t;
-  if (!state.shared) await refreshLive();
+  // draw straight away from what's saved on the phone; a family phone shows the last plan it saw, then catches up
+  const linked = !!state.shared, cached = !linked && !state.ownerKey && canLive ? store.get("ef_livecache", null) : null;
+  if (cached && cached.plan) { const sh = cleanShared(cached.plan); if (sh) { sh.live = true; sh.updated = cached.updated; state.shared = sh; } }
+  if (Array.isArray(store.get("ef_fam", null)) && !state.fam) state.fam = cleanFam(store.get("ef_fam", []));
   render(); netStatus(); loadWx(false);
+  if (!linked) { const before = JSON.stringify(state.shared); await refreshLive(); if (JSON.stringify(state.shared) !== before) { resetCache(); safeRender(); } }
   if (state.ownerKey && canLive) { pushNow(); liveGet().then(() => safeRender()); }
   const reLive = async () => { if (document.visibilityState === "visible" && state.shared && state.shared.live) { await refreshLive(); const y = window.scrollY; render(); window.scrollTo(0, y); } };
   setInterval(reLive, 5 * MIN);
@@ -4648,7 +4829,7 @@ async function start(d) {
   setInterval(() => { if (!state.fishing) return; document.querySelectorAll(".ses-time").forEach(e => { e.textContent = clockDur(Date.now() - state.fishing.start); }); }, 20000);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") importInbox(); });
 }
-if (hot && hot.ready) hot.ready(start); else start({});
+// start() is called at the very end of the last script, once everything it uses exists
 
 // offline support (works on Netlify; ignored where service workers aren't allowed)
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {} }
@@ -5120,7 +5301,7 @@ document.addEventListener("keydown", e => {
 });
 document.addEventListener("input", e => { if (e.target && e.target.id === "chatin") { e.target.style.height = "auto"; e.target.style.height = Math.min(120, e.target.scrollHeight) + "px"; } });
 
-window.addEventListener("scroll", () => { const b = $("#askbtn"); if (b) b.classList.toggle("mini", window.scrollY > 260); }, { passive: true });
+
 
 // ===================== AI tools: Fish ID, Lures, Bait =====================
 state.scans = (store.get("ef_scans", []) || []).filter(x => x && x.r).slice(0, 12);
@@ -5479,7 +5660,7 @@ function pinsFor(spid, n) {
 }
 function planSteps(P, win) {
   const sp = P.sp, pl = P.play, rig = RIGBY[pl.rig], fids = P.ch.slice(0, 3).map(x => x[0]), bait = myBaitFor(fids, pl.bait), pins = pinsFor(sp.id, 2), steps = [];
-  steps.push(`Get to <b>${esc(sp.name)}</b> (${esc(sp.time)}).`);
+  steps.push(`Get to <b>${esc(sp.name)}</b>: ${esc(lcFirst(sp.time))}.`);
   steps.push(`Rig up: <b>${esc(rig ? rig.name : "running sinker rig")}</b> on the ${esc(ROD[pl.rod] || ROD.light)}.`);
   steps.push(`Bait: <b>${esc(bait.text)}</b>${bait.mine ? " (you've got this)" : ""}.`);
   if (pins.length) steps.push(`Start here: <b>${esc(pins[0].h[3])}</b>. ${esc(pins[0].h[4])}`);
@@ -5494,7 +5675,7 @@ function nowPlanCard(P, label, win, open) {
     <p class="small" style="margin:10px 0 6px">${top}</p>
     ${P.saf.lvl !== "go" ? `<p class="small" style="margin:0 0 8px;color:${P.saf.lvl === "no" ? "var(--bad)" : "var(--warn)"}">${esc(P.saf.txt)}: ${esc(P.saf.why)}</p>` : ""}
     <ol class="nsteps">${steps.map(s => `<li>${s}</li>`).join("")}</ol>
-    <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><a class="btn sm" href="${dirUrl(sp)}" target="_blank" rel="noopener">Directions</a>${pins.length ? `<button type="button" class="btn ghost sm" data-chatgo="pin:${sp.id}|${pins[0].i}">Show on map</button>` : ""}${state.shared ? "" : `<button type="button" class="btn ghost sm" data-luplan="${esc(JSON.stringify({ d: ymdOf(win.start), start: fmtT0(win.start), mins: Math.round((win.end - win.start) / MIN), title: P.sure ? "Baitfish at the wharf" : (P.ch[0] ? shortFish(P.ch[0][0]) + " at " + (SHORT[sp.id] || sp.name) : "Fishing"), place: sp.name }))}">＋ Plan</button>`}</div></details>`;
+    <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><a class="btn sm" href="${dirUrl(sp)}" target="_blank" rel="noopener">Directions</a>${state.shared ? "" : `<button type="button" class="btn coral sm" data-lvopen="${sp.id}|${P.sure ? "bread" : ""}">I'm there, start</button>`}${pins.length ? `<button type="button" class="btn ghost sm" data-chatgo="pin:${sp.id}|${pins[0].i}">Show on map</button>` : ""}${state.shared ? "" : `<button type="button" class="btn ghost sm" data-luplan="${esc(JSON.stringify({ d: ymdOf(win.start), start: fmtT0(win.start), mins: Math.round((win.end - win.start) / MIN), title: P.sure ? "Baitfish at the wharf" : (P.ch[0] ? shortFish(P.ch[0][0]) + " at " + (SHORT[sp.id] || sp.name) : "Fishing"), place: sp.name }))}">＋ Plan</button>`}</div></details>`;
 }
 function fixerHtml(spType) {
   const ft = FIXTYPE[spType];
@@ -5546,6 +5727,383 @@ function cleanCook(fid) {
   const C = CLEANCOOK[fid]; if (!C) return "";
   return `<div class="cc">${[["Keep it fresh", C.keep], ["Clean it", C.clean], ["Cook it", C.cook]].filter(x => x[1]).map(([a, b]) => `<p class="small" style="margin:4px 0"><b>${a}:</b> ${esc(b)}</p>`).join("")}</div>`;
 }
+
+
+
+// ===================== learning from every session: bites, lost fish, blanks =====================
+// events: bites, lost fish and fresh baits, logged from fishing mode (landed fish live in the catch log)
+state.events = (store.get("ef_events", []) || []).filter(e => e && +e.t && ["bite", "lost", "bait"].includes(e.k)).slice(-600);
+function saveEvents() { store.set("ef_events", state.events); CAL = null; FP = {}; FDC = {}; }
+const spotFish = sp => [...new Set(sp.fish.concat(sp.plays.flatMap(p => p.fish)))].filter(f => FISHPREF[f] && FISHBY[f]);
+// For each fish: how often the app expected you to catch one across your real sessions, against how often you did.
+// A lost fish you named counts as most of a catch (it was there and it ate). Not catching squid means nothing if you weren't
+// fishing for squid, so a session counts fully only for fish the bait suits, half when the bait wasn't recorded, and barely
+// otherwise. All of it is pulled towards "no change" by four sessions' worth of prior, so one night can't swing it far.
+function calib() {
+  if (CAL) return CAL;
+  CAL = { m: {}, rows: [], n: 0 };
+  if (state.shared || !state.sessions) return CAL;
+  const E = {}, S = {}, N = {}, WE = {}, WS = {}, live = state.fishing ? state.fishing.start : -1;
+  const ex = exposure().filter(s => SPOTBY[s.spot] && s.t1 - s.t0 >= 20 * MIN && s.t0 !== live && fast(s.t0));
+  for (const s of ex) {
+    const sp = SPOTBY[s.spot], hrs = (s.t1 - s.t0) / HR, ses = { start: new Date(s.t0), end: new Date(s.t1) }, inS = t => t >= s.t0 - 10 * MIN && t <= s.t1 + 10 * MIN;
+    for (const f of spotFish(sp)) {
+      const raw = chanceQ(f, sp, ses, chanceRaw); if (!raw) continue;
+      const got = state.catches.some(c => c.fish === f && c.spot === s.spot && inS(c.time)), lost = !got && state.events.some(e => e.k === "lost" && e.fish === f && e.spot === s.spot && inS(e.t));
+      const e = 1 - Math.pow(1 - raw, clamp(hrs / 2, 0.25, 3)), g = got ? 1 : lost ? 0.7 : 0, bf = s.bait === "live" ? ["kingfish", "salmon", "snapper", "mulloway", "tailor"] : s.bait && BAITKITBY[s.bait] ? BAITKITBY[s.bait].fish : null;
+      const w = !bf || !bf.length ? 0.5 : bf.includes(f) ? 1 : 0.15;
+      E[f] = (E[f] || 0) + e; S[f] = (S[f] || 0) + g; N[f] = (N[f] || 0) + 1; WE[f] = (WE[f] || 0) + w * e; WS[f] = (WS[f] || 0) + w * g;
+    }
+  }
+  for (const f of Object.keys(E)) { CAL.m[f] = clamp((WS[f] + 4) / (WE[f] + 4), 0.65, 1.6); CAL.rows.push({ f, n: N[f], e: E[f], s: S[f], m: CAL.m[f] }); }
+  CAL.n = ex.length;
+  return CAL;
+}
+function trackCard() {
+  const C = calib(); if (C.n < 1) return "";
+  const rows = C.rows.filter(r => r.s > 0 || r.e >= 0.35).sort((a, b) => b.s - a.s || b.e - a.e).slice(0, 8); if (!rows.length) return "";
+  const word = m => { const d = Math.round((m - 1) * 100); return Math.abs(d) < 3 ? "same" : (d > 0 ? "+" : "−") + Math.abs(d) + "%"; };
+  const up = rows.filter(r => r.m >= 1.03).map(r => shortFish(r.f).toLowerCase()), dn = rows.filter(r => r.m <= 0.97).map(r => shortFish(r.f).toLowerCase()), lst = a => a.length > 2 ? a.slice(0, 2).join(", ") + " and more" : a.join(" and ");
+  return `<section class="card"><h3>Is the app right?</h3>
+    <p class="small" style="margin:6px 0 10px">${C.n < 4 ? `Early days: it's checked itself against ${C.n} session${C.n > 1 ? "s" : ""}, so it has only nudged things.` : `Checked against ${C.n} of your sessions.`}${up.length ? ` Raised: ${esc(lst(up))}.` : ""}${dn.length ? ` Lowered: ${esc(lst(dn))}.` : ""}</p>
+    <div class="trk"><div class="trh"><span>Fish</span><span>Expected in</span><span>Caught in</span><span>Change</span></div>
+    ${rows.map(r => `<div><b>${esc(shortFish(r.f))}</b><span>${r.e.toFixed(1)} of ${r.n}</span><span>${Number.isInteger(r.s) ? r.s : r.s.toFixed(1)} of ${r.n}</span><span class="${r.m >= 1.03 ? "up" : r.m <= 0.97 ? "dn" : ""}">${word(r.m)}</span></div>`).join("")}</div>
+    <details class="howto"><summary>How this works</summary><p class="small mut">Each time you fish, the app adds up the chance it gave each fish at that spot and compares it with what you landed. A fish you hooked, named and lost counts as 0.7 of a catch. Sessions where you set your bait teach it the most, because it then knows which fish you were really trying for. Blanks count too, so start fishing mode even when it's slow.</p></details></section>`;
+}
+
+// ===================== weather that changes your plans =====================
+// scans the hourly forecast for a southerly change, storms, gales, heavy rain or a rising swell
+function wxEvents(t0, t1) {
+  const H = state.wx && state.wx.hours; if (!H || state.useManual) return [];
+  const out = [], last = {}, south = d => d != null && d >= 140 && d <= 240;
+  const add = (k, t, h, x) => { if (last[k] && t - last[k] < 12 * HR) return; last[k] = t; out.push({ k, t, h, x }); };
+  for (let k = Math.floor(t0 / HR) * HR; k <= t1; k += HR) {
+    const o = H[k], p = H[k - HR], b = H[k - 3 * HR] || p; if (!o || !p) continue;
+    const at = `about ${fmtT(new Date(k)).replace(":00", "")}`;
+    if (o.code >= 95 && !(p.code >= 95)) add("storm", k, `Storms ${at}`, "Get off the water, beach and rocks before then: carbon rods conduct lightning.");
+    if (south(o.dir) && b && b.dir != null && !south(b.dir) && (o.gust || o.wind || 0) >= 35 && (o.wind || 0) - (b.wind || 0) >= 6) add("south", k, `Southerly change ${at}`, `The wind swings south and gusts to about ${Math.round(Math.max(o.gust || o.wind, (H[k + HR] || {}).gust || 0))} km/h. Be off the rocks and open beaches before then. Snug Cove and Lake Curalo stay fishable the longest.`);
+    if ((o.gust || 0) >= 60 && !((p.gust || 0) >= 60)) add("gale", k, `Gusts over 60 km/h ${at}`, "Too windy to fish safely in the open. Secure tents and gear.");
+    if ((o.wave || 0) >= 2.5 && !((p.wave || 0) >= 2.5)) add("swell", k, `Swell over 2.5 m ${at}`, "Stay off all rock spots and out of the shorebreak. Fish the wharf or the lake.");
+    if ((o.pmm || 0) >= 4 && !((p.pmm || 0) >= 4)) add("rain", k, `Heavy rain ${at}`, "Pack a jacket and a dry bag for your phone.");
+  }
+  return out;
+}
+function wxWarn(hours) {
+  const ev = wxEvents(Date.now(), Date.now() + hours * HR); if (!ev.length) return "";
+  return ev.slice(0, 2).map(e => `<div class="wxw ${["rain"].includes(e.k) ? "" : "hot"}">${ico(e.k === "rain" ? "rain" : "warn", 22)}<div><b>${esc(ymdOf(new Date(e.t)) === todayYmd ? e.h : e.h + " tomorrow")}</b><span>${esc(e.x)}</span></div></div>`).join("");
+}
+
+// ===================== the one answer: where to be now or next =====================
+function headline() {
+  const n = Date.now(); let next = null;
+  for (const d of [todayYmd, addDays(todayYmd, 1)]) {
+    if (d > TRIP.end) break;
+    for (const s of sessions(d)) { if (+s.end - n < 25 * MIN || next) continue; const top = s.picks.find(p => p.score > 0); if (top) next = { s, top, d }; }
+  }
+  if (!next) return null;
+  const { s, top, d } = next, on = +s.start <= n, spot = SHORT[top.sp.id] || top.sp.name;
+  const odds = top.play.fish.map(f => [f, sessChance(f, top.sp, on ? { start: new Date(n), end: s.end } : s)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  return { s, top, d, on, spot, odds, h: on ? `Fish ${spot} until ${fmtT(s.end)}` : d === todayYmd ? `${spot} at ${fmtT(s.start)}` : `Tomorrow: ${spot} at ${fmtT(s.start)}` };
+}
+
+// ===================== fishing mode =====================
+const LV = { open: false, pane: "main", tip: 0, cid: null, len: null, wl: null, buzz: 0, sum: null, spot: null, bait: null, play: null };
+const LIVEBAIT = { id: "live", name: "Live yakka" };
+const lvBaits = () => [LIVEBAIT, ...BAITKIT];
+const lvBaitName = id => ((lvBaits().find(b => b.id === id) || {}).name || "").replace(/ \(.*\)/, "");
+const isLive = () => !!state.fishing && (state.fishing.bait === "live" || state.fishing.bait === "slimy");
+async function lvWake(on) {
+  try {
+    if (on && "wakeLock" in navigator && document.visibilityState === "visible") { if (!LV.wl) { LV.wl = await navigator.wakeLock.request("screen"); LV.wl.addEventListener("release", () => { LV.wl = null; }); } }
+    else if (!on && LV.wl) { const w = LV.wl; LV.wl = null; await w.release(); }
+  } catch (e) { LV.wl = null; }
+}
+function lvOpen(pane, pref) {
+  if (state.shared) return;
+  Object.assign(LV, { pane: pane || (state.fishing ? "main" : "setup"), tip: 0, cid: null, len: null }, pref || {});
+  if (!state.fishing && !LV.spot) { const h = headline(), l = state.sessions[state.sessions.length - 1]; LV.spot = h && h.on ? h.top.sp.id : l ? l.spot : h ? h.top.sp.id : "snugcove"; }
+  if (!LV.open) { LV.open = true; try { history.pushState({ live: 1 }, ""); } catch (e) {} }
+  document.body.classList.add("liveon"); lvRender(); if (state.fishing) lvWake(true);
+}
+function lvClose(pop) {
+  if (!LV.open) return;
+  LV.open = false; $("#live").hidden = true; $("#live").innerHTML = ""; document.body.classList.remove("liveon"); lvWake(false);
+  if (!pop && history.state && history.state.live) { try { history.back(); } catch (e) {} }
+  LV.spot = null; LV.play = null; const y = window.scrollY; render(); window.scrollTo(0, y);
+}
+window.addEventListener("popstate", () => { if (LV.open && !(history.state && history.state.live)) lvClose(true); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && LV.open && state.fishing) { lvWake(true); lvRender(); } });
+setInterval(() => { if (LV.open && LV.pane === "main" && document.visibilityState === "visible") lvRender(); }, 20000);
+
+function lvStart() {
+  state.fishing = { start: Date.now(), spot: LV.spot, bait: LV.bait || null, baitAt: Date.now(), rig: LV.play || null };
+  saveSessions(); LV.pane = "main"; LV.tip = 0; LV.buzz = 0; lvRender(); lvWake(true);
+}
+const lvSince = () => { const f = state.fishing, t0 = f ? f.start : 0; const cs = state.catches.filter(c => c.time >= t0), ev = state.events.filter(e => e.t >= t0); return { cs, bites: ev.filter(e => e.k === "bite"), lost: ev.filter(e => e.k === "lost") }; };
+function lvEvent(k, fish) { const f = state.fishing; if (!f) return null; const e = { id: k[0] + Date.now().toString(36), t: Date.now(), k, spot: f.spot, fish: fish || null, bait: f.bait || null }; state.events.push(e); saveEvents(); return e; }
+const buzz = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+const baitMins = () => isLive() ? 20 : state.fishing && state.fishing.bait === "lures" ? 0 : 12;
+
+// ----- the coach: the most useful thing to do right now, most urgent first -----
+function coach() {
+  const f = state.fishing, sp = SPOTBY[f.spot], n = Date.now(), c = ctx(todayYmd), out = [], S = lvSince(), saf = safety(sp, condAt(new Date(n)));
+  const tip = (h, t, lvl, act) => out.push({ h, t, lvl: lvl || "", act: act || null });
+  const lastC = Math.max(0, ...S.cs.map(x => x.time)), lastL = S.lost.length ? S.lost[S.lost.length - 1] : null, lastB = Math.max(0, ...S.bites.map(x => x.t));
+  const quiet = (n - Math.max(f.start, lastC, lastL ? lastL.t : 0, lastB)) / MIN, live = isLive(), yakkaIn = S.cs.some(x => ["yakka", "slimy"].includes(x.fish)), kingSpot = spotFish(sp).includes("kingfish");
+  if (saf.lvl === "no") tip("Time to pack up", saf.why, "bad");
+  const we = wxEvents(n, n + 90 * MIN).find(e => e.k !== "rain"); if (we) tip(we.h, we.x, "warn");
+  if (lastL && n - lastL.t < 12 * MIN && lastL.t > lastC) {
+    if (live || lastL.fish === "kingfish") tip("Straight back in with a fresh live bait", "Kingfish travel in packs, so another could be right there. Feel the last metre of leader first: if it's rough, cut it off and re-tie. Next hook-up, keep it bent and pull it away from the pylons early.", "go");
+    else tip("Check the hook and leader, then go again", "Run the point over your thumbnail (it should dig in) and re-tie if the leader is rough. Keep the rod bent all the way in: most fish come off when the line goes slack near the end.", "go");
+  }
+  const missed = S.bites.filter(e => e.t > Math.max(lastC, lastL ? lastL.t : 0) && n - e.t < 25 * MIN).length;
+  if (missed >= 2) {
+    if (live) tip("Don't strike", "With a circle hook, let it run 2 to 3 seconds, then wind until the rod loads up and lift. Hook the yakka through the top of the nose so the point is clear of the bait.", "go");
+    else tip("Go smaller", "Bites with no hook-up usually means small mouths. Drop a hook size, use a piece of bait half as big, and leave the hook point showing.", "go");
+  }
+  if (lastC && n - lastC < 8 * MIN && !missed) {
+    const lc = S.cs.slice().sort((a, b) => b.time - a.time)[0];
+    if (["yakka", "slimy"].includes(lc.fish) && kingSpot && !live) tip("You've got kingfish bait", "Put that one out live on the surf rod: 5/0 to 6/0 circle hook through the top of the nose, 40 to 60 lb leader, off the deep side.", "go");
+    else tip("Straight back in the same spot", `${esc0(shortFish(lc.fish))} usually hang around in a group. Same bait, same cast, quickly.`, "go");
+  }
+  const bm = baitMins(), baitAge = (n - (f.baitAt || f.start)) / MIN;
+  if (bm && baitAge >= bm) tip(live ? "Check your live bait" : "Put a fresh bait on", live ? `It's been out ${Math.round(baitAge)} minutes. A tired yakka gets ignored: swap it for a lively one.` : `This one's been in ${Math.round(baitAge)} minutes. Washed-out or stripped bait catches nothing.`, "go", { l: "Done, fresh bait on", a: "rebait" });
+  const nx = TIDES.find(x => +x.t > n && !x.est), mins = nx ? (nx.t - n) / MIN : 999;
+  if (mins <= 25) tip(`Tide turns at ${fmtT(nx.t)}`, `Bites often stop around ${nx.type === "H" ? "high" : "low"} water while the current dies, then start again. Rebait now and be ready when it starts to run ${nx.type === "H" ? "out" : "back in"}.`);
+  const pk = lvPeak(sp);
+  if (pk && pk.in > 10 && pk.in <= 75 && pk.v - pk.now >= 6) tip(`Best bite is coming at ${fmtT(new Date(pk.t))}`, "Have a fresh bait in the water ten minutes before, and don't move spots until it's over.");
+  const pins = pinsFor(sp.id, 4), ft = FIXTYPE[sp.type] || [];
+  const here = spotOdds(sp, { start: new Date(n), end: new Date(Math.min(n + 2 * HR, +dayStart(addDays(todayYmd, 1)) - MIN)) }, BAITFISH).any;
+  if (quiet >= 45) {
+    const alt = SPOTS.filter(s => s.area === "eden" && s !== sp).map(s => ({ s, saf: safety(s, condAt(new Date(n))), any: spotOdds(s, { start: new Date(n), end: new Date(Math.min(n + 2 * HR, +dayStart(addDays(todayYmd, 1)) - MIN)) }, BAITFISH).any * ({ walk: 1, near: .97, drive: .92, far: .7 }[s.access] || .85) })).filter(x => x.saf.lvl === "go").sort((a, b) => b.any - a.any)[0];
+    if (alt && alt.any > here + 0.08) tip(`Move to ${SHORT[alt.s.id] || alt.s.name}`, `${Math.round(quiet)} minutes with nothing. Your chance of a fish there is about ${Math.round(alt.any * 100)}%, against ${Math.round(here * 100)}% here.`, "", { l: `I've moved to ${SHORT[alt.s.id] || alt.s.name}`, a: "move:" + alt.s.id });
+  }
+  const pin = (h, p) => tip(h, `${p.h[3]}. ${p.h[4]}`, "", { l: "Show on map", a: `pin:${sp.id}|${p.i}` });
+  if (quiet >= 20 && pins[1]) pin({ wharf: "Shift along the wharf", beach: "Shift to another gutter", estuary: "Shift along the bank", rocks: "Shift along the rocks" }[sp.type] || "Shift along a bit", pins[1]);
+  if (quiet < 20 && !lastC && pins[0]) pin("Best place to start", pins[0]);
+  const FH = { beach: ["Find the gutter", "Keep walking"], estuary: ["Fish the edges", "Slow it down"], wharf: ["Get tight to the pylons", "Fish under the lights"], rocks: ["Fish the edge of the wash", "Check the sea first"] }[sp.type] || [];
+  ft.forEach((x, i) => tip(FH[i] || "Try this", x));
+  FIXER.none.tips.filter(([h]) => !["Check your bait", "Wait for moving water"].includes(h)).forEach(([h, t]) => tip(h, t));
+  return out;
+}
+const esc0 = s => String(s), lcFirst = s => /^[A-Z][a-z]/.test(s) && !/^(Eden|Snug|Aslings|Lake|Boyds|Cocora|Kiah|Quarantine|Mt|Mitchies)/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
+function lvPeak(sp) {
+  const n = Date.now(), pts = []; for (let i = 0; i <= 24; i++) { const t = n + i * 10 * MIN, d = ymdOf(new Date(t)); pts.push({ t, v: bite(new Date(t), sp.type, ctx(d)) }); }
+  const b = pts.reduce((a, x) => x.v > a.v ? x : a); return { t: b.t, v: b.v, in: (b.t - n) / MIN, now: pts[0].v, pts };
+}
+const biteWord = v => v >= 75 ? "Hot" : v >= 62 ? "Good" : v >= 48 ? "Fair" : "Slow";
+function lvSpark(pk) {
+  const W = 336, H = 46, n = pk.pts.length, bw = W / n, bi = pk.pts.findIndex(p => p.t === pk.t);
+  return `<svg viewBox="0 0 ${W} ${H + 16}" width="100%" role="img" aria-label="Bite over the next 4 hours, best at ${fmtT(new Date(pk.t))}">${pk.pts.map((p, i) => { const h = Math.max(4, (p.v - 20) / 80 * H); return `<rect x="${(i * bw + 1).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${i === bi ? "var(--sand)" : "var(--teal)"}" opacity="${i === bi ? 1 : i === 0 ? 1 : .42}"/>`; }).join("")}
+    <text x="0" y="${H + 13}" font-size="12" fill="var(--mut)">now</text>${bi > 3 ? `<text x="${clamp(bi * bw + bw / 2, 40, W - 26)}" y="${H + 13}" text-anchor="${bi > 21 ? "end" : "middle"}" font-size="12" font-weight="700" fill="var(--sand)">${fmtT(new Date(pk.t))}</text>` : ""}${bi < 18 ? `<text x="${W}" y="${H + 13}" text-anchor="end" font-size="12" fill="var(--mut)">${fmtT(new Date(pk.pts[n - 1].t))}</text>` : ""}</svg>`;
+}
+function lvHead(title, sub, back) {
+  return `<header class="lvtop"><button type="button" class="lvx" data-lv="${back || "close"}" aria-label="${back ? "Back" : "Back to the app"}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${back ? "M15 5l-7 7 7 7" : "M5 9l7 7 7-7"}"/></svg></button><div class="sp"><b>${title}</b>${sub ? `<small>${sub}</small>` : ""}</div>${state.fishing ? `<button type="button" class="lvred" data-lv="red" aria-pressed="${!!state.night}">Red light</button>` : ""}</header>`;
+}
+function lvTiles(act, extra) {
+  const ids = quickList(state.fishing ? state.fishing.spot : "snugcove"); if (act === "lostf" && !ids.includes("kingfish") && spotFish(SPOTBY[state.fishing.spot]).includes("kingfish")) ids.splice(1, 0, "kingfish");
+  return `<div class="lvtiles">${extra || ""}${ids.slice(0, 8).map(id => `<button type="button" data-lv="${act}:${id}">${fishSvg(FISHBY[id], 74)}<span>${esc(shortFish(id))}</span></button>`).join("")}</div>
+    <label class="lvother">Something else<select data-lvsel="${act}"><option value="">Choose a fish</option>${FISH.map(f => `<option value="${f.id}">${esc(f.name)}</option>`).join("")}</select></label>`;
+}
+function lvRender() {
+  const el = $("#live"); if (!el || !LV.open) return; el.hidden = false;
+  if (!state.fishing && !["setup", "done"].includes(LV.pane)) LV.pane = "setup";
+  const f = state.fishing, sp = SPOTBY[f ? f.spot : LV.spot] || SPOTBY.snugcove; let h = "";
+  if (LV.pane === "setup") {
+    const have = (state.mybait || []).filter(id => id !== "lures"), order = ["live", ...have, ...["pilchards", "prawns", "squid", "bread", "worms", "pipis", "nippers", "slimy", "fishstrip", "weed", "lures"].filter(x => !have.includes(x))].filter((x, i, a) => a.indexOf(x) === i && lvBaitName(x));
+    const w = { start: new Date(), end: new Date(Math.min(Date.now() + 2 * HR, +dayStart(addDays(todayYmd, 1)) - MIN)) }, od = spotOdds(sp, w), saf = safety(sp, condAt(new Date()));
+    h = lvHead("Start fishing", "") + `<div class="lvbody"><label class="lvlab" for="lv_spot">Where are you?</label><select id="lv_spot" data-lvsel="spot">${SPOTS.map(s => `<option value="${s.id}" ${s.id === sp.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select>
+      <p class="lvodds">${saf.lvl === "no" ? `<b style="color:var(--bad)">${esc(saf.txt)}.</b> ${esc(saf.why)}` : `Best odds here now: ${od.ch.slice(0, 3).map(([x, p]) => `<span class="nw">${esc(shortFish(x))} <b>${pct(p)}</b></span>`).join(", ")}`}</p>
+      <div class="lvlab">What's on the hook?</div><div class="chips lvch">${order.map(id => `<button type="button" class="chip ${LV.bait === id ? "on" : ""}" data-lv="bait:${id}">${esc(lvBaitName(id))}</button>`).join("")}</div>
+      </div><div class="lvfoot"><button type="button" class="btn coral lvbig" data-lv="start">Start fishing</button><p class="small mut">Keeps the screen on, times your bait, and learns from bites and lost fish as well as catches.</p></div>`;
+  } else if (LV.pane === "land" || LV.pane === "lost") {
+    h = LV.pane === "land" ? lvHead("What did you land?", "", "main") + `<div class="lvbody">${lvTiles("landed")}</div>`
+      : lvHead("What do you think it was?", "A lost fish still tells the app they're here", "main") + `<div class="lvbody">${lvTiles("lostf", `<button type="button" class="wide" data-lv="lostf:"><span>Not sure</span></button>`)}</div>`;
+  } else if (LV.pane === "size") {
+    const c = state.catches.find(x => x.id === LV.cid); if (!c) { LV.pane = "main"; return lvRender(); }
+    const F = FISHBY[c.fish], lg = legal(c.fish, LV.len), gw = LV.len ? estW(c.fish, LV.len) : null, kept = bagToday(c.fish, c.id, ymdOf(new Date(c.time))).n, full = F.bag && kept >= F.bag;
+    h = lvHead(esc(F.name.split(" (")[0]) + " landed", "", "main") + `<div class="lvbody lvsize"><div class="lvart">${fishSvg(F, 210)}</div>
+      <div class="lvstep"><button type="button" data-lv="len:-5">−5</button><button type="button" data-lv="len:-1">−1</button><output><b>${LV.len || "–"}</b><small>cm</small></output><button type="button" data-lv="len:1">+1</button><button type="button" data-lv="len:5">+5</button></div>
+      <p class="lvleg ${lg ? (lg.ok ? "ok" : "no") : ""}">${lg ? esc(lg.msg) + (gw ? `, ${fmtW(gw)}` : "") : F.min || F.max ? `Measure it: ${F.min ? `minimum ${F.min} cm` : ""}${F.min && F.max ? ", " : ""}${F.max ? `maximum ${F.max} cm` : ""}` : "No size limit"}</p>
+      ${F.bag ? `<p class="small mut" style="text-align:center;margin:4px 0 0">${full ? `You've kept ${kept} today, which is the bag limit.` : `Bag limit ${F.bag}. Kept today: ${kept}.`}</p>` : ""}</div>
+      <div class="lvfoot two"><button type="button" class="btn ghost lvbig" data-lv="keep:0">Let it go</button><button type="button" class="btn lvbig" data-lv="keep:1" ${(lg && !lg.ok) || full || (!LV.len && (F.min || F.max)) ? "disabled" : ""}>Keep it</button></div>`;
+  } else if (LV.pane === "stop") {
+    const S = lvSince();
+    h = lvHead("Stop fishing?", "", "main") + `<div class="lvbody"><p class="lvsay">${fmtDur(Date.now() - f.start)} at ${esc(SHORT[f.spot] || sp.name)}, ${S.cs.length} fish landed.</p></div><div class="lvfoot two"><button type="button" class="btn ghost lvbig" data-lv="main">Keep fishing</button><button type="button" class="btn coral lvbig" data-lv="stopnow">Stop and save</button></div>`;
+  } else if (LV.pane === "done") {
+    const s = LV.sum; h = lvHead("Session saved", "") + `<div class="lvbody">${lvSummary(s)}</div><div class="lvfoot"><button type="button" class="btn lvbig" data-lv="close">Done</button></div>`;
+  } else {
+    const S = lvSince(), pk = lvPeak(sp), td = tideAt(new Date()), nx = TIDES.find(x => +x.t > Date.now() && !x.est), w = condAt(new Date()), tips = coach(), T = tips[LV.tip % tips.length], bm = baitMins(), ba = Date.now() - (f.baitAt || f.start), over = bm && ba >= bm * MIN;
+    if (over && LV.buzz !== f.baitAt) { LV.buzz = f.baitAt; buzz([200, 100, 200]); }
+    h = lvHead(esc(SHORT[f.spot] || sp.name), Date.now() - f.start < 2 * MIN ? "Just started" : `Fishing for ${fmtDur(Date.now() - f.start)}`) + `<div class="lvbody lvmain">
+      <section class="lvnow"><div class="lvbite"><b>${biteWord(pk.now)}</b><small>bite ${pk.now}/100</small></div><div class="lvfacts"><span>${td ? `Tide ${td.rising ? "rising" : "falling"}, ${td.h.toFixed(1)} m` : "No tide data"}</span><span>${nx ? `${nx.type === "H" ? "High" : "Low"} ${fmtT(nx.t)}` : ""}</span>${w && w.wind != null ? `<span>Wind ${Math.round(w.wind)} km/h ${esc(dirTxt(w.dir))}</span>` : ""}</div></section>
+      ${lvSpark(pk)}
+      <section class="lvcoach ${T.lvl}"><h3>${esc(T.h)}</h3><p>${esc(T.t)}</p><div class="row">${T.act ? `<button type="button" class="btn sm" data-lv="${T.act.a}">${esc(T.act.l)}</button>` : ""}<button type="button" class="linkbtn" data-lv="tip">Another idea</button></div></section>
+      <section class="lvbait ${over ? "over" : ""}"><button type="button" class="lvbn" data-lv="baits"><small>On the hook</small><b>${f.bait ? esc(lvBaitName(f.bait)) : "Tap to set bait"}</b></button><div class="lvbt"><b>${Math.floor(ba / MIN)} min</b><small>${bm ? (over ? "time to change" : `change at ${bm}`) : "in the water"}</small></div><button type="button" class="btn sm ${over ? "" : "ghost"}" data-lv="rebait">Fresh bait</button></section>
+      </div><div class="lvfoot lvacts"><div class="lvtally"><span><b>${S.bites.length}</b> bites</span><span><b>${S.lost.length}</b> lost</span><span><b>${S.cs.length}</b> landed</span><button type="button" class="linkbtn" data-lv="stop">Stop</button></div>
+      <div class="lv3"><button type="button" class="b1" data-lv="bite">Bite</button><button type="button" class="b2" data-lv="lost">Lost it</button><button type="button" class="b3" data-lv="land">Landed!</button></div></div>`;
+    if (LV.pane === "baits") h = lvHead("What's on the hook?", "", "main") + `<div class="lvbody"><div class="chips lvch">${lvBaits().map(b => `<button type="button" class="chip ${f.bait === b.id ? "on" : ""}" data-lv="setbait:${b.id}">${esc(lvBaitName(b.id))}</button>`).join("")}</div></div>`;
+  }
+  const b0 = el.querySelector(".lvbody"), keep = b0 && el.dataset.pane === LV.pane ? b0.scrollTop : 0;
+  el.innerHTML = h; el.dataset.pane = LV.pane; const b1 = el.querySelector(".lvbody"); if (b1) b1.scrollTop = keep;
+}
+function lvSummary(s) {
+  const spp = Object.entries(s.cs.reduce((a, c) => { a[c.fish] = (a[c.fish] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]), rate = s.cs.length / Math.max(s.dur / HR, 0.25);
+  const exp = s.exp.filter(x => x[1] >= 0.15).slice(0, 5);
+  const fix = s.lost.length >= 2 || (s.lost.length && s.lost.length >= s.cs.length) ? "lost" : s.bites.length >= 3 && s.cs.length < s.bites.length / 3 ? "miss" : !s.cs.length ? "none" : null;
+  return `<p class="lvsay">${fmtDur(s.dur)} at ${esc(SHORT[s.spot] || spotName(s.spot))}. ${s.cs.length ? `<b>${s.cs.length} landed</b>, ${rate.toFixed(1)} an hour.` : "No fish this time, and that still teaches the app something."}</p>
+    ${spp.length ? `<div class="lvgot">${spp.map(([f, n]) => `<div>${fishSvg(FISHBY[f], 70)}<b>${esc(shortFish(f))}</b><span>×${n}</span></div>`).join("")}</div>` : ""}
+    <div class="lvsum"><div><b>${s.bites.length}</b><small>bites</small></div><div><b>${s.lost.length}</b><small>lost</small></div><div><b>${s.cs.filter(c => c.kept).length}</b><small>kept</small></div></div>
+    ${exp.length ? `<h3>What the app expected</h3><div class="lvexp">${exp.map(([f, p]) => { const got = s.cs.some(c => c.fish === f), l = !got && s.lost.some(e => e.fish === f); return `<div><span>${esc(shortFish(f))}</span><span>${pct(p)}</span><span class="${got ? "ok" : ""}">${got ? "landed" : l ? "hooked, lost" : "no"}</span></div>`; }).join("")}</div>` : ""}
+    ${fix ? `<h3>For next time</h3><p class="small">${esc(FIXER[fix].tips[0][0])}. ${esc(FIXER[fix].tips[0][1])}</p><p class="small">${esc(FIXER[fix].tips[1][0])}. ${esc(FIXER[fix].tips[1][1])}</p>` : ""}`;
+}
+function lvStop() {
+  const f = state.fishing; if (!f) return lvClose();
+  const end = Date.now(), S = lvSince(), dur = end - f.start, sp = SPOTBY[f.spot];
+  const exp = dur >= 5 * MIN ? spotFish(sp).map(x => [x, 1 - Math.pow(1 - chanceQ(x, sp, { start: new Date(f.start), end: new Date(Math.max(end, f.start + 16 * MIN)) }, chanceFor), clamp(dur / (2 * HR), 0.25, 3))]).sort((a, b) => b[1] - a[1]) : [];
+  LV.sum = { spot: f.spot, dur, cs: S.cs, bites: S.bites, lost: S.lost, exp };
+  if (dur >= 5 * MIN) state.sessions.push({ id: "s" + f.start, start: f.start, end, spot: f.spot, bait: f.bait || undefined });
+  state.fishing = null; saveSessions(); lvWake(false);
+  if (dur < 5 * MIN) { toast("Session cancelled (under 5 minutes)"); return lvClose(); }
+  LV.pane = "done"; lvRender();
+}
+function lvLand(fid) {
+  const f = state.fishing, F = FISHBY[fid]; if (!f || !F) return;
+  const c = { id: "c" + Date.now(), fish: fid, len: null, kept: false, time: Date.now(), spot: f.spot, bait: f.bait ? lvBaitName(f.bait) : "", notes: "" };
+  c.cond = catchCond(c); state.catches.push(c); saveCatches(); buzz(35);
+  const prev = state.catches.filter(x => x.fish === fid && x.len && x.id !== c.id).sort((a, b) => b.time - a.time)[0];
+  LV.cid = c.id; LV.len = null; LV.guess = prev ? Math.round(prev.len) : F.min || 25; LV.pane = "size"; LV.tip = 0; lvRender();
+}
+document.addEventListener("change", e => {
+  const s = e.target.closest && e.target.closest("[data-lvsel]"); if (!s || !s.value) return;
+  const k = s.dataset.lvsel; if (k === "spot") { LV.spot = s.value; lvRender(); } else if (k === "landed") lvLand(s.value); else if (k === "lost" || k === "lostf") { lvEvent("lost", s.value); LV.pane = "main"; LV.tip = 0; lvRender(); }
+});
+document.addEventListener("click", e => {
+  const el = e.target.closest && e.target.closest("[data-lv],[data-lvopen]"); if (!el) return;
+  if (el.dataset.lvopen) { const [spot, bait] = el.dataset.lvopen.split("|"); if (CHAT.open) closeChat(true); lvOpen(null, SPOTBY[spot] ? { spot, bait: bait || LV.bait } : {}); return; }
+  const i = el.dataset.lv.indexOf(":"), a = i < 0 ? el.dataset.lv : el.dataset.lv.slice(0, i), v = i < 0 ? "" : el.dataset.lv.slice(i + 1), f = state.fishing;
+  if (a === "close") return lvClose();
+  if (a === "red") { state.night = !state.night; store.set("ef_night", state.night); document.documentElement.classList.toggle("night", !!state.night && !state.sun); return lvRender(); }
+  if (a === "bait") { LV.bait = LV.bait === v ? null : v; return lvRender(); }
+  if (a === "start") return lvStart();
+  if (a === "main") { LV.pane = "main"; return lvRender(); }
+  if (!f && a !== "main") return;
+  if (a === "pin") { lvClose(true); try { history.replaceState(null, ""); } catch (x) {} state.pendingHs = v; go("spots"); return; }
+  if (a === "tip") { LV.tip++; return lvRender(); }
+  if (a === "bite") { lvEvent("bite"); buzz(30); LV.tip = 0; return lvRender(); }
+  if (a === "land" || a === "lost" || a === "baits" || a === "stop") { LV.pane = a; return lvRender(); }
+  if (a === "landed") return lvLand(v);
+  if (a === "lostf") { lvEvent("lost", v || null); buzz(30); LV.pane = "main"; LV.tip = 0; return lvRender(); }
+  if (a === "setbait") { f.bait = v; f.baitAt = Date.now(); lvEvent("bait"); saveSessions(); LV.pane = "main"; LV.tip = 0; return lvRender(); }
+  if (a === "rebait") { f.baitAt = Date.now(); lvEvent("bait"); saveSessions(); LV.tip = 0; return lvRender(); }
+  if (a === "move") { const end = Date.now(); if (end - f.start >= 5 * MIN) state.sessions.push({ id: "s" + f.start, start: f.start, end, spot: f.spot, bait: f.bait || undefined }); state.fishing = Object.assign({}, f, { start: end, spot: v, baitAt: end }); saveSessions(); LV.tip = 0; toast("Now fishing at " + (SHORT[v] || spotName(v))); return lvRender(); }
+  if (a === "len") { const F = FISHBY[(state.catches.find(x => x.id === LV.cid) || {}).fish]; LV.len = LV.len == null ? LV.guess : clamp(LV.len + +v, 3, 200); return lvRender(); }
+  if (a === "keep") { const c = state.catches.find(x => x.id === LV.cid); if (c) { c.len = LV.len || null; c.kept = v === "1"; const w = c.len && estW(c.fish, c.len); if (w) c.wt = Math.round(w); saveCatches(); if (c.len && !REDUCED) celebrate(); } LV.pane = "main"; LV.tip = 0; return lvRender(); }
+  if (a === "stopnow") return lvStop();
+});
+
+
+
+// ===================== phone alerts =====================
+// The app works out what to tell you and when; the server only holds that list and sends each one at its time,
+// so alerts arrive with the app closed. Times are refreshed whenever the app opens or the plan changes.
+const PUSHAPI = "/api/push";
+const ALERTDEF = { on: false, id: null, ses: true, eve: true, dawn: false, bait: false, wx: true, plan: true };
+state.alerts = Object.assign({}, ALERTDEF, store.get("ef_alerts", null) || {});
+const saveAlerts = () => store.set("ef_alerts", state.alerts);
+const canPush = () => canLive && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent), isInstalled = () => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } };
+const ALERTROWS = [
+  ["ses", "Before the best bite", "45 minutes ahead, with the spot, bait and tide"],
+  ["eve", "Tomorrow's plan at 8:30pm", "So you can rig up the night before"],
+  ["dawn", "Dawn wake-up", "About 4am, so only if you mean it"],
+  ["wx", "Wind changes and storms", "Two hours before a southerly, storm or big swell"],
+  ["bait", "Bait times", "Pipis, worms, nippers and prawns"],
+  ["plan", "Things in the plan", "30 minutes before meals, outings and trips"]
+];
+function alertItems() {
+  const A = state.alerts, mum = isSimple(), n = Date.now(), end = +hm(TRIP.end, TRIP.leave), out = [];
+  const add = (t, tag, title, body, url) => { t = Math.round(+t); if (t > n + 2 * MIN && t < end && !out.some(o => o.tag === tag)) out.push({ t, tag: tag.slice(0, 60), title: String(title).slice(0, 110), body: String(body).slice(0, 280), url: url || "#today" }); };
+  const line = (s, top) => { const od = top.play.fish.map(f => [f, sessChance(f, top.sp, s)]).sort((a, b) => b[1] - a[1])[0]; return { od, spot: SHORT[top.sp.id] || top.sp.name, bring: `${lcFirst(RIGBY[top.play.rig].name.replace(/ \(.*\)/, ""))}, and ${lcFirst(top.play.bait.split(/,| on /)[0])}` }; };
+  for (let d = todayYmd; d <= TRIP.end; d = addDays(d, 1)) {
+    if (d < TRIP.start) continue;
+    const ss = sessions(d).map(s => ({ s, top: s.picks.find(p => p.score > 0) })).filter(x => x.top), plan = planItems(d).filter(i => !i.sug);
+    if (A.ses && !mum) for (const { s, top } of ss.filter(x => x.s.key !== "dawn").sort((a, b) => b.top.rank - a.top.rank).slice(0, 2)) { const L = line(s, top); add(+s.start - 45 * MIN, `${s.key}-${d}`, `${L.spot} in 45 minutes`, `${s.label.replace(" session", "")} ${rng(s.start, s.end)}. ${L.od ? `${shortFish(L.od[0])} ${pct(L.od[1])}. ` : ""}Bring: ${L.bring}.`); }
+    if (A.dawn && !mum) { const x = ss.find(y => y.s.key === "dawn"); if (x) { const L = line(x.s, x.top); add(+x.s.start - 40 * MIN, `dawn-${d}`, `Up you get: ${L.spot} at first light`, `${fmtT(x.s.start)} to ${fmtT(x.s.end)}. ${L.od ? `${shortFish(L.od[0])} ${pct(L.od[1])}. ` : ""}Bring: ${L.bring}.`); } }
+    const nd = addDays(d, 1);
+    if (A.eve && !mum && nd <= TRIP.end) { const o = sessions(nd).map(s => ({ s, top: s.picks.find(p => p.score > 0) })).filter(y => y.top), b = o.slice().sort((x, y) => y.top.rank - x.top.rank)[0], x = o[0] && b && o[0].s.key === "dawn" && o[0].top.rank >= b.top.rank * 0.8 ? o[0] : b; if (x) { const L = line(x.s, x.top), early = hourOf(x.s.start) < 9; add(hm(d, "20:30"), `eve-${d}`, `Tomorrow's best: ${L.spot}, ${rng(x.s.start, x.s.end)}`, `${L.od ? `${shortFish(L.od[0])} ${pct(L.od[1])}. ` : ""}${early ? "Rig up tonight" : "Bring"}: ${L.bring}.`); } }
+    if (A.bait && !mum) for (const w of baitWindows(d).filter(x => !x.none && x.score >= 60)) add(+w.start - 30 * MIN, `bait-${w.b.id}-${d}-${Math.floor(hourOf(w.start) / 12)}`, `${w.b.name} in 30 minutes`, `Best ${fmtT(w.start)} to ${fmtT(w.end)}: ${w.why[0]}.`);
+    if (A.plan) for (const i of plan) { if (["arr"].includes(i.id) || (i.key && A.ses && !mum)) continue; add(+i.start - 30 * MIN, `plan-${i.id || i.key}-${d}`, `${mum && i.type === "fish" ? plain(i) : i.title} at ${fmtT(i.start)}`, [i.spot ? spotName(i.spot) : i.place, i.by ? `added by ${i.by}` : ""].filter(Boolean).join(", ") || "In 30 minutes", "#plan"); }
+  }
+  if (A.wx) for (const e of wxEvents(n + 2 * HR, n + 72 * HR).filter(x => x.k !== "rain")) add(e.t - 2 * HR, `wx-${e.k}-${ymdOf(new Date(e.t))}`, e.h, e.x);
+  return out.sort((a, b) => a.t - b.t).slice(0, 60);
+}
+const b64u8 = s => { const b = atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+async function pushPost(body) { const r = await fetch(PUSHAPI, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }), j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || r.status); return j; }
+let alertT = null, alertSent = "";
+function syncAlerts(now) { if (!state.alerts.on) return; clearTimeout(alertT); alertT = setTimeout(syncAlertsNow, now ? 0 : 2500); }
+async function syncAlertsNow() {
+  if (!state.alerts.on || !canPush() || !navigator.onLine) return;
+  try {
+    const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+    if (!sub || Notification.permission !== "granted") { state.alerts.on = false; saveAlerts(); return; }
+    const items = alertItems(), key = JSON.stringify(items); if (key === alertSent) return;
+    await pushPost({ op: "sync", id: state.alerts.id, sub: sub.toJSON(), items }); alertSent = key;
+  } catch (e) {}
+}
+async function alertsOn(btn) {
+  if (isIOS && !isInstalled()) { toast("On iPhone: tap Share, then Add to Home Screen, and open it from there first"); return; }
+  if (!canPush()) { toast("This browser can't do alerts. Open the app in Chrome or Samsung Internet."); return; }
+  if (btn) { btn.disabled = true; btn.textContent = "Turning on…"; }
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") { toast(perm === "denied" ? "Alerts are blocked. Allow notifications for this site in your phone's settings, then try again." : "Alerts need your OK to turn on"); return safeRender(); }
+    const r = await fetch(PUSHAPI, { cache: "no-store" }), j = await r.json(); if (!r.ok || !j.key) throw new Error("server");
+    const reg = await navigator.serviceWorker.ready, key = b64u8(j.key);
+    let sub = await reg.pushManager.getSubscription();
+    if (sub && store.get("ef_pushkey", "") !== j.key) { await sub.unsubscribe(); sub = null; }
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+    store.set("ef_pushkey", j.key);
+    if (!state.alerts.id) state.alerts.id = "a" + b64u(crypto.getRandomValues(new Uint8Array(12)));
+    const items = alertItems(); await pushPost({ op: "sync", id: state.alerts.id, sub: sub.toJSON(), items, test: true });
+    state.alerts.on = true; saveAlerts(); alertSent = JSON.stringify(items); toast("Alerts are on. A test one should pop up now.");
+  } catch (e) { toast(navigator.onLine ? "Couldn't turn alerts on. Try again in a minute." : "You need signal to turn alerts on"); }
+  safeRender();
+}
+async function alertsOff() {
+  state.alerts.on = false; saveAlerts(); alertSent = "";
+  try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (e) {}
+  try { if (state.alerts.id) await pushPost({ op: "off", id: state.alerts.id }); } catch (e) {}
+  toast("Alerts are off"); safeRender();
+}
+function alertsBody() {
+  const A = state.alerts, mum = isSimple();
+  if (!canLive) return `<p class="small mut">Alerts work in the app on your phone, not in this backup copy.</p>`;
+  if (!A.on) return `<p class="small" style="margin:0 0 10px">${mum ? "A gentle reminder 30 minutes before things in the plan, even with the app closed." : "Your phone buzzes before the best bite, before a southerly, and the night before a dawn session. It works with the app closed."}</p><button type="button" class="btn ${mum ? "coral" : ""}" data-al="on">Turn on ${mum ? "reminders" : "alerts"}</button>${isIOS && !isInstalled() ? `<p class="small mut" style="margin:8px 0 0">On iPhone, first tap Share, then Add to Home Screen, and open the app from there.</p>` : ""}`;
+  const rows = ALERTROWS.filter(r => !mum || ["plan", "wx"].includes(r[0])), next = alertItems()[0];
+  return `${next ? `<p class="small" style="margin:0 0 6px">Next: <b>${esc(next.title)}</b>, ${esc(ymdOf(new Date(next.t)) === todayYmd ? "today" : dayLabel(ymdOf(new Date(next.t)), { weekday: "long", day: undefined, month: undefined }))} ${fmtT(new Date(next.t))}</p>` : `<p class="small mut" style="margin:0 0 6px">Nothing coming up with these settings.</p>`}
+    ${rows.map(([k, t, s]) => `<button type="button" class="vrow" role="switch" aria-checked="${!!A[k]}" data-al="${k}"><span><b>${t}</b><small>${s}</small></span><i class="sw"></i></button>`).join("")}
+    <div class="row" style="margin-top:10px;gap:8px"><button type="button" class="btn ghost sm" data-al="test">Send a test</button><button type="button" class="btn ghost sm" data-al="off">Turn off</button></div>`;
+}
+const alertsCard = () => state.alerts.on || !canLive ? "" : `<section class="card alnudge"><h3 class="mh">${isSimple() ? MI.clock : ""}${isSimple() ? "Reminders" : "Get a buzz before the bite"}</h3>${alertsBody()}</section>`;
+document.addEventListener("click", async e => {
+  const el = e.target.closest && e.target.closest("[data-al]"); if (!el) return; const k = el.dataset.al;
+  if (k === "on") return alertsOn(el);
+  if (k === "off") return alertsOff();
+  if (k === "test") { try { await syncAlertsNow(); await pushPost({ op: "test", id: state.alerts.id }); toast("Test sent. It should pop up in a few seconds."); } catch (x) { toast("Couldn't send a test just now"); } return; }
+  if (k in ALERTDEF) { state.alerts[k] = !state.alerts[k]; saveAlerts(); syncAlerts(); safeRender(); }
+});
+if ("serviceWorker" in navigator) { try { navigator.serviceWorker.addEventListener("message", e => {
+  const d = e.data || {};
+  if (d.type === "updated") snack("There's a newer version of the app", "Refresh", () => location.reload());
+  if (d.type === "open" && /^#[a-z]+$/.test(d.hash || "")) { if (LV.open) return; location.hash = d.hash; state.day = DAYS.includes(todayYmd) ? todayYmd : state.day; safeRender(); }
+}); } catch (e) {} }
+setTimeout(() => syncAlerts(true), 6000);
+setTimeout(() => { try { const c = navigator.serviceWorker && navigator.serviceWorker.controller, m = document.querySelector('meta[name="build"]'); if (c && m) c.postMessage({ type: "check", build: m.content }); } catch (e) {} }, 3500);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncAlerts(); });
+
+// everything is defined: open the app
+if (hot && hot.ready) hot.ready(start); else start({});
 
 }
 

@@ -5,8 +5,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b2430",
-  "theme_color": "#0b2430",
+  "background_color": "#0a1a2f",
+  "theme_color": "#0a1a2f",
   "description": "Tides, bite times, spot picks and catch log for Eden and Merimbula.",
   "icons": [
     {
