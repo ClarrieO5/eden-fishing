@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
-<meta name="build" content="d6cd9db7e1c4">
+<meta name="build" content="f23a08eb089b">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Eden Fishing</title>
@@ -969,6 +969,106 @@ body.sun .days button[aria-pressed=true]{color:#fff}
 .trk>div{grid-template-columns:1.5fr 1fr 1fr .7fr}
 .trk span:last-child{text-align:right}
 
+/* ===== Sharks ===== */
+.sharkart{display:block;overflow:visible}
+.shkseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:var(--bg2);margin-bottom:12px}
+.shkseg button{border:0;border-radius:12px;min-height:46px;background:none;color:var(--mut);font:condensed 740 18px/1 Archivo,system-ui,sans-serif}
+.shkseg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.shkhero h3{font-size:26px;text-wrap:balance}
+.shkhero p{margin:8px 0 10px}
+.shksonar{display:block;width:100%;max-width:400px;margin:0 auto;touch-action:manipulation}
+.shkring{fill:none;stroke:var(--teal);stroke-opacity:.24;stroke-width:1}
+.shksonar text{font:500 11px Archivo,system-ui,sans-serif;fill:var(--mut)}
+.shksonar .shkrl{font-size:10px}
+.shksonar .shkcp{font-weight:700;font-size:12px}
+.shksonar .shkpl{fill:var(--ink);opacity:.72;paint-order:stroke;stroke:var(--bg2);stroke-width:3px}
+.shksonar .shkpl.me{font-weight:700;opacity:1}
+.shkdot{cursor:pointer}
+.shkdot .b{fill:var(--teal);stroke:var(--bg2);stroke-width:2;transition:fill .15s}
+.shkdot text{fill:var(--bg);font-weight:750;font-size:12px;pointer-events:none}
+.shkdot.on .b{fill:var(--ink)}
+.shkme{fill:var(--coral);stroke:var(--bg2);stroke-width:1.5}
+.shksweep{animation:shksweep 2.6s cubic-bezier(.35,.1,.4,1) 1 both;pointer-events:none}
+@keyframes shksweep{0%{transform:rotate(0);opacity:1}80%{opacity:1}100%{transform:rotate(540deg);opacity:0}}
+.shkread{margin-top:10px;padding:10px 14px;border-radius:14px;background:var(--bg3);min-height:64px}
+.shkread b{display:block;font-weight:680;font-size:16px;line-height:1.3}
+.shkread span{display:block;color:var(--mut);font-size:14px;line-height:1.4;margin-top:2px}
+.shkbars,.shkplot,.shkstrip svg{display:block;width:100%;height:auto;font-variant-numeric:tabular-nums}
+.shkbars g{cursor:pointer}
+.shkbars .b{fill:color-mix(in srgb,var(--mut) 42%,var(--bg2))}
+.shkbars g.on .b{fill:var(--teal)}
+.shkbars text,.shkplot text,.shkstrip text{font:500 11px Archivo,system-ui,sans-serif;fill:var(--mut)}
+.shkbars .v{font-weight:720;font-size:13px;fill:var(--ink)}
+.shkbars g.on .m{fill:var(--ink);font-weight:720}
+.shkax{stroke:var(--line);stroke-width:1;fill:none}
+.shkgr{stroke:var(--line);stroke-width:.8;stroke-opacity:.75;fill:none}
+.shkscale{margin:10px 0 2px}
+.shkscale svg{display:block;width:100%;height:auto;aspect-ratio:400/26}
+.shkscale path{fill:color-mix(in srgb,var(--sand) 70%,var(--bg2))}
+.shkscale span{display:block;font-size:13px;color:var(--mut);line-height:1.35}
+.shkrows details.fix{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:0;margin:0}
+.shkrows details.shkrow>summary{position:relative;display:block;padding:14px 0 12px;min-height:0;font-weight:500}
+.shkrow>summary::after{top:auto!important;bottom:18px;right:4px!important}
+.shkrow .hd{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:6px}
+.shkrow .hd b{font:condensed 740 20px/1.1 Archivo,system-ui,sans-serif;color:var(--ink)}
+.shkrow .pic{display:block;min-width:34px}
+.shkrow .pic svg{width:100%;height:auto}
+.shkrow small{display:block;margin-top:6px;padding-right:28px;font-size:13.5px;line-height:1.35;color:var(--mut);font-weight:500}
+.shkst{flex:none;font-style:normal;font-size:12.5px;font-weight:680;padding:3px 9px;border-radius:99px;background:var(--bg3);color:var(--ink)}
+.shkst.prot,.shkst.rel,.shkst.leave{background:color-mix(in srgb,var(--warn) 20%,var(--bg2));color:var(--warn)}
+.shkst.one,.shkst.five{color:var(--sand)}
+.shkbody{padding:0 0 14px}
+.shkbody p{margin:8px 0;font-size:15.5px;line-height:1.45}
+.shkbody .sci{margin:0 0 6px;color:var(--mut);font-size:14px}
+.shkstrip circle{fill:var(--teal);stroke:var(--bg2);stroke-width:1}
+.shkstrip .md{stroke:var(--ink);stroke-width:1.5}
+.shkstrip p{margin:0 0 8px;font-size:13px;color:var(--mut)}
+.shkmon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin:4px 0 10px}
+.shkmon span{display:block;border-radius:5px;padding:4px 0 3px;text-align:center;font-variant-numeric:tabular-nums}
+.shkmon b{display:block;font-size:12px;line-height:14px;height:14px;font-weight:700}
+.shkmon i{display:block;font-style:normal;font-size:10.5px;line-height:12px}
+.shkmore>summary{padding:14px 30px 14px 0;font-weight:680;min-height:50px;position:relative}
+.shkmore>summary::after{right:4px!important}
+.shkchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.shkchips .chip{min-height:40px;padding:6px 12px;font-size:14.5px;font-variant-numeric:tabular-nums}
+.shkchips .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.shkchips .chip[aria-pressed=true] small{color:inherit}
+.shkplot{touch-action:manipulation;cursor:crosshair}
+.shkplot .on{fill:var(--teal);stroke:var(--bg2);stroke-width:1.2}
+.shkplot .off{fill:var(--mut);opacity:.22}
+.shkplot .pk{fill:none;stroke:var(--ink);stroke-width:2}
+.shkmx{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:2px;font-variant-numeric:tabular-nums}
+.shkmx caption{text-align:left;margin-bottom:8px;line-height:1.4}
+.shkmx th{font-size:12px;font-weight:600;color:var(--mut);text-align:center;padding:2px 0}
+.shkmx tr>th:first-child{width:62px;text-align:left}
+.shkmx th.now{color:var(--ink);font-weight:800;box-shadow:inset 0 -2px 0 var(--teal)}
+.shkmx td{padding:0}
+.shkmx td span{display:grid;place-items:center;height:28px;border-radius:5px}
+.shkmx td b{font-size:12px;font-weight:700}
+.shkpop{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0 18px}
+.shkpop svg{width:100%;height:56px;margin-bottom:8px}
+.shkpop b{display:block;font:condensed 800 38px/1 Archivo,system-ui,sans-serif}
+.shkpop span{display:block;font-size:14px;line-height:1.4;color:var(--mut);margin-top:4px}
+.shkleg{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin:0 0 8px}
+.shkleg i{width:12px;height:12px;border-radius:3px}.shkleg i.b{margin-left:12px}
+i.a{background:var(--teal)}i.b{background:color-mix(in srgb,var(--mut) 48%,var(--bg2))}
+.shkpair>div{padding:5px 0}
+.shkpair>div>span{display:block;font-size:14px;margin-bottom:3px}
+.shkpair>div>div{display:flex;align-items:center;gap:7px;height:13px;margin-bottom:2px}
+.shkpair i{display:block;height:9px;border-radius:0 4px 4px 0;min-width:0;flex:none}
+.shkpair em{font-style:normal;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--mut)}
+.shkpair.one>div{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center}
+.shkpair.one>div>span{margin:0}.shkpair.one i{height:12px}
+.shkkv{margin-bottom:12px}
+.shkt td{vertical-align:top;font-size:14px}
+.shkt small{display:block;color:var(--mut);font-size:12.5px}
+.shknews{padding:8px 0;border-top:1px solid var(--line)}
+.shknews span{display:block;color:var(--mut);font-size:14px;line-height:1.4}
+.shkup{margin-top:6px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--warn) 13%,var(--bg2))}.shkup b{display:block;font-weight:700}.shkup span{display:block;font-size:14.5px;line-height:1.4;color:var(--mut);margin-top:2px}.shkup+details.fix{border-top:0!important}
+.shkmon span.mid,.shkmon span.hi,.shkmx span.mid,.shkmx span.hi{color:var(--bg)}body.sun .shkmon span.mid,body.sun .shkmx span.mid{color:var(--ink)}
+.shksonar{cursor:pointer}.shkdot text{pointer-events:none}
+.shkbody .cap{margin:-6px 0 10px;font-size:13px;color:var(--mut)}
+
 </style>
 </head>
 <body>
@@ -1001,7 +1101,7 @@ body.sun .days button[aria-pressed=true]{color:#fff}
 <div id="live" class="live" hidden role="dialog" aria-modal="true" aria-label="Fishing mode"></div>
 <div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Add to the plan"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script type="application/json" id="report-seed">{"updated":"2026-12-22T04:53:13+11:00","headline":"No newer report turned up today, so this is the latest we have, from 7 and 13 December: whiting and bream in the shallow beach gutters, salmon on the deeper beaches, and snapper and flathead biting outside. Prawns were running in the Merimbula and Pambula lakes on falling tides at night.","water":"In early to mid December: around 20°C inshore off Tathra (cooler underneath off Merimbula), about 24°C in the backs of the Merimbula and Pambula lakes, up to 27°C in the Bega River, and about 22°C out on the shelf.","sections":[{"area":"Eden & Twofold Bay","items":["No Eden-only report found. The nearest reef news is from Long Point and the Haycock reefs, up the coast between Eden and Merimbula, where snapper to about 50 cm and some morwong were biting in mid-December.","Fishbrain catch logs (undated, so a guide only): silver trevally, salmon and snapper are caught most at Snug Cove, with some tailor. In Twofold Bay it's salmon, snapper and kingfish."]},{"area":"Beaches","items":["Salmon were on the beaches with deeper gutters: Tathra, Bournda, Dolphin Cove and Tura Beach were the picks.","Merimbula Main Beach and Pambula Beach down to the river mouth have shallower gutters, with plenty of 30 cm whiting and the odd bream around half tide. Fresh beach worms worked best."]},{"area":"Estuaries","items":["Merimbula front lake had bream, trevally, blackfish (luderick) and whiting. The top lake had tailor, trevally, dusky flathead and the odd mulloway.","Pambula had lots of whiting at the entrance on beach worms and on poppers along the edges at high tide, plus trevally, bream and dusky flathead up the river on the tide changes.","The Bega River was closed to the sea at last report and giving up bream, whiting, the odd trevally and some big dusky flathead.","General prawn tip: they run best in the dark, and the moon is full on Christmas Eve. The best dark gap tonight is short, about 4 to 4:30 am Wednesday. From Boxing Day, try from about 9:30 pm until the moon rises (about 10:30 pm that night, later after that)."]},{"area":"Offshore","items":["Sand and tiger flathead around 42–45 cm in 35–50 m, best between Bournda Island and the Wallagoot Lake entrance and off Haycock. Expect the odd gurnard or gummy shark.","Snapper to about 50 cm and morwong on the Long Point and Haycock reefs. A few kingfish were caught off Tathra Wharf in early December.","Game fishing was quiet locally, but boats out of Batemans Bay found yellowfin, albacore and mahi mahi, and the warmer water was expected to push down to Merimbula before Christmas."]}],"hot":["whiting","bream","salmon","trevally","snapper","dusky","tailor","luderick","morwong","prawns"],"sources":[{"name":"Tackle World Merimbula fishing report","url":"https://tackleworldmerimbula.com.au/fishing-report/","date":"2026-12-13"},{"name":"Merimbula Big Game & Lakes Angling Club report, week 49","url":"https://www.mbglac.com.au/fishing-report-week-49-december-6th-2026/","date":"2026-12-07"},{"name":"Fishbrain: Snug Cove (Eden)","url":"https://fishbrain.com/fishing-waters/XppPYfKU/snug-cove-eden","date":""},{"name":"Fishbrain: Twofold Bay","url":"https://fishbrain.com/fishing-waters/IkXtPvOk/twofold-bay","date":""}]}</script>
+<script type="application/json" id="report-seed">{"updated":"2026-12-23T04:52:32+11:00","headline":"Still no newer report since 13 December, so this is the latest we have: whiting and bream in the shallow beach gutters, salmon on the deeper beaches, and snapper and flathead biting outside. Prawns were running in the Merimbula and Pambula lakes, but the full moon on Christmas Eve means bright nights and slower prawning until Boxing Day.","water":"In early to mid December: around 20°C inshore off Tathra (cooler underneath off Merimbula), about 24°C in the backs of the Merimbula and Pambula lakes, up to 27°C in the Bega River, and about 22°C out on the shelf.","sections":[{"area":"Eden & Twofold Bay","items":["No Eden-only report found. The nearest reef news is from Long Point and the Haycock reefs, up the coast between Eden and Merimbula, where snapper to about 50 cm and some morwong were biting in mid-December.","Fishbrain catch logs (undated, so a guide only): silver trevally, salmon and snapper are caught most at Snug Cove, with some tailor. In Twofold Bay it's salmon, snapper and kingfish."]},{"area":"Beaches","items":["Salmon were on the beaches with deeper gutters: Tathra, Bournda, Dolphin Cove and Tura Beach were the picks.","Merimbula Main Beach and Pambula Beach down to the river mouth have shallower gutters, with plenty of 30 cm whiting and the odd bream around half tide. Fresh beach worms worked best."]},{"area":"Estuaries","items":["Merimbula front lake had bream, trevally, blackfish (luderick) and whiting. The top lake had tailor, trevally, dusky flathead and the odd mulloway.","Pambula had lots of whiting at the entrance on beach worms and on poppers along the edges at high tide, plus trevally, bream and dusky flathead up the river on the tide changes.","The Bega River was closed to the sea at last report and giving up bream, whiting, the odd trevally and some big dusky flathead.","General prawn tip: prawns run best on dark nights, and the moon is full on Christmas Eve, so tonight to Christmas night the moon is up nearly all night. From Boxing Day, try from about 9:30 pm until moonrise (about 10:20 pm Saturday, about 11 pm Sunday)."]},{"area":"Offshore","items":["Sand and tiger flathead around 42–45 cm in 35–50 m, best between Bournda Island and the Wallagoot Lake entrance and off Haycock. Expect the odd gurnard or gummy shark.","Snapper to about 50 cm and morwong on the Long Point and Haycock reefs. A few kingfish were caught off Tathra Wharf in early December.","Game fishing was quiet locally, but boats out of Batemans Bay found yellowfin, albacore and mahi mahi, and the warmer water was expected to push down to Merimbula before Christmas."]}],"hot":["whiting","bream","salmon","trevally","snapper","dusky","tailor","luderick","morwong","prawns"],"sources":[{"name":"Tackle World Merimbula fishing report","url":"https://tackleworldmerimbula.com.au/fishing-report/","date":"2026-12-13"},{"name":"Merimbula Big Game & Lakes Angling Club report, week 49","url":"https://www.mbglac.com.au/fishing-report-week-49-december-6th-2026/","date":"2026-12-07"},{"name":"Fishbrain: Snug Cove (Eden)","url":"https://fishbrain.com/fishing-waters/XppPYfKU/snug-cove-eden","date":""},{"name":"Fishbrain: Twofold Bay","url":"https://fishbrain.com/fishing-waters/IkXtPvOk/twofold-bay","date":""}]}</script>
 <script>
 // ===== Data for the Eden + Merimbula fishing app =====
 // Tide predictions: Bureau of Meteorology, Eden (Twofold Bay), times in AEDT (UTC+11), heights in metres above chart datum.
@@ -2189,6 +2289,128 @@ const MGLYPH = {
   danger: '<path d="M8 3v6.5M8 12.6v.4"/>'
 };
 const mglyph = (k, sz) => MGLYPH[k] ? `<svg viewBox="0 0 16 16" width="${sz || 12}" height="${sz || 12}" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MGLYPH[k]}</svg>` : "";
+
+// ===== Shark art: every species is drawn along its own body length (snout 0, tail tip 100), so any two can sit side by side to scale =====
+// top / bot: [x, half-height] pairs for the back and belly. Fins: [base start, base end, tip x, tip y, how hooked the back edge is]
+const SHARKART = {
+  _whaler: { top: [[0, .6], [3, 2.3], [9, 4.2], [18, 6.2], [28, 7.5], [38, 7.4], [50, 6], [62, 4], [72, 2.3], [79, 1.6]], bot: [[2, 1.5], [6, 2.8], [14, 4.6], [24, 6.4], [36, 6.9], [48, 5.8], [60, 3.9], [71, 2.2], [79, 1.4]],
+    d1: [30, 40.5, 43, -18.2, .55], d2: [64.5, 68.5, 71, -5.4, .5], an: [64.5, 69, 71, 6.2, .5], pel: [51.5, 56.5, 58.5, 9.6, .4], pec: [21, 27.5, 35, 17.5, .5], tail: ["whaler", 100, -16, 87.5, 8.6], eye: [7, .28, .75], gills: [17, 5, 1.15, .5], mouth: [3.6, 9.2] },
+  bronze: { base: "_whaler", col: ["#7d6a4c", "#b59a6e", "#f4eedf"], fin: "#8a7553", line: .56 },
+  dusky: { base: "_whaler", d1: [31, 41, 43.5, -16, .6], col: ["#59666d", "#90a0a6", "#eef2f2"], fin: "#627077", line: .56 },
+  bull: { base: "_whaler", col: ["#6d7476", "#a5adad", "#f1f3f1"], fin: "#727a7c", line: .55 },
+  blue: { top: [[0, .3], [4, 1.8], [10, 3.2], [20, 4.8], [31, 5.6], [42, 5.4], [54, 4.2], [66, 2.7], [76, 1.6], [80, 1.2]], bot: [[2, .9], [7, 1.9], [16, 3.4], [28, 5], [40, 5.1], [52, 4], [65, 2.6], [76, 1.4], [80, 1.1]],
+    d1: [36, 44, 47, -12.6, .6], d2: [67, 70.5, 73, -4, .5], an: [67, 71, 73.5, 4.8, .5], pel: [54, 58, 60, 7.2, .4], pec: [22, 27.5, 41, 18, .35], tail: ["whaler", 100, -15, 88, 8], eye: [8.4, .3, .85], gills: [18, 5, .95, .5], mouth: [5, 10], col: ["#1f4a93", "#4f86cf", "#f3f7fb"], fin: "#2a559c", line: .55 },
+  tiger: { top: [[0, 1.8], [1.6, 3.6], [6, 5.2], [14, 6.6], [25, 7.7], [36, 7.3], [48, 5.6], [59, 3.7], [69, 2.2], [75, 1.5]], bot: [[.6, 1.4], [4, 3], [12, 5], [23, 6.8], [34, 7], [46, 5.5], [58, 3.5], [68, 2], [75, 1.3]],
+    d1: [28.5, 38.5, 41, -16.4, .5], d2: [60, 65, 67.5, -5.6, .5], an: [60.5, 65, 67.5, 6, .5], pel: [47, 52.5, 54.5, 9.8, .4], pec: [19.5, 26.5, 34, 16.5, .45], tail: ["whaler", 100, -17, 83.5, 8.4], eye: [5.2, .3, .95], gills: [15.5, 5, 1.1, .45], mouth: [1.6, 8.6],
+    col: ["#5c6a63", "#93a196", "#f1f2ea"], fin: "#66756d", line: .56, marks: [["bars", 15, "#2b3630", .72, .17, .97]] },
+  white: { top: [[0, .4], [4, 3], [10, 5.6], [19, 7.9], [30, 9.1], [41, 8.6], [53, 6.5], [65, 4], [75, 2.1], [82, 1.3]], bot: [[1.5, 1.4], [6, 3.6], [14, 6.2], [25, 8.3], [37, 8.7], [50, 7], [63, 4.3], [74, 2.1], [82, 1.2]],
+    d1: [32, 43, 45.5, -21, .5], d2: [68, 70, 71.6, -4.2, .4], an: [69.5, 71.5, 73, 4.4, .4], pel: [54, 58.5, 60, 9.2, .4], pec: [22.5, 30, 38, 21, .4], tail: ["lunate", 99, -15.6, 97, 13], eye: [6.6, .3, .95], gills: [18, 5, 1.05, .72], mouth: [3, 9.6], col: ["#4f5b62", "#7f8d94", "#ffffff"], fin: "#566269", line: .5, crisp: 1, keel: 1 },
+  mako: { top: [[0, .15], [5, 2.2], [11, 4.2], [20, 6.1], [31, 7.1], [42, 6.7], [54, 5], [66, 3.1], [76, 1.6], [83, 1]], bot: [[1.5, .9], [7, 2.5], [15, 4.6], [27, 6.6], [39, 6.8], [52, 5.2], [64, 3.2], [75, 1.6], [83, .9]],
+    d1: [35, 43.5, 46, -17, .5], d2: [69.5, 71.3, 73, -3.5, .4], an: [70.5, 72.3, 74, 3.7, .4], pel: [56, 60, 61.6, 7.4, .4], pec: [24, 30, 38, 15.6, .4], tail: ["lunate", 99, -14.6, 97.4, 12.4], eye: [7.6, .28, 1.05], gills: [18.6, 5, 1.05, .74], mouth: [3.6, 10], col: ["#1c3f7c", "#5b8ec9", "#fbfdff"], fin: "#24488a", line: .52, crisp: 1, keel: 1 },
+  hammerhead: { base: "_whaler", hammer: 1, top: [[4, 2.6], [8, 3.8], [15, 5.2], [26, 6.9], [36, 6.8], [48, 5.4], [60, 3.6], [71, 2.1], [78, 1.5]], bot: [[4, 1.8], [9, 2.9], [17, 4.6], [27, 6.2], [38, 6.4], [50, 5.2], [61, 3.5], [71, 2], [78, 1.3]],
+    d1: [27, 36, 39.5, -20.5, .6], pec: [19, 25, 31, 13.4, .4], eye: null, mouth: null, gills: [15.5, 5, 1, .5], col: ["#6a674f", "#a39d80", "#f4f1e4"], fin: "#75715a", line: .56, tail: ["whaler", 100, -17.5, 86.5, 8.4] },
+  thresher: { top: [[0, .4], [2.4, 2.3], [6.5, 4.3], [12, 5.8], [19, 6.9], [26, 6.7], [34, 5.1], [42, 3], [48, 1.7], [51.5, 1.3]], bot: [[.8, 1], [4, 2.7], [9.5, 4.9], [17, 6.6], [25, 6.8], [33, 5.3], [41, 3], [48, 1.5], [51.5, 1.1]],
+    d1: [21, 27.5, 29, -14.4, .45], d2: [41.6, 43, 44.2, -3.2, .4], an: [43, 44.5, 45.6, 3.4, .4], pel: [33.5, 37.5, 38.4, 9.6, .4], pec: [13.8, 18.4, 27, 15.6, .5], tail: ["thresher"], eye: [4.5, .3, 1.05], gills: [11.6, 5, .75, .45], mouth: [2, 5.8], col: ["#46566a", "#8496a9", "#f7f9fa"], fin: "#4d5d72", line: .58 },
+  greynurse: { top: [[0, .8], [3, 2.6], [8, 4.4], [16, 6.6], [27, 8.4], [38, 8.5], [50, 7.2], [61, 5], [70, 3.1], [76, 2.1]], bot: [[2, 1.5], [6, 3], [13, 5.2], [24, 7.6], [36, 8.3], [49, 7], [60, 4.8], [69, 3], [76, 1.9]],
+    d1: [41, 48.5, 51, -16.4, .4], d2: [57.5, 64, 66.5, -12.2, .4], an: [62.5, 69, 71, 10.8, .4], pel: [50.5, 56.5, 58.5, 12.6, .35], pec: [22.5, 30, 35.5, 17, .35], tail: ["whaler", 100, -14.5, 84, 7], eye: [6, .3, .7], gills: [18, 5, 1.05, .4], mouth: [3, 10], teeth: 1, col: ["#75664f", "#ab9878", "#efe7d6"], fin: "#7f7059", line: .62, marks: [["spots", 26, "#4c3d2a", .55, 1.05, .08, .62, .3, .97]] },
+  sevengill: { top: [[0, 2.2], [1.6, 3.7], [6, 5], [15, 6.3], [27, 7.4], [39, 7.3], [51, 6], [61, 4.4], [70, 2.8], [75, 2]], bot: [[.6, 1.4], [4, 3.2], [12, 5.2], [25, 7.2], [38, 7.4], [50, 6.2], [60, 4.4], [69, 2.7], [75, 1.8]],
+    d1: [56.5, 63, 65.5, -10.6, .35], an: [61, 66, 68, 8, .35], pel: [46, 52, 54, 11.4, .3], pec: [20.5, 27.5, 33, 15.6, .35], tail: ["whaler", 100, -14, 82, 6], eye: [5.6, .34, .75], gills: [12.5, 7, 1.05, .42], mouth: [1.4, 9.4], col: ["#726f69", "#a8a49b", "#efece3"], fin: "#7a766f", line: .6, marks: [["spots", 60, "#2d2a26", .7, .55, .02, .7, .05, .98], ["spots", 22, "#efece2", .6, .5, .02, .6, .05, .98]] },
+  portjackson: { top: [[0, 2], [2, 5.4], [6, 8.6], [11, 9.2], [18, 9.2], [28, 9.7], [39, 8.6], [51, 6.4], [62, 4.3], [71, 2.9], [76, 2.2]], bot: [[.8, 2.4], [5, 4.6], [14, 6.6], [26, 7.6], [38, 7.4], [50, 5.8], [61, 3.9], [70, 2.6], [76, 1.9]],
+    d1: [27, 36.5, 39.5, -23.5, .3], d2: [54.5, 62, 65, -16.4, .3], an: [67, 70.5, 73, 7, .4], pel: [47, 53, 56, 12.6, .3], pec: [18, 27, 36.5, 17.5, .3], spine: 1, tail: ["whaler", 98, -15, 85, 9.4], eye: [9, .22, .95], gills: [18.5, 5, 1.1, .4], mouth: [1, 5], brow: 1, col: ["#8d7b60", "#c4b294", "#efe7d5"], fin: "#a49172", finc: "#a49172", line: .7, marks: [["harness", "", "#403324"]] },
+  hornshark: { base: "portjackson", brow: 2, col: ["#7c6446", "#b89a71", "#eadfc8"], finc: "#96805c", marks: [["saddles", [[.09, .05], [.27, .08], [.49, .05], [.63, .07], [.87, .05]], "#3a2a1a", .78]] },
+  wobbegong: { top: [[0, 1.7], [2, 3.5], [8, 5.2], [18, 6.1], [30, 6.2], [42, 5.6], [54, 4.6], [66, 3.5], [78, 2.4], [84, 1.8]], bot: [[.6, 1.6], [6, 2.8], [18, 3.6], [32, 3.9], [46, 3.6], [58, 3], [70, 2.3], [84, 1.5]],
+    d1: [50, 56.5, 59, -12, .3], d2: [61, 67, 69.5, -10.6, .3], an: [74, 80, 83, 5.8, .4], pel: [45, 52, 54.5, 7.6, .3], pec: [15, 25, 28, 8.4, .3], tail: ["low", 100, -4.6], eye: [6.4, .18, .55], gills: [13, 5, .9, .35], mouth: [.6, 3.6], tassel: 1, col: ["#7e6c49", "#b6a176", "#ded0ab"], finc: "#93805a", line: .9, marks: [["ocelli", 38, "#4a3a22", "#e2d6b2"]] },
+  bandwobb: { base: "wobbegong", col: ["#6c5b41", "#a38c66", "#d6c7a2"], finc: "#7f6c4d", marks: [["saddles", [[.12, .1], [.3, .1], [.5, .09], [.65, .09], [.82, .07]], "#33271a", .7], ["spots", 34, "#d8caa2", .5, .8, .05, .8, .05, .95]] },
+  catshark: { top: [[0, 1], [2, 2.4], [7, 3.8], [16, 5], [28, 5.4], [40, 5], [52, 4.1], [64, 3.1], [75, 2.2], [80, 1.7]], bot: [[.8, 1.2], [6, 2.7], [16, 4.2], [28, 5], [40, 4.8], [52, 3.8], [64, 2.7], [80, 1.5]],
+    d1: [49, 55, 58, -10.2, .3], d2: [63, 69, 72, -8.6, .3], an: [56, 65, 68, 6.8, .3], pel: [39, 45.5, 48, 8.4, .3], pec: [16.5, 23, 27.5, 10.6, .3], tail: ["low", 100, -7], eye: [7, .25, .85], gills: [15, 5, .85, .35], mouth: [1.6, 6], col: ["#8b7152", "#c0a680", "#efe6d4"], finc: "#a48a66", line: .72, marks: [["saddles", [[.12, .04], [.26, .045], [.4, .045], [.53, .045], [.67, .045], [.8, .04], [.92, .03]], "#5b452e", .5], ["spots", 46, "#d9822f", .95, .85, .04, .75, .05, .97]] },
+  greycat: { base: "catshark", col: ["#7f7d76", "#b3b0a6", "#efece4"], finc: "#96938a", marks: [["saddles", [[.14, .04], [.3, .045], [.46, .045], [.6, .045], [.75, .04], [.88, .03]], "#5a5750", .45], ["spots", 40, "#4d4a44", .8, .7, .04, .75, .05, .97]] },
+  draughtboard: { base: "catshark", top: [[0, 1.6], [2, 3.6], [8, 5.8], [18, 7.6], [30, 8.3], [42, 7.2], [54, 5.2], [65, 3.6], [75, 2.4], [80, 1.9]], bot: [[.8, 1.8], [6, 3.6], [16, 5.8], [29, 7.6], [42, 6.8], [54, 4.6], [65, 3], [80, 1.7]], col: ["#7d6a52", "#b29c7c", "#e9dfcb"], finc: "#927e62", marks: [["saddles", [[.1, .07], [.27, .08], [.45, .07], [.6, .06], [.74, .055], [.88, .05]], "#3c2f22", .72], ["spots", 40, "#43362a", .55, 1, .35, .95, .05, .95]] },
+  gummy: { top: [[0, .8], [3, 2.3], [9, 3.9], [18, 5.4], [29, 6.3], [40, 5.8], [52, 4.6], [63, 3.2], [73, 2.1], [79, 1.6]], bot: [[1, 1.1], [6, 2.4], [15, 4.1], [27, 5.6], [39, 5.5], [51, 4.4], [63, 2.9], [79, 1.4]],
+    d1: [30, 39, 42, -15.4, .4], d2: [57, 64, 67, -10.6, .4], an: [62, 67, 70, 5.8, .4], pel: [46, 51.5, 53.5, 8.6, .35], pec: [18.5, 25, 32, 13, .35], tail: ["whaler", 100, -10.6, 87, 5.4], eye: [7.6, .25, .9], gills: [16.5, 5, .95, .35], mouth: [3, 7], col: ["#76705f", "#aea68f", "#f2eee2"], finc: "#858070", line: .62, marks: [["spots", 44, "#fbf7ea", .9, .6, .06, .5, .1, .95]] },
+  whaleshark: { top: [[0, 2.6], [1, 4.4], [6, 6.4], [16, 8.2], [28, 8.8], [40, 7.9], [52, 6.1], [63, 4.2], [73, 2.6], [80, 1.8]], bot: [[.4, 1.6], [5, 4], [14, 6.6], [27, 8], [40, 7.3], [52, 5.4], [63, 3.6], [80, 1.6]],
+    d1: [42, 51, 54, -18, .4], d2: [62, 66, 68.5, -7.4, .4], an: [62, 66, 68, 6.4, .4], pel: [51, 55.5, 57.5, 9, .35], pec: [21, 28.5, 39, 18, .35], tail: ["whaler", 100, -20, 91, 12], eye: [4.4, .5, .5], gills: [16.5, 5, 1.35, .6], mouth: [.2, 2.4], col: ["#3f5568", "#6d859a", "#f3f5f6"], fin: "#465d71", line: .62, marks: [["ridges", "#2f4152"], ["grid", "#e9f2f7"]] }
+};
+let SHKN = 0;
+function sharkSpec(id) { const s = SHARKART[id]; return s && s.base ? Object.assign({}, sharkSpec(s.base), s) : s; }
+// w: width in px. Returns an <svg> whose width is the animal's full length.
+function sharkArt(id, w, opt) {
+  if (id === "angelshark") return angelArt(w, opt);
+  const S = sharkSpec(id), k = "sh" + (SHKN++), R = n => Math.round(n * 100) / 100, rnd = seeded("shark" + id), flat = opt && opt.flat;
+  const at = (P, x) => { if (x <= P[0][0]) return P[0][1]; for (let i = 1; i < P.length; i++) if (x <= P[i][0]) { const [a, b] = [P[i - 1], P[i]], u = (x - a[0]) / (b[0] - a[0]), v = u * u * (3 - 2 * u); return a[1] + (b[1] - a[1]) * (.5 * u + .5 * v); } return P[P.length - 1][1]; };
+  const T = x => -at(S.top, x), B = x => at(S.bot, x), Y = (x, f) => T(x) + (B(x) - T(x)) * f;
+  const cr = (P, close) => crPath(P.map(p => [p[0] * 10, p[1] * 10]), close).replace(/-?\d+(\.\d+)?/g, n => String(R(n / 10)));
+  const upper = S.top.map(p => [p[0], -p[1]]), lower = S.bot.slice().reverse().map(p => [p[0], p[1]]);
+  const body = cr(upper.concat(lower), true), pe = S.top[S.top.length - 1][0], pt = -S.top[S.top.length - 1][1], pb = S.bot[S.bot.length - 1][1];
+  const fc = S.finc || S.fin, ext = [-9, 9], see = y => { if (y < ext[0]) ext[0] = y; if (y > ext[1]) ext[1] = y; };
+  // a fin with a curved leading edge, a rounded tip and a hooked trailing edge
+  const fin = ([a, b, tx, ty, hk], fill, op) => { const up = ty < 0, ya = up ? T(a) + .8 : B(a) - .8, yb = up ? T(b) + .8 : B(b) - .8, h = ty - ya; see(ty);
+    return `<path d="M${R(a)} ${R(ya)}C${R(a + (tx - a) * .34)} ${R(ya + h * .52)} ${R(a + (tx - a) * .62)} ${R(ty - h * .04)} ${R(tx - .7)} ${R(ty)}Q${R(tx + .5)} ${R(ty)} ${R(tx + .15)} ${R(ty - h * .1)}C${R(b + (tx - b) * (1 - hk) * .8)} ${R(ya + h * .66)} ${R(b - (b - a) * hk * .25)} ${R(yb + h * .3)} ${R(b + 1.3)} ${R(yb + (up ? -.1 : .1))}L${R(b)} ${R(yb)}Z" fill="${fill}"${op ? ` opacity="${op}"` : ""}/>`; };
+  const out = [], over = [], clip = [];
+  // tail
+  const [tk, ux, uy, lx, ly] = S.tail; let tp;
+  if (tk === "lunate") { see(uy); see(ly); tp = `M${pe - 1.2} ${pt}C${R(pe + 5)} ${R(pt - 1.5)} ${R(ux - 5)} ${R(uy * .72)} ${ux} ${uy}C${R(ux - 2)} ${R(uy * .55)} ${R(pe + 8.4)} ${R(uy * .24)} ${R(pe + 7.4)} 0C${R(pe + 8)} ${R(ly * .3)} ${R(lx - 3)} ${R(ly * .6)} ${lx} ${ly}C${R(lx - 5.4)} ${R(ly * .8)} ${R(pe + 4.4)} ${R(pb + 1.6)} ${pe - 1.2} ${pb}Z`; }
+  else if (tk === "thresher") { see(-21); see(5.6); tp = "M50 -1.4C57 -3.4 64 -11.6 74 -16.6C83 -20.8 93 -21.4 100 -17.4C92 -18.2 84 -16.4 77 -12.6C68 -7.6 61 -1.4 56.4 .9C57.4 2.6 57.8 4.2 57.2 5.8C54.6 4.8 52.4 3 50 1.2Z"; }
+  else if (tk === "low") { see(uy); tp = `M${pe - 1.5} ${pt}C${R(pe + 6)} ${R(pt - .6)} ${R(ux - 5)} ${R(uy)} ${ux} ${R(uy + .6)}C${R(ux + .3)} ${R(uy * .3)} ${R(ux - 1.4)} ${R(uy * .02)} ${R(ux - 3.4)} ${R(-uy * .06)}L${R(ux - 5)} ${R(-uy * .28)}C${R(pe + 8)} ${R(-uy * .62)} ${R(pe + 3)} ${R(pb + 1.4)} ${pe - 1.5} ${pb}Z`; }
+  else { see(uy); see(ly); const up = f => R(uy * f), lo = f => R(ly * f), sp = ux - pe; // long upper lobe that narrows to a notched tip, short lower lobe
+    tp = `M${pe - 3} ${R(pt - .35)}C${R(pe + sp * .12)} ${R(pt - .5)} ${R(ux - sp * .52)} ${up(.6)} ${R(ux - .9)} ${uy}Q${R(ux + .5)} ${up(1)} ${R(ux + .1)} ${up(.86)}L${R(ux - sp * .09)} ${up(.79)}L${R(ux - sp * .1)} ${up(.66)}C${R(ux - sp * .3)} ${up(.42)} ${R(lx + .4)} ${up(.2)} ${R(pe + (lx - pe) * .86)} ${lo(.06)}C${R(pe + (lx - pe) * .8)} ${lo(.34)} ${R(lx - .4)} ${lo(.7)} ${lx} ${ly}C${R(lx - (lx - pe) * .42)} ${lo(.92)} ${R(pe + 2.2)} ${R(pb + ly * .3)} ${pe - 3} ${R(pb + .5)}Z`; }
+  out.push(`<path d="${tp}" fill="${flat ? "currentColor" : `url(#t${k})`}"/>`);
+  const F = flat ? "currentColor" : fc;
+  if (S.pel) out.push(fin(S.pel, F)); if (S.an) out.push(fin(S.an, F)); if (S.d2) out.push(fin(S.d2, F)); if (S.d1) out.push(fin(S.d1, F));
+  if (!flat && S.spine) for (const d of [S.d1, S.d2]) { const y0 = T(d[0]); out.push(`<path d="M${d[0] - .6} ${R(y0 + .4)}L${R(d[0] + (d[2] - d[0]) * .28)} ${R(y0 + (d[3] - y0) * .62)}L${d[0] + 1.3} ${R(y0 + .4)}Z" fill="#efe6d2"/>`); }
+  if (S.hammer) { see(-6.6); out.push(`<path d="M5.4 -3.6C3.6 -5.6 2.6 -6.6 1.4 -6.4C-.4 -6 -.6 -3.4 -.2 -.4C.2 2.8 1 6 2.6 6.4C4.4 6.7 5.2 4.4 6 2Z" fill="${flat ? "currentColor" : `url(#b${k})`}"/>`); }
+  out.push(`<path d="${body}" fill="${flat ? "currentColor" : `url(#b${k})`}"/>`);
+  if (flat) { if (S.pec) out.push(fin(S.pec, F)); }
+  else {
+    // the edge where the dark back meets the pale belly
+    if (S.crisp) clip.push(`<path d="${cr([[0, Y(2, S.line + .12)], [10, Y(10, S.line + .1)], [22, Y(22, S.line + .02)], [36, Y(36, S.line + .08)], [52, Y(52, S.line + .02)], [68, Y(68, S.line + .06)], [pe + 3, Y(pe, S.line)]], false)}L${pe + 3} 14L0 14Z" fill="${S.col[2]}" opacity=".96"/>`);
+    for (const m of S.marks || []) {
+      const kd = m[0];
+      if (kd === "spots") { const [, n, c, op, r, f0, f1, a, b] = m; for (let i = 0; i < n; i++) { const x = (a + (b - a) * rnd()) * 78, f = f0 + (f1 - f0) * rnd(); clip.push(`<circle cx="${R(x)}" cy="${R(Y(x, f))}" r="${R(r * (.6 + .7 * rnd()))}" fill="${c}" opacity="${op}"/>`); } }
+      else if (kd === "bars") { const [, n, c, op, a, b] = m; for (let i = 0; i < n; i++) { const x = (a + (b - a) * i / (n - 1)) * 75, f = .5 + .2 * rnd(); clip.push(`<path d="M${R(x - .8)} ${R(T(x) - .4)}C${R(x - .2)} ${R(Y(x, f * .5))} ${R(x + .5)} ${R(Y(x, f * .8))} ${R(x + .3)} ${R(Y(x, f))}C${R(x + 1)} ${R(Y(x, f * .6))} ${R(x + 1.2)} ${R(Y(x, f * .3))} ${R(x + 1)} ${R(T(x) - .4)}Z" fill="${c}" opacity="${op}"/>`); } }
+      else if (kd === "saddles") { for (const [t, wd] of m[1]) { const x = t * 79, h = wd * 79; clip.push(`<path d="M${R(x - h)} ${R(T(x) - 2)}C${R(x - h * .8)} ${R(Y(x, .5))} ${R(x - h * .5)} ${R(Y(x, .72))} ${R(x)} ${R(Y(x, .78))}C${R(x + h * .6)} ${R(Y(x, .7))} ${R(x + h * .8)} ${R(Y(x, .4))} ${R(x + h)} ${R(T(x) - 2)}Z" fill="${m[2]}" opacity="${m[3]}"/>`); } }
+      else if (kd === "harness") { const c = m[2]; clip.push(`<g fill="none" stroke="${c}" stroke-linecap="round" opacity=".82"><path d="M7 -9C7.6 -4 7 0 5.6 5" stroke-width="1.9"/><path d="M20 -10C22 -5 22 0 18 6M22 -4C28 -1 33 1 38 6M27 -10C31 -5 38 -1 45 2C50 4 56 3 62 0" stroke-width="2"/><path d="M55 -7C58 -4 62 -2 68 -1M70 -4C73 -2 76 -1 80 -.6" stroke-width="1.7"/></g>`); }
+      else if (kd === "ocelli") { const [, n, dk, lt] = m; for (let i = 0; i < n; i++) { const x = 3 + 78 * rnd(), f = .05 + .8 * rnd(), rr = 1 + 1.5 * rnd(); clip.push(`<ellipse cx="${R(x)}" cy="${R(Y(x, f))}" rx="${R(rr * 1.35)}" ry="${R(rr * .8)}" fill="${dk}" opacity=".55"/><ellipse cx="${R(x)}" cy="${R(Y(x, f))}" rx="${R(rr * .6)}" ry="${R(rr * .3)}" fill="${lt}" opacity=".75"/>`); } }
+      else if (kd === "ridges") for (const f of [.2, .36, .5]) clip.push(`<path d="${cr([8, 22, 38, 54, 70, 80].map(x => [x, Y(x, f)]), false)}" stroke="${m[1]}" stroke-width=".45" fill="none" opacity=".7"/>`);
+      else if (kd === "grid") for (let x = 4; x < 78; x += 3.1) for (const f of [.1, .26, .42, .56]) clip.push(`<circle cx="${R(x + (f * 10 % 2))}" cy="${R(Y(x, f))}" r="${x < 14 ? .34 : .52}" fill="${m[1]}" opacity=".9"/>`);
+    }
+    clip.push(`<path d="${cr([4, 14, 28, 44, 60, pe - 3].map(x => [x, Y(x, .16)]), false)}" stroke="#fff" stroke-opacity=".17" stroke-width="1.7" stroke-linecap="round" fill="none"/>`);
+    clip.push(`<rect x="${pe - 13}" y="-6" width="14" height="12" fill="url(#j${k})"/>`);
+    out.push(`<g clip-path="url(#c${k})">${clip.join("")}</g>`);
+    if (S.keel) out.push(`<path d="M${pe - 7} .1L${pe + 2} .1" stroke="rgba(0,0,0,.28)" stroke-width=".7" stroke-linecap="round"/>`);
+    const [g0, gn, gs, gh] = S.gills;
+    over.push([...Array(gn)].map((_, i) => { const x = g0 + i * gs, m = .5; return `<path d="M${R(x)} ${R(Y(x, m - gh * .5))}Q${R(x + .55)} ${R(Y(x, m))} ${R(x + .1)} ${R(Y(x, m + gh * .5))}"/>`; }).join(""));
+    if (S.mouth) { const [a, b] = S.mouth; over.push(`<path d="M${a} ${R(B(a) - .5)}Q${R((a + b) / 2)} ${R(B((a + b) / 2) - .9)} ${b} ${R(Y(b, .66))}" stroke-width=".55"/>`); }
+    out.push(`<g fill="none" stroke="rgba(0,0,0,.42)" stroke-width=".42" stroke-linecap="round">${over.join("")}</g>`);
+    if (S.teeth) { const [a, b] = S.mouth; out.push([0, 1, 2, 3].map(i => { const x = a + 1 + i * (b - a) / 5; return `<path d="M${R(x)} ${R(B(x) - .8)}l.3 .8l.3 -.8z" fill="#fff"/>`; }).join("")); }
+    if (S.brow) out.push(`<path d="M6.4 ${R(T(8) + .8)}Q9.4 ${R(T(9) - (S.brow > 1 ? 2.2 : 1))} 12.6 ${R(T(12) + .7)}Z" fill="${S.col[0]}" stroke="rgba(0,0,0,.25)" stroke-width=".3"/>`);
+    if (S.tassel) out.push(`<path d="M1.4 1.2l-1.6 1.4M2.8 1.9l-1 2M4.6 2.4l-.4 1.8M6.8 2.8l.2 1.5" stroke="${S.finc}" stroke-width=".6" stroke-linecap="round"/>`);
+    if (S.pec) out.push(fin(S.pec, `url(#p${k})`) + `<path d="M${S.pec[0]} ${R(B(S.pec[0]) - .8)}L${R((S.pec[0] + S.pec[1]) / 2 + .8)} ${R(B(S.pec[0]) - 1.7)}" stroke="rgba(0,0,0,.2)" stroke-width=".4"/>`);
+    if (S.hammer) out.push(`<circle cx="2.1" cy="5" r=".8" fill="#0d0f10"/><circle cx="1.85" cy="4.7" r=".25" fill="#fff"/><path d="M5.2 2.6Q6.6 3 8 2.5" stroke="rgba(0,0,0,.42)" stroke-width=".45" fill="none"/>`);
+    if (S.eye) { const [ex, ef, er] = S.eye, ey = Y(ex, ef); out.push(`<circle cx="${ex}" cy="${R(ey)}" r="${er}" fill="#0c0e10"/><circle cx="${R(ex - er * .3)}" cy="${R(ey - er * .35)}" r="${R(er * .28)}" fill="#fff" opacity=".9"/>`); }
+  }
+  const pad = .8, y0 = R(ext[0] - pad), h = R(ext[1] - ext[0] + pad * 2);
+  const [c1, c2, c3] = S.col, ln = S.line, st = (o, c) => `<stop offset="${R(o)}" stop-color="${c}"/>`;
+  return `<svg viewBox="-1 ${y0} 102 ${h}" ${w ? `width="${w}" height="${R(w * h / 102)}"` : ""} aria-hidden="true" class="sharkart">${flat ? "" : `<defs><linearGradient id="b${k}" x1="0" y1="0" x2="0" y2="1">${st(0, c1)}${st(ln * .72, c2)}${st(Math.min(.98, ln + .14), c3)}${st(1, c3)}</linearGradient><linearGradient id="t${k}" x1="0" y1="0" x2="0" y2="1">${st(0, fc)}${st(.6, c2)}${st(.8, c2)}${st(1, fc)}</linearGradient><linearGradient id="j${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c2}" stop-opacity="0"/><stop offset="1" stop-color="${c2}"/></linearGradient><linearGradient id="p${k}" x1="0" y1="0" x2=".6" y2="1">${st(0, c2)}${st(1, fc)}</linearGradient><clipPath id="c${k}"><path d="${body}"/></clipPath></defs>`}${out.join("")}</svg>`;
+}
+// the angelshark lies flat, so it is drawn from above
+function angelArt(w, opt) {
+  const k = "an" + (SHKN++), rnd = seeded("angel"), flat = opt && opt.flat, f = flat ? "currentColor" : `url(#b${k})`;
+  const body = "M1 0C1 -5 5 -8.4 10 -8.4C13 -8.4 14 -7.4 15 -6.4C17 -11 25 -18 33 -19C34 -14 35 -9 39.5 -7C43 -11 48.5 -13.6 53 -13.4C53 -9.4 54 -6.4 57 -4.8C68 -3.4 80 -2.2 88 -1.6L99 -5.6C98 -2 98 2 99 5.6L88 1.6C80 2.2 68 3.4 57 4.8C54 6.4 53 9.4 53 13.4C48.5 13.6 43 11 39.5 7C35 9 34 14 33 19C25 18 17 11 15 6.4C14 7.4 13 8.4 10 8.4C5 8.4 1 5 1 0Z";
+  const spots = [...Array(80)].map(() => { const x = 4 + 80 * rnd(), y = (rnd() - .5) * 30; return `<circle cx="${Math.round(x * 10) / 10}" cy="${Math.round(y * 10) / 10}" r="${Math.round((.35 + rnd() * .6) * 10) / 10}" fill="${rnd() > .55 ? "#f3ead4" : "#4d3f2c"}" opacity=".6"/>`; }).join("");
+  return `<svg viewBox="-1 -20 102 40" ${w ? `width="${w}" height="${Math.round(w * 40 / 102)}"` : ""} aria-hidden="true" class="sharkart">${flat ? "" : `<defs><linearGradient id="b${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a08c69"/><stop offset=".5" stop-color="#b9a47d"/><stop offset="1" stop-color="#8d7a5a"/></linearGradient><clipPath id="c${k}"><path d="${body}"/></clipPath></defs>`}<path d="${body}" fill="${f}"/>${flat ? "" : `<g clip-path="url(#c${k})">${spots}<path d="M12 0L86 0" stroke="#5d4c35" stroke-width="1.6" opacity=".25"/></g><ellipse cx="66" cy="0" rx="3" ry="1" fill="#7a6849"/><ellipse cx="75" cy="0" rx="2.6" ry=".9" fill="#7a6849"/><circle cx="7.6" cy="-3.8" r=".7" fill="#111"/><circle cx="7.6" cy="3.8" r=".7" fill="#111"/><path d="M10.4 -4.4q1 .8 0 1.8M10.4 4.4q1 -.8 0 -1.8" stroke="#3a2e1f" stroke-width=".5" fill="none"/>`}</svg>`;
+}
+
+// ===== Shark records =====
+// NSW Government SMART drumline catches, Pambula to Tura Head, 21 Feb 2022 to 30 June 2025.
+// date,time,species,length cm,sex,beach (P Pambula, M Main Beach, D Middle Beach, S Short Point, T Tura Beach); ! = found dead
+const SHKRAW = `220224,1546,tig,184,F,P|220306,1033,whi,221,M,P|220315,1408,brw,206,F,P|220319,1158,whi,175,F,P|220326,1321,whi,212,F,P|220429,1209,whi,181,F,P|220429,1603,whi,198,M,P|220227,0925,whi,184,M,M|220306,1040,brw,245,F,M|220322,0827,whi,149,M,M|220323,1223,brw,265,M,M|220328,1455,whi,205,F,M|220404,1106,whi,192,F,M|220521,1245,whi,210,F,M|220616,1506,whi,225,F,M|220221,,tig,141,F,S|220320,1614,whi,201,F,S|220611,0936,whi,269,M,S|220615,0925,whi,172,M,S|220319,1145,whi,235,F,T|220607,0852,whi,250,M,T
+220818,1212,mak,400,,P|220821,0845,whi,207,M,P|220915,0827,thr,192,F,P|221107,1003,brw,300,M,P|221121,1430,brw,250,F,P|221205,1257,brw,188,M,P|221207,1730,brw,273,F,P|221209,0945,brw,242,M,P|221229,1310,whi,311,M,P|221230,1833,brw,206,M,P|230116,0816,brw,280,,P|230121,1513,brw,269,M,P|230125,1409,brw,287,M,P|230131,0959,whi,166,M,P|230203,1102,ham,154,M,P|230203,1224,tig,148,F,P|230223,1120,whi,212,F,P|230227,0810,ham,176,F,P|230228,0842,whi,132,F,P|230326,1054,ham,147,M,P|230401,0932,mak,247,F,P|230425,1508,tig,400,F,P|230503,0907,whi,212,F,P|230530,2349,mak,248,F,P|220916,0725,thr,178,F,M|221125,1021,brw,214,F,M|221205,1433,brw,238,M,M|230112,0843,brw,286,M,M|230122,1823,whi,209,F,M|230210,0957,ham,165,F,M|230226,,tig,130,F,M|230421,1343,whi,216,M,M|230429,0729,whi,225,M,M|230429,1038,whi,198,M,M|230617,1439,seal,170,,M|221201,1242,brw,260,M,D|221211,0932,brw,,M,D|230514,0951,brw,229,F,D|220712,1030,brw,284,F,S|220917,1445,whi,285,F,S|221002,1509,thr,200,,S|221004,1211,brw,216,F,S|221111,0930,brw,220,F,S|221115,1613,brw,263,F,S|221123,0904,brw,182,F,S|221201,1236,brw,237,M,S|230124,0912,ham,178,M,S|230203,1003,ham,202,F,S|230205,1139,tig,262,F,S|230208,1146,mak,149,F,S|230213,1259,ham,160,M,S|230216,1037,brw,277,M,S|230227,1349,brw,208,M,S|230324,1645,whi,214,F,S|230326,1037,tig,169,M,S|230330,1341,dus,174,F,S|230405,1145,mak,124,M,S|230522,1443,whi,203,F,S|230604,1253,whi,125,F,S|221129,1003,brw,241,F,T|221205,1515,whi,188,M,T|230116,1343,brw,236,F,T|230123,1441,brw,283,M,T|230203,1341,tig,140,M,T|230217,0919,mak,209,F,T
+230826,1213,whi,256,M,M|240218,0757,tig,215,M,M|240325,0919,whi,257,M,M|240516,0928,whi,171,M,M|240518,0701,whi,148,M,M|240527,1229,whi,305,F,M|240615,0849,whi,149,F,M|240628,1439,whi,172,F,M|231215,1114,brw,269,F,D|240330,1656,tig,339,M,D|240410,1359,mak,224,F,D|230909,0726,whi,246,F,P|231014,1047,blu,206,M,P|231022,0935,brw,236,F,P|231023,1326,brw,272,F,P|231214,0755,whi,179,F,P|240105,0837,brw,218,F,P|240123,0816,brw,214,F,P|240208,1042,tig,330,M,P|240416,0935,tig,346,F,P|240420,1142,tig,363,F,P|240422,1450,whi,236,F,P|240424,1020,tig,371,F,P|240425,1604,whi,272,M,P|240510,0912,brw,282,F,P|240601,1004,whi,198,F,P|240614,1211,whi,248,F,P|230804,1057,thr,276,M,S|230823,0929,tig,349,F,S|230923,1550,mak,280,F,S|230925,1149,brw,296,F,S|231121,1131,brw,204,M,S|240207,0935,ham,164,F,S|240214,0853,brw,265,M,S|240222,,mak,120,F!,S|240306,0915,marlin,297,,S|240413,1200,whi,149,M,S|240517,1323,brw,286,M,S|240627,0950,whi,181,F,S|230909,1018,brw,216,F,T|231009,0818,mak,252,F,T|231010,1108,brw,246,F,T|231011,1102,mak,201,M,T|231109,0928,brw,277,F,T|231228,1636,whi,178,M,T|240202,0742,brw,208,M,T|240326,1211,dus,194,M,T|240331,1100,tig,168,M,T|240527,1050,whi,152,F,T
+240702,1122,whi,198,F,P|240711,0843,brw,256,F,D|240720,1338,brw,264,F,S|240720,1453,whi,219,F,P|240810,0821,whi,253,F,P|240901,1326,mak,245,F,S|240917,1321,mak,162,F,S|240930,0851,brw,190,F,P|240930,0835,brw,252,M,D|241025,0824,brw,261,F,T|241029,0909,brw,232,F,T|241101,0758,brw,257,F,D|241104,1007,brw,261,M,P|241105,,mak,112,F!,D|241106,0734,brw,271,F,P|241112,1415,brw,188,M,P|241112,0711,brw,236,F,P|241112,,mak,116,M!,S|241113,1242,brw,222,M,P|241113,1045,mak,278,M,D|241115,1051,brw,217,M,T|241122,1015,ham,272,F,T|241123,,mak,104,M!,P|241127,1423,mak,139,F,P|241215,1337,dus,176,F,S|241216,1140,brw,209,F,P|241218,1019,brw,274,F,P|241223,0913,brw,240,F,M|241225,0736,tig,190,F,S|241226,,tig,210,F,M|250108,1059,brw,307,F,S|250108,0706,tig,210,F,T|250113,,mak,150,F!,P|250113,0817,mak,155,M,S|250208,0645,whi,230,F,P|250212,0956,whi,145,F,S|250220,1147,tig,202,M,S|250227,1513,whi,153,F,T|250301,0805,whi,176,F,P|250303,0733,ham,155,M,S|250318,1026,tig,156,F,S|250318,0930,whi,186,M,P|250320,1157,tig,184,F,S|250410,1000,whi,142,M,P|250428,1224,mak,160,F,S|250428,1359,whi,202,M,S|250428,0841,whi,165,M,P|250506,1040,whi,159,M,S|250507,0803,whi,161,M,P|250508,1436,whi,216,F,T|250508,0826,whi,191,F,M|250510,0950,whi,209,F,D|250515,0940,whi,177,M,S|250516,1152,whi,196,F,M|250517,1014,tig,340,M,P|250521,1116,whi,162,F,P|250531,1042,whi,234,M,P|250602,1332,whi,163,F,S`;
+// Public sightings from iNaturalist (within 15 km of Eden Wharf or 12 km of Tura Beach), read 23 December 2026.
+// date,species,lat,lng,place,confirmed (1 = other people agreed on the species)
+const SHKSEEN = `261219,gns,-37.0783,149.8844,Quarantine Bay,1|261115,crh,-37.1082,149.9179,Twofold Bay near Edrom,1|261115,wob,-37.1053,149.9272,Twofold Bay near Edrom,1|261001,wob,-37.0254,149.9025,Around Eden (exact spot hidden),1|260406,crh,-37.0755,149.8901,Bungo Beach,1|260306,ham,-37.0997,149.8769,Off Boydtown,1|260127,gns,-37.0920,149.8728,Nullica Bay,1|250908,pjs,-37.1052,149.9287,East Boyd Bay,1|250905,crh,-37.0705,149.9111,Yallumgao Cove,1|250902,pjs,-37.0779,149.8842,Quarantine Bay,1|250718,pjs,-36.9527,149.9373,Coast north of Eden,1|250717,ang,-37.1025,149.8809,Boydtown,1|250426,pjs,-37.0622,149.9100,Aslings Beach,1|250424,ham,-37.1008,149.9472,Mouth of Twofold Bay,1|241228,pjs,-37.1698,150.0072,Coast south of Twofold Bay,1|240929,spw,-37.0647,149.9060,Eden,1|240613,cat,-37.1694,150.0029,Coast south of Twofold Bay,0|240428,cat,-37.0745,149.9090,Snug Cove,1|240130,cat,-37.0800,149.8765,Legges Beach,1|240120,wob,-37.0743,149.9095,Snug Cove,0|230720,gct,-37.0884,149.8752,Nullica Bay,1|230505,gns,-37.0781,149.8845,Quarantine Bay,1|230307,cat,-37.0742,149.9088,Snug Cove,1|220416,wob,-37.1162,149.9668,Outside Red Point,1|220416,pjs,-37.1162,149.9668,Outside Red Point,1|220127,pjs,-37.1036,149.8842,Boydtown,1|220102,gum,-36.9675,149.8844,Broadwater,1|210406,wha,-37.0095,149.9324,Pinnacles Beach,1|200626,lan,-37.0745,149.8962,Twofold Bay,0|200313,thr,-37.0753,149.9263,Mouth of Twofold Bay,1|191207,pjs,-37.1060,149.9291,East Boyd Bay,1|190420,whl,-36.9452,149.9187,Near the Pambula River mouth,0|180425,pjs,-36.9462,149.9230,Near the Pambula River mouth,1|180127,gns,-37.0781,149.8842,Quarantine Bay,1|091209,cat,-37.0563,149.9425,Off Aslings Beach,0
+261205,spw,-36.8987,149.9268,Merimbula Wharf,1|261205,spw,-36.8982,149.9268,Merimbula Wharf,1|261024,crh,-36.8995,149.9274,Merimbula Wharf,1|260320,cat,-36.7876,149.9538,Wallagoot,0|260214,pjs,-36.8945,149.9293,Middle Beach,1|260110,pjs,-36.7912,149.9601,Wallagoot,1|260103,pjs,-36.8973,149.9252,Bar Beach,1|251003,pjs,-36.8988,149.9276,Merimbula Wharf,0|250913,cat,-36.8945,149.9293,Middle Beach,0|250907,spw,-36.8988,149.9273,Merimbula Wharf,1|250907,spw,-36.8989,149.9270,Merimbula Wharf,1|250828,wob,-36.7958,149.9500,Bournda,0|250717,pjs,-36.8945,149.9293,Middle Beach,1|250717,pjs,-36.8945,149.9293,Middle Beach,1|250711,pjs,-36.8989,149.9272,Merimbula Wharf,1|250507,pjs,-36.8683,149.9321,Tura Beach,1|250328,gns,-36.8989,149.9273,Merimbula Wharf,1|250204,gns,-36.8973,149.9242,Bar Beach,1|250126,wob,-36.8977,149.9264,Merimbula Wharf,1|250126,pjs,-36.8973,149.9258,Bar Beach,1|241220,wob,-36.8971,149.9249,Bar Beach,1|241202,wob,-36.9005,149.9294,Merimbula Wharf,1|241122,wob,-36.8997,149.9285,Merimbula Wharf,1|241107,gum,-36.8960,149.8971,Merimbula Lake boardwalk,1|240816,pjs,-36.8989,149.9273,Merimbula Wharf,1|240816,spw,-36.8989,149.9273,Merimbula Wharf,1|240204,pjs,-36.8945,149.9293,Middle Beach,1|231231,spw,-36.8990,149.9274,Merimbula Wharf,1|231125,wob,-36.8990,149.9272,Merimbula Wharf,1|230102,pjs,-36.8963,149.9243,Bar Beach,0|220806,cat,-36.8998,149.9285,Merimbula Wharf,1|220418,wob,-36.8986,149.9269,Merimbula Wharf,1|220418,wob,-36.8986,149.9268,Merimbula Wharf,1|220417,gns,-36.8990,149.9272,Merimbula Wharf,1|220417,crh,-36.8990,149.9272,Merimbula Wharf,1|220417,wob,-36.8990,149.9272,Merimbula Wharf,1|220417,pjs,-36.8990,149.9272,Merimbula Wharf,1|220125,gns,-36.8985,149.9258,Merimbula Wharf,1|211121,gns,-36.8989,149.9273,Merimbula Wharf,1|201122,crh,-36.8993,149.9270,Merimbula Wharf,1|190526,pjs,-36.8997,149.9279,Merimbula Wharf,1|181009,pjs,-36.8908,149.9244,Merimbula,1|180530,mak,-36.8935,149.9149,Merimbula Lake at Fishpen,1|180426,pjs,-36.8998,149.9286,Merimbula Wharf,1|170616,crh,-36.8993,149.9273,Merimbula Wharf,1|170616,pjs,-36.9001,149.9277,Merimbula Wharf,1|140729,drb,-36.8991,149.9273,Merimbula Wharf,1|130106,pjs,-36.7908,149.9593,Wallagoot,1|920120,ang,-36.8996,149.9275,Merimbula Wharf,1`;
 
 </script>
 <script>
@@ -4528,7 +4750,7 @@ function compress(file) {
 }
 
 // ===================== render: guide =====================
-const GSEC = [["fish", "Fish ID"], ["bait", "Bait & prawns"], ["rigs", "Rigs"], ["knots", "Knots"], ["tips", "Catch more"], ["rules", "Rules & licence"], ["safety", "Safety"], ["gear", "Gear list"], ["app", "Install & offline"]];
+const GSEC = [["fish", "Fish ID"], ["bait", "Bait & prawns"], ["rigs", "Rigs"], ["knots", "Knots"], ["tips", "Catch more"], ["rules", "Rules & licence"], ["safety", "Safety"], ["gear", "Gear list"], ["sharks", "Sharks"], ["app", "Install & offline"]];
 function hl(s) { const q = state.gq.trim(); const e = esc(s); if (!q) return e; return e.replace(new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), '<mark class="hl">$1</mark>'); }
 // the guide lists the everyday Eden fish first and the oddities (Port Jackson sharks) last
 function guideOrder() {
@@ -4541,7 +4763,7 @@ function rGuide() {
   let body = "";
   const sec = state.gsec;
   if (sec === "fish") body = guideOrder().filter(f => has(f.name, f.id_, f.where, f.how, f.note)).map(f => `<details class="card" id="fish-${f.id}" ${state.openFish === f.id ? "open" : ""}><summary class="fishcard">${fishSvg(f, 110)}<div><b class="fn">${hl(f.name)}</b><div class="lim small">${f.min ? `Min ${f.min} cm` : "No size limit"}${f.max ? `, max ${f.max} cm` : ""}, bag ${f.bag}</div><div class="small mut rates"><span class="nw">Fight <i aria-label="${f.fun} out of 5">${"●".repeat(f.fun)}${"○".repeat(5 - f.fun)}</i></span><span class="nw">Eating <i aria-label="${f.eat} out of 5">${"●".repeat(f.eat)}${"○".repeat(5 - f.eat)}</i></span></div></div></summary>
-      <p style="margin:8px 0 4px"><b>How to tell:</b> ${hl(f.id_)}</p><p style="margin:4px 0"><b>Where:</b> ${hl(f.where)}</p><p style="margin:4px 0"><b>How to catch:</b> ${hl(f.how)}</p><p class="small" style="margin:4px 0">${hl(f.note)}</p>${LW[f.id] && f.min ? `<p class="small mut" style="margin:4px 0">A legal ${f.min} cm one weighs ${fmtW(estW(f.id, f.min))}.</p>` : ""}${CLEANCOOK[f.id] ? `<details class="fix" style="margin:8px 0"><summary>Clean and cook</summary>${cleanCook(f.id)}</details>` : ""}<button class="btn sm" type="button" data-tfish="${f.id}" data-go="target">Best times & spots this trip</button></details>`).join("");
+      <p style="margin:8px 0 4px"><b>How to tell:</b> ${hl(f.id_)}</p><p style="margin:4px 0"><b>Where:</b> ${hl(f.where)}</p><p style="margin:4px 0"><b>How to catch:</b> ${hl(f.how)}</p><p class="small" style="margin:4px 0">${hl(f.note)}</p>${LW[f.id] && f.min ? `<p class="small mut" style="margin:4px 0">A legal ${f.min} cm one weighs ${fmtW(estW(f.id, f.min))}.</p>` : ""}${CLEANCOOK[f.id] ? `<details class="fix" style="margin:8px 0"><summary>Clean and cook</summary>${cleanCook(f.id)}</details>` : ""}<button class="btn sm" type="button" data-tfish="${f.id}" data-go="target">Best times & spots this trip</button>${f.id === "portjackson" ? ` <button class="btn sm ghost" type="button" data-gsec="sharks">Other sharks here</button>` : ""}</details>`).join("");
   if (sec === "rigs") body = RIGS.filter(r => has(r.name, r.for, r.steps.join(" "), r.tip)).map(r => `<details class="card" id="rig-${r.id}" ${state.openRig === r.id ? "open" : ""}><summary><b class="fn">${hl(r.name)}</b><div class="small mut">${hl(r.for)} · ${esc(ROD[r.rod])}</div></summary><div class="rigwrap">${rigSvg(r.parts)}<ol class="steps">${r.steps.map(s => `<li>${hl(s)}</li>`).join("")}</ol><p class="small" style="margin:0"><b>Tip:</b> ${hl(r.tip)}</p></div></details>`).join("");
   if (sec === "bait") body = BAITS.filter(b => has(b.name, b.when, b.steps.join(" "), b.rule)).map(b => `<details class="card"><summary class="fishcard">${baitSvg(b, 110)}<div><b class="fn">${hl(b.name)}</b><div class="small mut">${hl(b.when)}</div></div></summary><ol class="steps">${b.steps.map(x => `<li>${hl(x)}</li>`).join("")}</ol><p class="small"><b>Rules:</b> ${hl(b.rule)}</p><button class="btn sm" type="button" data-tfish="${b.id}" data-go="target">Best times this trip</button></details>`).join("");
   if (sec === "knots") body = KNOTS.filter(k => has(k.name, k.use, k.steps.join(" "))).map(k => `<details class="card"><summary><b class="fn">${hl(k.name)}</b><div class="small mut">${hl(k.use)}</div></summary><ol class="steps">${k.steps.map(s => `<li>${hl(s)}</li>`).join("")}</ol><p class="small mut" style="margin:0">Always wet a knot before pulling it tight.</p></details>`).join("");
@@ -4553,10 +4775,12 @@ function rGuide() {
   if (sec === "gear") { const done = CHECKLIST.filter(x => state.check[x]).length; body = `<section class="card"><div class="row"><h3 class="sp">Gear checklist</h3><span class="mut small">${done}/${CHECKLIST.length} packed</span></div>${CHECKLIST.filter(x => has(x)).map((x, i) => `<label class="check"><input type="checkbox" id="ck${i}" data-check="${esc(x)}" ${state.check[x] ? "checked" : ""}>${hl(x)}</label>`).join("")}<button class="btn ghost sm" type="button" data-act="resetcheck" style="margin-top:10px">Untick all</button></section>`; }
   if (sec === "app") body = `<section class="card"><h3>Install it on your phone</h3><ol class="steps"><li>Open your Netlify link in Chrome on your Samsung.</li><li>Tap the ⋮ menu, then <b>Add to home screen</b> (or <b>Install app</b>).</li><li>Open it once while you have signal: it saves itself, the tides and the guides so it works with no internet.</li><li>The weather updates whenever you have signal; the last forecast stays saved.</li></ol></section>
     <section class="card"><h3>What works offline</h3><ul class="tight"><li>Tide times and charts for 18–31 December (Bureau of Meteorology predictions for Eden).</li><li>Sunrise, sunset, moon phase and feeding times (worked out on your phone).</li><li>Bite scores, spot picks, all guides, the planner and your catch log.</li><li>Wind and swell: the last forecast you loaded, or set the conditions yourself on the Today tab.</li></ul><p class="small mut">Your plan, checklist and catches are saved on this phone only. Use “Back up or move your log” on the Catches tab to copy them.</p></section>`;
+  if (sec === "sharks") body = rSharks(q);
   main.innerHTML = `<h2 style="margin-bottom:10px">Fishing guide</h2>
     <input id="gsearch" type="search" placeholder="Search fish, rigs, knots, tips…" value="${esc(state.gq)}" aria-label="Search the guide" style="margin-bottom:10px">
     <div class="seg scroll" style="flex-wrap:nowrap">${GSEC.map(([k, l]) => `<button type="button" data-gsec="${k}" aria-pressed="${sec === k}" style="flex:none">${l}</button>`).join("")}</div>
     ${body || `<p class="empty">Nothing matches “${esc(state.gq)}” here. Try another section.</p>`}`;
+  const gon = main.querySelector("[data-gsec][aria-pressed=true]"), gbar = gon && gon.parentElement; if (gbar && (gon.offsetLeft + gon.offsetWidth > gbar.offsetLeft + gbar.clientWidth)) gbar.scrollLeft = gon.offsetLeft - gbar.offsetLeft - (gbar.clientWidth - gon.offsetWidth) / 2;
   if (state.openRig || state.openFish) { const el = document.getElementById(state.openRig ? "rig-" + state.openRig : "fish-" + state.openFish); if (el) setTimeout(() => el.scrollIntoView({ block: "start" }), 30); state.openRig = state.openFish = null; }
 }
 
@@ -4888,6 +5112,7 @@ function aiContext(q, withImg, task) {
     for (const s of sessions(d)) { if (s.end < now) continue; const pk = s.picks.filter(p => p.score > 0).slice(0, 3); ses.push(`${dLab(d)} ${s.label} ${fmtT(s.start)}–${fmtT(s.end)}: ` + (pk.map(p => `${p.sp.name} score ${p.score}/100, ${p.saf.txt.toLowerCase()} (${p.play.title}: ${p.play.bait}; rig ${p.play.rig})`).join(" | ") || "nothing worth it")); }
     L.push(`DAY RATING ${dLab(d)}: ${dayScore(d)}/100 (${WORD[stars(dayScore(d))]}).`);
   }
+  if (/shark|whaler|mako|hammerhead|wobbeg|grey ?nurse|gummy/.test(ql)) L.push(shkContext());
   if (ses.length) L.push("BEST SESSIONS & SPOTS:\n" + ses.join("\n"));
   if (inT || todayYmd < TRIP.start) L.push("SPOTS RIGHT NOW (bite score, safety): " + spotRows(now).filter(r => r.s.area === "eden").map(r => `${r.s.name} ${r.sc} ${r.saf.txt}`).join("; "));
   const odds = FISH.filter(f => !f.logOnly && FISHPREF[f.id]).map(f => { const fd = fishDays(f.id), t = fd.find(x => x.d === todayYmd), b = fd.slice().sort((a, c) => c.chance - a.chance)[0]; return b ? { f, t, b } : null; }).filter(Boolean).sort((a, b) => (b.t ? b.t.chance : 0) - (a.t ? a.t.chance : 0));
@@ -4944,7 +5169,7 @@ function parseActs(raw) {
 function actLabel(a) {
   if (a.kind === "plan") return `Add to plan: ${a.title}, ${dLab(a.d)} ${fmtT(hm(a.d, a.start))}`;
   if (a.kind === "log") return `Log: ${shortFish(a.fish)}${a.len ? " " + a.len + " cm" : ""}${a.kept ? ", kept" : ", released"}`;
-  const nm = { target: "How to catch " + (FISHBY[a.arg] ? shortFish(a.arg) : "it"), spots: "Open " + (SPOTBY[a.arg] ? SPOTBY[a.arg].name : "the spots map"), plan: "Open the plan" + (DAYS.includes(a.arg) ? " for " + dLab(a.arg) : ""), guide: "Open the guide", log: "Open the catch log", today: "Open Today" };
+  const nm = { target: "How to catch " + (FISHBY[a.arg] ? shortFish(a.arg) : "it"), spots: "Open " + (SPOTBY[a.arg] ? SPOTBY[a.arg].name : "the spots map"), plan: "Open the plan" + (DAYS.includes(a.arg) ? " for " + dLab(a.arg) : ""), guide: GSEC.some(g => g[0] === a.arg) ? "Open " + GSEC.find(g => g[0] === a.arg)[1] : "Open the guide", log: "Open the catch log", today: "Open Today" };
   return nm[a.tab];
 }
 function runAct(a) {
@@ -4969,6 +5194,7 @@ function runAct(a) {
   closeChat(true);
   if (a.tab === "target" && FISHBY[a.arg]) state.target = a.arg;
   if (a.tab === "plan" && DAYS.includes(a.arg)) state.day = a.arg;
+  if (a.tab === "guide" && GSEC.some(g => g[0] === a.arg)) { state.gsec = a.arg; state.gq = ""; }
   go(a.tab);
   return true;
 }
@@ -4989,6 +5215,8 @@ function helperAnswer(q, hadImg) {
     const type = /dinner|lunch|breakfast|tea\b|brunch|coffee|cafe|fish and chips|eat|pub|restaurant|ice ?cream/.test(ql) ? "meal" : /drive|travel|leave|arrive/.test(ql) ? "travel" : /swim|beach|snorkel/.test(ql) ? "beach" : /shop|buy|groceries|tackle/.test(ql) ? "shop" : /fish/.test(ql) ? "fish" : "activity";
     if (h < 24 && m < 60 && title) { const st = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0"); out.push(`Tap below to add **${title}** at ${fmtT(hm(dd, st))} ${dLab(dd)}.`); acts.push(`[[plan|${dd}|${st}|60|${type}|${title}|]]`); }
   }
+  const shq = !out.length && /shark|whaler|mako|hammerhead|wobbeg|grey ?nurse/.test(ql) && !/port jackson|pj shark/.test(ql) ? shkAnswer(ql) : "";
+  if (shq) { out.push(shq); acts.push("[[open|guide|sharks]]"); }
   if (!out.length || (out.length === 1 && hadImg && q.trim())) {
     if (/where('?s| is| are)?\s+(clarrie|he|she|they)\b|\bclarrie\b.*\bfishing\b|fishing now|\bis (clarrie|he|she) fishing/.test(ql)) {
       const f = sh ? sh.fishing : state.fishing;
@@ -6001,6 +6229,320 @@ document.addEventListener("click", e => {
   if (a === "keep") { const c = state.catches.find(x => x.id === LV.cid); if (c) { c.len = LV.len || null; c.kept = v === "1"; const w = c.len && estW(c.fish, c.len); if (w) c.wt = Math.round(w); saveCatches(); if (c.len && !REDUCED) celebrate(); } LV.pane = "main"; LV.tip = 0; return lvRender(); }
   if (a === "stopnow") return lvStop();
 });
+
+// ===== Sharks: a small section at the end of the Guide =====
+// real records only: government drumline catches, public sightings and the owner's own log
+const SHK = {
+  whi: { art: "white", n: "White shark", sci: "Carcharodon carcharias", st: "prot", iu: "Great white",
+    id: "Heavy, torpedo-shaped body with a sharp line between dark grey and white, a crescent tail and long gill slits.",
+    here: "The most common shark on the local lines, and mostly young ones under 2.5 m following salmon, snapper and rays. Autumn is the peak.",
+    pop: "CSIRO puts the eastern Australian population at about 5,460 (somewhere from 2,909 to 12,802), with around 750 adults." },
+  brw: { art: "bronze", n: "Bronze whaler", sci: "Carcharhinus brachyurus", st: "one",
+    id: "Bronze to grey-brown with a creamy belly and no markings on the fins. Long front fins and a rounded snout.",
+    here: "The summer shark of this stretch: 28 of the 60 were hooked in November and December, chasing salmon and squid close to the beach.",
+    pop: "No count exists. It was the third most-caught shark on lines along the whole NSW coast.",
+    fish: "Eats salmon, tailor, mullet and squid, mostly after dark. One this size (usually 2 to 3 m) will empty a normal reel, so it needs game gear, a heavy leader and two or three people. If one grabs your live yakka, tighten up, get it close and cut the line near the hook." },
+  tig: { art: "tiger", n: "Tiger shark", sci: "Galeocerdo cuvier", st: "one",
+    id: "Blunt, square head and dark bars down the side that fade with age. Long upper tail lobe.",
+    here: "Comes down with warm water: 18 of 23 were hooked from February to April. The 4 m one off Pambula in April 2023 is the equal biggest on the list.",
+    pop: "No count exists. More than 825 have been fitted with trackers in NSW." },
+  mak: { art: "mako", n: "Shortfin mako", sci: "Isurus oxyrinchus", st: "one",
+    id: "Electric blue back, white belly, pointed snout, and long thin teeth you can see with its mouth shut.",
+    here: "An ocean shark that visits. One about 3 m long cruised right beside Eden Wharf in 2020, and a 4 m one took a line off Pambula in August 2022.",
+    pop: "No count for our side of the ocean. It's listed as endangered worldwide." },
+  ham: { art: "hammerhead", n: "Smooth hammerhead", sci: "Sphyrna zygaena", st: "one",
+    id: "Hammer-shaped head with a smooth front edge and no notch in the middle. A notch means scalloped or great hammerhead, and those are protected.",
+    here: "Summer and early autumn. Young ones cruise near the surface with a tall fin showing.",
+    pop: "No count exists. It's listed as vulnerable worldwide." },
+  thr: { art: "thresher", n: "Thresher shark", sci: "Alopias vulpinus", st: "five",
+    id: "The tail is as long as the rest of the body. It whips it to stun baitfish.",
+    here: "Rare close in. The four on the lines came from August to October, and one was photographed near the mouth of Twofold Bay in March 2020.",
+    pop: "No count exists. It's listed as vulnerable worldwide." },
+  dus: { art: "dusky", n: "Dusky whaler", sci: "Carcharhinus obscurus", st: "one",
+    id: "Grey version of a bronze whaler with a faint ridge along the back between the two top fins.",
+    here: "The most-caught shark on NSW lines overall, but only 3 have turned up here in four years. Eden is near the cold end of its range.",
+    pop: "No count exists." },
+  blu: { art: "blue", n: "Blue shark", sci: "Prionace glauca", st: "one",
+    id: "Slim and bright blue with a long snout and very long front fins.",
+    here: "A deep-water wanderer. One 2 m male was hooked off Pambula Beach in October 2023, one of only two on NSW lines in three years.",
+    pop: "No count for our waters." },
+  gns: { art: "greynurse", n: "Grey nurse shark", sci: "Carcharias taurus", st: "prot", usual: 250,
+    id: "Brown with darker spots, a hump-backed look, ragged teeth always showing, and two top fins the same size.",
+    here: "Rests in sandy gutters and leaves people alone. Photographed nine times since 2018, mostly at Quarantine Bay and Merimbula Wharf.",
+    pop: "Critically endangered on this coast. CSIRO estimates about 1,420 adults in 2023, up from 1,096 in 2017.",
+    fish: "Leave it in the water, cut the line close and move to another spot." },
+  pjs: { art: "portjackson", n: "Port Jackson shark", sci: "Heterodontus portusjacksoni", st: "five", usual: 120,
+    id: "Blunt head with a ridge over each eye, dark harness-shaped bands, and a spine in front of each top fin.",
+    here: "The one you're most likely to meet from a wharf. Rests on the bottom by day and hunts shellfish and urchins at night.",
+    pop: "No count, but it's common and not threatened.",
+    fish: "Takes squid or fish strips left on the bottom after dark. Hold it behind the head with a hand under the belly, mind the spines, and let it go." },
+  crh: { art: "hornshark", n: "Crested hornshark", sci: "Heterodontus galeatus", st: "five", usual: 100,
+    id: "Like a Port Jackson, but with much taller ridges over the eyes and broad dark saddles instead of a harness.",
+    here: "Seen seven times since 2017, in Eden's coves and at Merimbula Wharf. Loves urchins, which can stain its teeth purple.",
+    pop: "No count exists.", fish: "Caught by accident on bottom baits. Same careful release as a Port Jackson." },
+  wob: { art: "bandwobb", n: "Banded wobbegong", sci: "Orectolobus halei", st: "rel", usual: 200,
+    id: "Flat carpet shark with dark saddles, a fringe of skin flaps around the mouth, and small pale blotches.",
+    here: "Lies still under wharves and ledges, easily mistaken for weed. The biggest wobbegong here.",
+    pop: "No count exists.", fish: "You must release it. It can turn and bite its own tail, so cut the line rather than touching the hook." },
+  spw: { art: "wobbegong", n: "Spotted wobbegong", sci: "Orectolobus maculatus", st: "rel", usual: 150,
+    id: "Flat carpet shark covered in pale O-shaped rings, with skin flaps around the mouth.",
+    here: "Photographed twice at Merimbula Wharf on 5 December 2026.",
+    pop: "No count exists.", fish: "You must release it. Cut the line rather than touching the hook." },
+  cat: { art: "catshark", n: "Orange-spotted catshark", sci: "Asymbolus rubiginosus", st: "five", usual: 45,
+    id: "Slim, brown and under 60 cm, with small orange-brown spots and both top fins set far back.",
+    here: "Photographed twice in Snug Cove, about 200 m from the wharf. Comes out at night.",
+    pop: "No count exists.", fish: "Small enough for a bream hook. Harmless: unhook it and let it go." },
+  gct: { art: "greycat", n: "Grey spotted catshark", sci: "Asymbolus analis", st: "five", usual: 50,
+    id: "Like the orange-spotted catshark but greyer, with dark spots.",
+    here: "One photographed in Nullica Bay in July 2023.", pop: "No count exists.", fish: "Harmless. Unhook it and let it go." },
+  gum: { art: "gummy", n: "Gummy shark", sci: "Mustelus antarcticus", st: "five", usual: 110,
+    id: "Slender and bronze-grey with small white spots, and flat crushing teeth like paving stones.",
+    here: "The best shark here to eat, sold as flake. Seen near Pambula and in Merimbula Lake.",
+    pop: "No count for this coast, but it isn't listed as threatened.",
+    fish: "The best shark to actually target: squid or a fish strip on the bottom with a running sinker, a 4/0 to 6/0 circle hook and a 40 lb leader, from sunset on a rising tide. Your surf rod handles one." },
+  ang: { art: "angelshark", n: "Australian angelshark", sci: "Squatina australis", st: "five", usual: 100,
+    id: "Flat like a ray, but the front fins aren't joined to the head and it swims with its tail.",
+    here: "Buries itself in sand. One was photographed off Boydtown in July 2025.", pop: "No count exists.", fish: "Sometimes taken on flathead baits. Watch the mouth: it snaps upwards." },
+  svg: { art: "sevengill", n: "Broadnose sevengill", sci: "Notorynchus cepedianus", st: "five", usual: 220,
+    id: "Seven gill slits instead of five, only one top fin, and a blunt speckled head.",
+    here: "Cold-water hunter. A big one was landed in Twofold Bay in about 6 m of water on 10 kg line.",
+    pop: "No count exists. Lines along NSW caught just 28 in three years." },
+  drb: { art: "draughtboard", n: "Draughtboard shark", sci: "Cephaloscyllium laticeps", st: "five", usual: 100,
+    id: "Plump and blotchy brown. Swallows water to puff itself up when bothered.",
+    here: "One photographed at Merimbula Wharf in July 2014.", pop: "Common further south. No count exists.", fish: "Harmless. Unhook it and let it go." },
+  wha: { art: "whaleshark", n: "Whale shark", sci: "Rhincodon typus", st: "leave", usual: null,
+    id: "The biggest fish in the sea, blue-grey with rows of white spots and a wide flat mouth.",
+    here: "A real one was photographed off Pinnacles Beach, about 7 km north of Eden, on 6 April 2021. Hundreds of kilometres south of where they usually go.",
+    pop: "Endangered worldwide." }
+};
+const SHKST = { prot: ["Protected", "Protected: it's illegal to fish for one or keep one. If you hook one by accident, release it straight away."], one: ["Keep 1", "Counts in your 5 sharks and rays, and only 1 of the 5 can be a tiger, mako, smooth hammerhead, whaler or blue shark."], five: ["Limit 5", "Counts in your limit of 5 sharks and rays in total. No minimum size."], rel: ["Release only", "The NSW limit is zero, so every one goes back."], leave: ["Leave alone", "Endangered worldwide. Watch it and leave it be."] };
+const SHKB = { P: ["Pambula Beach", 4], M: ["Main Beach", 4], D: ["Middle Beach", 2], S: ["Short Point", 3], T: ["Tura Beach", 2] };
+const SHKP = { eden: { n: "Eden Wharf", lat: -37.0740, lng: 149.9070, km: 15, marks: [["Aslings Beach", -37.063, 149.912], ["Quarantine Bay", -37.078, 149.8843], ["Boydtown", -37.103, 149.8825], ["Pambula", -36.946, 149.921]] }, tura: { n: "Tura Beach", lat: -36.864, lng: 149.93, km: 12, marks: [["Merimbula Wharf", -36.899, 149.927], ["Wallagoot", -36.79, 149.956], ["Pambula", -36.946, 149.921]] } };
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], MONL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const SHKSEAS = [3, 3, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3]; // how many of each month the lines have fished (the program began on 21 February 2022)
+const SHKDAYS = 99 + 276 + 287 + 299; // days fished at Merimbula in the four yearly reports
+state.shk = Object.assign({ place: "eden", sp: "all", tura: false, pick: null, spot: null, m: null }, state.shk);
+let SHKC = null;
+function shk() {
+  if (SHKC) return SHKC;
+  const dt = d => ({ y: (+d.slice(0, 2) > 80 ? 1900 : 2000) + +d.slice(0, 2), m: +d.slice(2, 4) - 1, d: +d.slice(4, 6) });
+  const all = SHKRAW.split(/\n|\|/).map(r => { const [d, t, s, l, x, b] = r.split(","); return Object.assign(dt(d), { t, s, l: +l || null, x: x.replace("!", ""), dead: x.includes("!"), b, k: d + t }); });
+  const seen = SHKSEEN.split(/\n|\|/).map(r => { const [d, s, la, ln, w, ok] = r.split(","); return Object.assign(dt(d), { s, lat: +la, lng: +ln, w, ok: ok === "1" }); });
+  const cat = all.filter(r => SHK[r.s]);
+  const by = {}; for (const r of cat) (by[r.s] = by[r.s] || []).push(r);
+  return SHKC = { all, cat, by, seen };
+}
+const shkDist = (P, r) => { const p = Math.PI / 180, x = (r.lng - P.lng) * p * Math.cos(P.lat * p), y = (r.lat - P.lat) * p; return { km: 6371 * Math.hypot(x, y), a: Math.atan2(x, y) }; };
+const shkNear = pl => { const P = SHKP[pl]; return shk().seen.map(r => Object.assign({}, r, shkDist(P, r))).filter(r => r.km <= P.km + .1).sort((a, b) => b.y - a.y || b.m - a.m || b.d - a.d); };
+const shkName = s => SHK[s] ? SHK[s].n : { seal: "Seal (released)", marlin: "Black marlin (released)", lan: "Lanternshark, not confirmed", whl: "Whaler, kind not confirmed" }[s] || s;
+const shkLow = s => shkName(s).replace(/^(?!Port|Australian)./, c => c.toLowerCase());
+const shkM = cm => (cm / 100).toFixed(cm % 10 ? 2 : 1) + " m";
+const shkDate = r => `${r.d} ${MON[r.m]} ${r.y}`;
+const shkT = t => { if (!t) return ""; const h = +t.slice(0, 2); return `${h % 12 || 12}:${t.slice(2)}${h < 12 ? "am" : "pm"}`; };
+const shkKm = k => k < .15 ? "right at the wharf" : k < 1 ? `${Math.round(k * 10) * 100} m away` : `${k.toFixed(1)} km away`;
+const shkAgo = r => { const n = Math.round((Date.parse(todayYmd + "T12:00:00Z") - Date.UTC(r.y, r.m, r.d, 12)) / 864e5); return n === 0 ? "today" : n === 1 ? "yesterday" : n > 1 && n < 60 ? `${n} days ago` : `in ${MONL[r.m]} ${r.y}`; };
+const shkMed = a => { a = a.slice().sort((x, y) => x - y); const n = a.length; return n ? (n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2) : null; };
+const shkKinds = pl => { const s = new Set(shkNear(pl).filter(r => r.ok && SHK[r.s]).map(r => r.s)); if (pl === "eden") ["mak", "svg"].forEach(k => s.add(k)); else Object.keys(shk().by).forEach(k => s.add(k)); return s; };
+
+// ---- sonar: every public sighting by distance and direction. Rings are spaced by square root so close ones have room ----
+function shkSonar() {
+  const pl = state.shk.place, P = SHKP[pl], C = 170, R = 150, rad = k => R * Math.sqrt(Math.min(1, k / P.km)), xy = (k, a) => [C + rad(k) * Math.sin(a), C - rad(k) * Math.cos(a)];
+  const pts = shkNear(pl).map(r => { const [x, y] = xy(r.km, r.a); return { r, x, y }; });
+  const gs = []; for (const p of pts) { const g = gs.find(g => Math.hypot(g.x - p.x, g.y - p.y) < 13); if (g) { g.p.push(p); g.x = g.p.reduce((s, q) => s + q.x, 0) / g.p.length; g.y = g.p.reduce((s, q) => s + q.y, 0) / g.p.length; } else gs.push({ x: p.x, y: p.y, p: [p] }); }
+  state.shkGroups = gs.map(g => g.p.map(q => q.r)); state.shkXY = gs.map(g => [g.x, g.y]);
+  const rings = (P.km > 12 ? [1, 5, 10, 15] : [1, 4, 8, 12]), f = n => n.toFixed(1), sel = state.shk.spot == null ? gs.findIndex(g => g.p.some(q => q.r === pts[0].r)) : state.shk.spot;
+  const rr = n => n < 2 ? 5.5 : Math.min(19, 7 + 2.1 * Math.sqrt(n));
+  // place names go beside their spot, wherever there's room
+  const boxes = gs.map(g => { const r = rr(g.p.length) + 3; return [g.x - r, g.y - r, g.x + r, g.y + r]; }), hits = b => boxes.reduce((n, o) => n + Math.max(0, Math.min(b[2], o[2]) - Math.max(b[0], o[0])) * Math.max(0, Math.min(b[3], o[3]) - Math.max(b[1], o[1])), 0);
+  const label = (t, x, y, me) => { const w = t.length * (me ? 5.9 : 5.35), C2 = []; for (const r of [9, 15, 21, 28, 36]) C2.push([x + r, y + 4], [x - r - w, y + 4], [x - w / 2, y + r + 8], [x - w / 2, y - r], [x + r * .7, y + r + 5], [x - r * .7 - w, y + r + 5], [x + r * .7, y - r + 1], [x - r * .7 - w, y - r + 1]);
+    let best = null, bs = 1e9; C2.forEach(([a, b], i) => { const bx = [a - 2, b - 10, a + w + 2, b + 3], out = Math.max(0, 6 - bx[0]) + Math.max(0, bx[2] - 334), sc = hits(bx) * 4 + out * 60 + i; if (sc < bs) { bs = sc; best = [a, b, bx]; } });
+    boxes.push(best[2]); return `<text x="${f(best[0])}" y="${f(best[1])}" class="shkpl${me ? " me" : ""}">${t}</text>`; };
+  return `<svg class="shksonar" data-shksonar viewBox="0 0 340 340" role="img" aria-label="${pts.length} shark sightings around ${P.n}, plotted by distance and direction. The full list is further down.">
+    <defs><radialGradient id="shkG"><stop offset="0" stop-color="var(--teal)" stop-opacity=".2"/><stop offset="1" stop-color="var(--teal)" stop-opacity=".03"/></radialGradient><linearGradient id="shkSw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--teal)" stop-opacity="0"/><stop offset="1" stop-color="var(--teal)" stop-opacity=".45"/></linearGradient></defs>
+    <circle cx="${C}" cy="${C}" r="${R}" fill="url(#shkG)"/>
+    ${rings.map(k => `<circle cx="${C}" cy="${C}" r="${f(rad(k))}" class="shkring"/><text x="${f(C + rad(k) * .7071 + 3)}" y="${f(C - rad(k) * .7071 - 2)}" class="shkrl">${k} km</text>`).join("")}
+    <path d="M${C} ${C - R}V${C + R}M${C - R} ${C}H${C + R}" class="shkring"/>
+    ${[["N", C, 14], ["E", 333, C + 4], ["S", C, 335], ["W", 7, C + 4]].map(([t, x, y]) => `<text x="${x}" y="${y}" class="shkcp" text-anchor="middle">${t}</text>`).join("")}
+    ${REDUCED ? "" : `<g class="shksweep" style="transform-origin:${C}px ${C}px"><path d="M${C} ${C}L${C} ${C - R}A${R} ${R} 0 0 0 ${f(C - R * .64)} ${f(C - R * .768)}Z" fill="url(#shkSw)"/></g>`}
+    ${label(P.n, C, C, 1)}${P.marks.map(([t, la, ln]) => { const d = shkDist(P, { lat: la, lng: ln }), [x, y] = xy(d.km, d.a); return label(t, x, y); }).join("")}
+    ${gs.map((g, i) => `<g class="shkdot${i === sel ? " on" : ""}" data-shkg="${i}"><circle cx="${f(g.x)}" cy="${f(g.y)}" r="${f(rr(g.p.length))}" class="b"/>${g.p.length > 1 ? `<text x="${f(g.x)}" y="${f(g.y + 4)}" text-anchor="middle">${g.p.length}</text>` : ""}</g>`).join("")}
+    <circle cx="${C}" cy="${C}" r="3.2" class="shkme"/>
+  </svg><div class="shkread" aria-live="polite">${shkSpotRead(sel)}</div>`;
+}
+function shkSpotRead(i) {
+  const g = (state.shkGroups || [])[i]; if (!g) return "";
+  if (g.length === 1) { const r = g[0]; return `<b>${esc(shkName(r.s))}</b><span>${esc(r.w)}, ${shkKm(r.km)}. Seen ${shkDate(r)}.</span>`; }
+  const c = {}; g.forEach(r => c[r.s] = (c[r.s] || 0) + 1);
+  const places = [...new Set(g.map(r => r.w))], L = Object.entries(c).sort((a, b) => b[1] - a[1]);
+  return `<b>${g.length} sightings: ${esc(places.length > 2 ? places[0] + " and nearby" : places.join(" and "))}</b><span>${L.map(([s, n]) => `${esc(shkLow(s))}${n > 1 ? ` (${n})` : ""}`).join(", ").replace(/^./, c => c.toUpperCase())}. Newest ${shkDate(g[0])}.</span>`;
+}
+
+// ---- average month on the government lines ----
+function shkMonths() {
+  const c = Array(12).fill(0), now = +todayYmd.slice(5, 7) - 1, sel = state.shk.m == null ? now : state.shk.m; shk().cat.forEach(r => c[r.m]++);
+  const avg = c.map((n, i) => n / SHKSEAS[i]), mx = Math.max(...avg), W = 336, H = 116, bw = W / 12, hh = v => (H - 40) * v / mx;
+  const by = {}; shk().cat.filter(r => r.m === sel).forEach(r => by[r.s] = (by[r.s] || 0) + 1); const L = Object.entries(by).sort((a, b) => b[1] - a[1]);
+  return `<svg class="shkbars" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sharks hooked in an average month: ${avg.map((v, i) => MONL[i] + " " + v.toFixed(1)).join(", ")}">
+    <path d="M0 ${H - 20.5}H${W}" class="shkax"/>${avg.map((v, i) => { const x = i * bw + 2, h = Math.max(2, hh(v)), y = H - 21 - h, w = bw - 4; return `<g data-shkm="${i}" class="${i === sel ? "on" : ""}"><rect x="${i * bw}" y="0" width="${bw}" height="${H}" fill="transparent"/><path class="b" d="M${x.toFixed(1)} ${H - 21}V${(y + 4).toFixed(1)}q0 -4 4 -4h${(w - 8).toFixed(1)}q4 0 4 4V${H - 21}Z"/>${i === sel || v === mx ? `<text x="${(x + w / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" class="v">${Math.round(v * 10) / 10}</text>` : ""}<text x="${(x + w / 2).toFixed(1)}" y="${H - 5}" text-anchor="middle" class="m">${MON[i]}</text></g>`; }).join("")}
+  </svg><div class="shkread" aria-live="polite"><b>${sel === now ? `It's ${MONL[sel]}: ` : MONL[sel] + ": "}${c[sel]} sharks over ${SHKSEAS[sel]} years</b><span>${L.map(([s, n]) => `${n} ${esc(shkLow(s))}${n > 1 ? "s" : ""}`).join(", ")}.</span></div>`;
+}
+
+// ---- species rows, each drawn to the same scale ----
+const SHKMAX = 400;
+function shkLen(id) { const g = shk().by[id], L = g && g.map(r => r.l).filter(Boolean); return L && L.length ? { max: Math.max(...L), min: Math.min(...L), med: shkMed(L), n: g.length } : null; }
+function shkRow(id, near) {
+  const S = SHK[id], L = shkLen(id), sz = L ? L.max : S.usual, st = SHKST[S.st], seen = near.filter(r => r.s === id && r.ok).length, pc = sz ? Math.min(100, sz / SHKMAX * 100) : 100;
+  const own = id === "pjs" ? catchesOf().filter(c => c.fish === "portjackson").length : 0;
+  const bits = []; if (L) bits.push(L.n > 1 ? `${L.n} on the lines, up to ${shkM(L.max)}` : `1 on the lines, ${shkM(L.max)}`); else if (S.usual) bits.push(`Usually about ${shkM(S.usual)}`); else bits.push("Not to scale: grows past 10 m");
+  if (seen) bits.push(seen > 1 ? `seen ${seen} times nearby` : "seen once nearby"); if (own) bits.push(`${own} in the catch log`);
+  return `<details class="shkrow fix" id="shk-${id}"><summary><span class="hd"><b>${esc(S.n)}</b><i class="shkst ${S.st}">${st[0]}</i></span><span class="pic" style="width:${pc.toFixed(1)}%">${sharkArt(S.art)}</span><small>${bits.join(", ")}</small></summary>${shkDetail(id, L)}</details>`;
+}
+function shkDetail(id, L) {
+  const S = SHK[id], g = shk().by[id] || [];
+  let strip = "";
+  if (L && L.n > 2) {
+    const X = v => 8 + (v - 100) / 300 * 320, seen = {};
+    strip = `<div class="shkstrip"><svg viewBox="0 0 336 66" role="img" aria-label="Sizes from ${shkM(L.min)} to ${shkM(L.max)}, middle ${shkM(L.med)}"><path d="M8 44.5H328" class="shkax"/>${[100, 200, 300, 400].map(v => `<text x="${X(v)}" y="60" text-anchor="${v === 100 ? "start" : v === 400 ? "end" : "middle"}" class="m">${v / 100} m</text><path d="M${X(v)} 44v4" class="shkax"/>`).join("")}${g.filter(r => r.l).sort((a, b) => a.l - b.l).map(r => { const k = Math.round(X(r.l) / 7), n = seen[k] = (seen[k] || 0) + 1; return `<circle cx="${X(r.l).toFixed(1)}" cy="${(39 - (n - 1) * (L.n > 40 ? 3.6 : 6)).toFixed(1)}" r="3"/>`; }).join("")}<path d="M${X(L.med).toFixed(1)} 6V44" class="md"/></svg><p>Each dot is one shark. Half were longer than ${shkM(L.med)}.</p></div>`;
+  }
+  const m = Array(12).fill(0); g.forEach(r => m[r.m]++); if (!g.length) shk().seen.filter(r => r.s === id && r.ok).forEach(r => m[r.m]++);
+  const mx = Math.max(...m, 1), mon = m.some(Boolean) ? `<div class="shkmon" role="img" aria-label="${g.length ? "Caught" : "Seen"} by month: ${m.map((v, i) => v ? MONL[i] + " " + v : "").filter(Boolean).join(", ")}">${m.map((v, i) => shkCell(v, mx, MON[i][0])).join("")}</div><p class="cap">${g.length ? "Hooked" : "Photographed, Eden to Wallagoot"}, by month</p>` : "";
+  return `<div class="shkbody"><p class="sci"><i>${S.sci}</i></p>${strip}${mon}<p><b>How to tell:</b> ${esc(S.id)}</p><p><b>Around here:</b> ${esc(S.here)}</p><p><b>How many:</b> ${esc(S.pop)}</p><p><b>The rule:</b> ${esc(SHKST[S.st][1])}</p>${S.fish ? `<p><b>${S.st === "prot" || S.st === "rel" ? "If you hook one" : "Fishing"}:</b> ${esc(S.fish)}</p>` : ""}</div>`;
+}
+// six shades, stepped so the number stays readable on every one in dark and sun mode
+const shkCell = (v, mx, lab) => { const q = v ? Math.sqrt(v / mx) : 0, [p, c] = !v ? [0, ""] : q > .93 ? [100, "hi"] : q > .78 ? [78, "mid"] : q > .6 ? [62, "mid"] : q > .4 ? [40, ""] : q > .25 ? [28, ""] : [16, ""]; return `<span class="${c}" style="background:${v ? `color-mix(in srgb,var(--teal) ${p}%,var(--bg3))` : "var(--bg3)"}"><b>${v || ""}</b>${lab ? `<i>${lab}</i>` : ""}</span>`; };
+
+// ---- every catch on one chart ----
+const SHKG = [["all", "All"], ["whi", "White"], ["brw", "Bronze whaler"], ["tig", "Tiger"], ["mak", "Mako"], ["ham", "Hammerhead"], ["oth", "Others"]];
+const shkIn = (r, k) => k === "all" || (k === "oth" ? ["thr", "dus", "blu"].includes(r.s) : r.s === k);
+const SHKX = r => 30 + ((r.y - 2022) * 12 + r.m + (r.d - 1) / 31 - 1) / 41 * 300, SHKY = l => 196 - (l - 80) / 340 * 184;
+function shkChart() {
+  const K = state.shk, D = shk().cat.filter(r => r.l), on = r => shkIn(r, K.sp) && (!K.tura || r.b === "T"), hit = D.filter(on), pk = K.pick && D.find(r => r.k === K.pick);
+  const dots = D.filter(r => !on(r)).concat(hit).map(r => `<circle cx="${SHKX(r).toFixed(1)}" cy="${SHKY(r.l).toFixed(1)}" r="${on(r) ? 4.2 : 3}" class="${on(r) ? "on" : "off"}"/>`).join("");
+  const big = hit.slice().sort((a, b) => b.l - a.l)[0], cur = pk && on(pk) ? pk : big;
+  return `<div class="shkchips">${SHKG.map(([k, l]) => `<button type="button" class="chip" data-shksp="${k}" aria-pressed="${K.sp === k}">${l} <small>${shk().cat.filter(r => shkIn(r, k) && (!K.tura || r.b === "T")).length}</small></button>`).join("")}<button type="button" class="chip" data-shktura aria-pressed="${K.tura}">Tura Beach only</button></div>
+    <svg class="shkplot" data-shkplot viewBox="0 0 340 222" role="img" aria-label="${hit.length} sharks by date and length. The full list is in All records below.">
+      ${[100, 200, 300, 400].map(v => `<path d="M30 ${SHKY(v).toFixed(1)}H334" class="shkgr"/><text x="24" y="${(SHKY(v) + 4).toFixed(1)}" text-anchor="end" class="m">${v / 100} m</text>`).join("")}
+      ${[2022, 2023, 2024, 2025].map(y => { const x = y === 2022 ? 30 : 30 + ((y - 2022) * 12 - 1) / 41 * 300; return `<path d="M${x.toFixed(1)} 8V200" class="shkgr"/><text x="${(x + 3).toFixed(1)}" y="215" class="m">${y}</text>`; }).join("")}
+      ${dots}${cur ? `<circle cx="${SHKX(cur).toFixed(1)}" cy="${SHKY(cur.l).toFixed(1)}" r="8" class="pk"/>` : ""}
+    </svg>
+    <div class="shkread" aria-live="polite">${cur ? `<b>${cur === pk ? "" : "Biggest: "}${esc(shkName(cur.s))}, ${shkM(cur.l)}${cur.x ? (cur.x === "F" ? " female" : " male") : ""}</b><span>${SHKB[cur.b][0]}, ${shkDate(cur)}${cur.t ? " at " + shkT(cur.t) : ""}. ${cur.dead ? "Found dead on the line." : "Released alive."}</span>` : `<b>None at Tura Beach yet</b><span>Pick another shark or turn off Tura Beach only.</span>`}</div>`;
+}
+
+// ---- month by species ----
+function shkMatrix() {
+  const ids = ["whi", "brw", "tig", "mak", "ham", "thr", "dus", "blu"], rows = ids.map(s => { const m = Array(12).fill(0); shk().by[s].forEach(r => m[r.m]++); return [s, m]; }), mx = Math.max(...rows.flatMap(r => r[1])), now = +todayYmd.slice(5, 7) - 1;
+  return `<table class="shkmx"><caption class="small mut">How many of each the lines hooked, by month. March to June has four years of fishing behind it, the other months three.</caption><thead><tr><th></th>${MON.map((m, i) => `<th scope="col" class="${i === now ? "now" : ""}" aria-label="${MONL[i]}">${m[0]}</th>`).join("")}</tr></thead><tbody>${rows.map(([s, m]) => `<tr><th scope="row">${{ whi: "White", brw: "Bronze", tig: "Tiger", mak: "Mako", ham: "Hammer", thr: "Thresher", dus: "Dusky", blu: "Blue" }[s]}</th>${m.map(v => `<td>${shkCell(v, mx)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+// ---- how many there are ----
+function shkPop() {
+  const NSW = { whi: 985, brw: 677, tig: 413, mak: 152, ham: 218, dus: 1212, bull: 80 }, T = 4152, n = shk().cat.length;
+  const rows = [["White", "whi"], ["Bronze whaler", "brw"], ["Tiger", "tig"], ["Mako", "mak"], ["Smooth hammerhead", "ham"], ["Dusky whaler", "dus"], ["Bull", "bull"]].map(([l, k]) => [l, (shk().by[k] || []).length / n * 100, NSW[k] / T * 100]);
+  const per = Object.keys(SHKB).map(b => [SHKB[b][0], shk().cat.filter(r => r.b === b).length / SHKB[b][1], shk().cat.filter(r => r.b === b).length, SHKB[b][1]]).sort((a, b) => b[1] - a[1]), pm = per[0][1];
+  return `<p style="margin-top:0">Only two of these sharks have ever had their numbers worked out for this coast:</p>
+    <div class="shkpop"><div>${sharkArt("white", 120)}<b>5,460</b><span>white sharks off eastern Australia, about 750 of them adults. The real total could be anywhere from 2,909 to 12,802.</span></div><div>${sharkArt("greynurse", 120)}<b>1,420</b><span>adult grey nurse sharks on the whole east coast in 2023, up from 1,096 in 2017.</span></div></div>
+    <p>For the rest, the best guide is what takes a bait. This stretch of coast isn't like the rest of NSW:</p>
+    <div class="shkleg"><i class="a"></i>Pambula to Tura<i class="b"></i>All of NSW</div>
+    <div class="shkpair">${rows.map(([l, a, b]) => `<div><span>${l}</span><div><i class="a" style="width:${(a / 43 * 100).toFixed(1)}%"></i><em>${a ? Math.round(a) + "%" : "None"}</em></div><div><i class="b" style="width:${(b / 43 * 100).toFixed(1)}%"></i><em>${Math.round(b)}%</em></div></div>`).join("")}</div>
+    <p class="small mut">Share of all sharks hooked. Bull sharks stay almost entirely north of Forster, and not one has been caught here in four years.</p>
+    <p><b>Sharks per line, beach by beach</b></p>
+    <div class="shkpair one">${per.map(([l, v, c, k]) => `<div><span>${l}</span><div><i class="${l === "Tura Beach" ? "a" : "b"}" style="width:${(v / pm * 82).toFixed(1)}%"></i><em>${Math.round(v * 10) / 10}</em></div></div>`).join("")}</div>
+    <p class="small mut">Tura Beach has 2 lines and 25 sharks, so 12.5 each. Short Point, the next headland south, gets nearly half as many again.</p>`;
+}
+function shkFacts() {
+  const c = shk().cat, L = c.map(r => r.l).filter(Boolean), F = c.filter(r => r.x === "F").length, M = c.filter(r => r.x === "M").length;
+  return `<ul class="tight"><li><b>The middle size is ${shkM(shkMed(L))}.</b> ${L.filter(x => x >= 300).length} of ${L.length} were 3 m or longer. The biggest two, a mako and a tiger, were about 4 m.</li><li><b>More females than males:</b> ${F} to ${M}.</li><li><b>Half were hooked before 10:51am.</b> The lines only fish in daylight, so this says nothing about nights.</li><li><b>The moon made no clear difference.</b> 70 came near a full moon and 55 near a new moon, close to what chance alone would give.</li><li><b>All but ${c.filter(r => r.dead).length} went back alive.</b> The ones that didn't were all small makos.</li><li><b>One of the busiest spots in the state:</b> in 2023–24, white and tiger sharks turned up here every 11.5 days, more often than anywhere else south of Forster.</li></ul>`;
+}
+function shkFish() {
+  const tu = state.shk.place === "tura";
+  return `<p style="margin-top:0">${tu ? "Tura Beach is a swimming and surf beach. Don't berley or fish for sharks near anyone in the water, and check the signs at the beach first." : "From the wharf, aim for a <b>gummy shark</b>. It's legal, good to eat and won't empty your reel. Port Jacksons will find the same bait."}</p>
+    <dl class="kv shkkv"><dt>Rig</dt><dd>Running sinker, 60 cm of 40 lb leader, one 4/0 to 6/0 circle hook</dd><dt>Bait</dt><dd>Squid, or a fresh yakka or slimy strip, flat on the bottom</dd><dt>When</dt><dd>Sunset to midnight on a rising tide</dd><dt>Strike</dt><dd>Don't. Let it run, then wind until the circle hook sets itself</dd></dl>
+    <button type="button" class="btn sm ghost" data-rig="running">See the running sinker rig</button>
+    <h3 style="margin:18px 0 6px">The limits</h3><ul class="tight"><li>5 sharks and rays a day in total, and only 1 of them can be a tiger, mako, smooth hammerhead, whaler or blue shark.</li><li>Never keep a white, grey nurse, great hammerhead, scalloped hammerhead or any wobbegong.</li><li>School sharks must be at least 91 cm.</li></ul>
+    <h3 style="margin:18px 0 6px">Letting one go</h3><ul class="tight"><li>Keep it in the water. Never lift a shark by the tail or drag it onto the wharf.</li><li>Small ones: wet hands, one behind the head and one under the belly.</li><li>Big ones: cut the line as close to the hook as is safe. Don't reach for the hook.</li><li>Have an adult and a second person with you for anything over a metre.</li></ul>
+    <p class="small"><a href="https://www.dpird.nsw.gov.au/fishing/recreational/fishing-rules-and-regs/saltwater-bag-and-size-limits" target="_blank" rel="noopener">Check the official limits</a></p>`;
+}
+function shkList() {
+  return `<p class="small mut" style="margin-top:0">Every animal the Pambula to Tura Head lines hooked, newest first. Two weren't sharks.</p><table class="lim-t shkt"><thead><tr><th>When</th><th>What</th><th>Size</th><th>Where</th></tr></thead><tbody>${shk().all.slice().sort((a, b) => b.k < a.k ? -1 : 1).map(r => `<tr><td>${shkDate(r)}<small>${shkT(r.t) || "No alert"}</small></td><td>${esc(shkName(r.s))}<small>${r.dead ? "Died" : r.x === "F" ? "Female" : r.x === "M" ? "Male" : "Sex not recorded"}</small></td><td>${r.l ? shkM(r.l) : "?"}</td><td>${SHKB[r.b][0].replace(" Beach", "")}</td></tr>`).join("")}</tbody></table>`;
+}
+const SHKNEWS = [["About June 2020", "Shortfin mako, about 3 m", "Swam right alongside Eden Wharf. A local who'd fished there for more than 30 years had never seen one so close.", "https://www.batemansbaypost.com.au/story/6776935/", "Batemans Bay Post"], ["Date not given", "Broadnose sevengill, a big one", "Landed in Twofold Bay in about 6 m of water on 10 kg line, on a sergeant baker fillet.", "https://www.naroomanewsonline.com.au/story/7429511/", "Narooma News"], ["About October 2014", "Probably a white shark", "Reported in Twofold Bay with the water near 16°. Never confirmed.", "https://www.edenmagnet.com.au/story/2652852/", "Eden Magnet"]];
+function shkSeenList() {
+  const pl = state.shk.place, L = shkNear(pl);
+  return `${pl === "eden" ? `<p style="margin:0 0 4px"><b>In the local papers</b></p>${SHKNEWS.map(([w, t, b, u, s]) => `<div class="shknews"><b>${t}</b><span>${w}. ${b} <a href="${u}" target="_blank" rel="noopener">${s}</a></span></div>`).join("")}<p style="margin:14px 0 4px"><b>Photographed by the public</b></p>` : ""}<table class="lim-t shkt"><thead><tr><th>When</th><th>What</th><th>Where</th></tr></thead><tbody>${L.map(r => `<tr><td>${shkDate(r)}</td><td>${esc(shkName(r.s))}${r.ok || /not confirmed/.test(shkName(r.s)) ? "" : "<small>Not confirmed</small>"}</td><td>${esc(r.w)}<small>${shkKm(r.km).replace(" away", "")}</small></td></tr>`).join("")}</tbody></table>`;
+}
+function shkSrc() {
+  const R = "https://www.sharksmart.nsw.gov.au/__data/assets/pdf_file/";
+  return `<p style="margin-top:0"><b>What these numbers can't tell you:</b> nobody has counted the sharks at a single wharf or beach, so there's no true total for either place. The lines sit off the beaches from Pambula to Tura Head, only in daylight and fair weather. The closest ones to Eden are about 15 km north. Photos depend on who's there with a camera, so wharves and dive spots look busier than they are.</p>
+    <ul class="tight">
+      <li>Line catches: NSW Government SMART drumline reports for <a href="${R}0005/1436720/NSW-SMART-Shark-Management-Alert-in-Real-Time-Drumlines-Report-July-2021-June-2022.pdf" target="_blank" rel="noopener">2021–22</a>, <a href="${R}0003/1546302/NSW-SMART-drumline-report-1-July-2022-30-June-2023.pdf" target="_blank" rel="noopener">2022–23</a>, <a href="${R}0007/1592692/2023-24-NSW-SMART-drumline-annual-report.pdf" target="_blank" rel="noopener">2023–24</a> and <a href="${R}0004/1665058/2024-25-SMART-drumline-annual-report.pdf" target="_blank" rel="noopener">2024–25</a>. All 193 records match the reports' own totals.</li>
+      <li>Sightings: <a href="https://www.inaturalist.org/observations?lat=-37.0740&lng=149.9070&radius=15&taxon_id=551307" target="_blank" rel="noopener">iNaturalist</a>, read on 23 December 2026.</li>
+      <li>White shark numbers: <a href="https://www.csiro.au/en/research/animals/marine-life/sharks/can-white-shark-numbers-be-estimated" target="_blank" rel="noopener">CSIRO</a>. Grey nurse numbers: <a href="https://www.csiro.au/en/news/all/news/2025/september/slow-increase-in-australias-eastern-grey-nurse-shark-population" target="_blank" rel="noopener">CSIRO, 2025</a>.</li>
+      <li>All of NSW: catches from May 2022 to May 2025 in <a href="https://doi.org/10.3389/fmars.2026.1900316" target="_blank" rel="noopener">Frontiers in Marine Science, 2026</a>.</li>
+      <li>Limits: <a href="https://www.dpird.nsw.gov.au/fishing/recreational/fishing-rules-and-regs/saltwater-bag-and-size-limits" target="_blank" rel="noopener">NSW DPIRD</a>, January 2026 page.</li>
+      <li>Usual sizes, how to tell them apart and the fishing tips are general knowledge, not from these reports.</li>
+    </ul>`;
+}
+function rSharks(q) {
+  const pl = state.shk.place, P = SHKP[pl], near = shkNear(pl), kinds = [...shkKinds(pl)], c = shk().cat, tura = c.filter(r => r.b === "T").length;
+  const rank = s => pl === "tura" ? (shk().by[s] || []).length * 10 + near.filter(r => r.s === s).length : near.filter(r => r.s === s && r.ok).length * 10 + (s === "mak" ? 25 : 0) - near.filter(r => r.s === s).reduce((m, r) => Math.min(m, r.km), 15) / 10;
+  const ids = kinds.sort((a, b) => rank(b) - rank(a));
+  if (q) { const hit = Object.keys(SHK).filter(s => (SHK[s].n + SHK[s].sci + SHK[s].id + SHK[s].here + " shark").toLowerCase().includes(q)); return hit.length ? `<section class="shkrows card">${hit.map(s => shkRow(s, near)).join("")}</section>` : ""; }
+  const top = ids.slice(0, 5), rest = ids.slice(5), up = pl === "eden" ? Object.keys(shk().by).filter(s => !kinds.includes(s) && shk().by[s].some(r => r.b === "P")) : [], upn = up.reduce((n, s) => n + shk().by[s].filter(r => r.b === "P").length, 0);
+  return `<div class="shkseg" role="group" aria-label="Place">${Object.keys(SHKP).map(k => `<button type="button" data-shkpl="${k}" aria-pressed="${pl === k}">${SHKP[k].n}</button>`).join("")}</div>
+    <section class="card shkhero"><h3>${pl === "eden" ? `${kinds.length} kinds of shark on record around the wharf` : `One shark every ${Math.round(SHKDAYS / c.length)} days`}</h3>
+      <p>${pl === "eden" ? `Nobody has ever counted the sharks at Eden Wharf. This is every public sighting within ${P.km} km since 2009: ${near.length} of them, the newest ${shkAgo(near[0])}.` : `That's how often 15 government lines off these beaches hook one: ${c.length} sharks in ${SHKDAYS} days of fishing, February 2022 to June 2025. ${tura} were on Tura Beach's own 2 lines. The map shows ${near.length} more sightings by the public.`}</p>
+      <div data-shkbox="sonar">${shkSonar()}</div></section>
+    <section class="card"><h3>When they're about</h3><p class="small mut" style="margin:4px 0 8px">Sharks hooked in an average month on the lines from Pambula to Tura Head${pl === "eden" ? ", the nearest ones to Eden" : ""}. Tap a month.</p><div data-shkbox="months">${shkMonths()}</div></section>
+    <section class="card shkrows"><h3>${pl === "eden" ? "Most seen near Eden" : "Most caught near Tura"}</h3>
+      <div class="shkscale" aria-hidden="true"><svg viewBox="0 0 400 34" preserveAspectRatio="none"><path d="M0 12C40 1 130 1 182 10Q186 12 182 14C130 23 40 23 0 12Z"/></svg><span>A 6 ft surfboard. Every shark below is drawn to the same scale, at the size shown.</span></div>
+      ${top.map(s => shkRow(s, near)).join("")}
+      ${rest.length ? `<details class="fix shkmore"><summary>The other ${rest.length} kinds</summary>${rest.map(s => shkRow(s, near)).join("")}</details>` : ""}
+      ${up.length ? `<div class="shkup"><b>Don't rule out the big ones</b><span>Nobody has a confirmed photo of these around Eden, but the lines at Pambula Beach, 15 km north, have hooked ${upn} of them in under four years.</span></div>${up.map(s => shkRow(s, near)).join("")}` : ""}</section>
+    ${fold("shk_chart", "Every shark on one chart", `${c.filter(r => r.l).length} measured sharks, by date and size`, () => `<div data-shkbox="chart">${shkChart()}</div>`)}
+    ${fold("shk_pop", "How many are there?", "The two that have been estimated, and how this coast compares", shkPop)}
+    ${fold("shk_mx", "Which shark, which month", "Eight kinds across the year", shkMatrix)}
+    ${fold("shk_facts", `What ${c.length} sharks tell you`, "Size, time of day, moon", shkFacts)}
+    ${fold("shk_fish", "Fishing for sharks here", "What to aim for, the rules, letting one go", shkFish)}
+    ${fold("shk_seen", "Sightings list", `${near.length + (pl === "eden" ? SHKNEWS.length : 0)} around ${P.n}`, shkSeenList)}
+    ${fold("shk_all", "All 193 line records", "Date, size and beach for each one", shkList)}
+    ${fold("shk_src", "Where this comes from", "Sources, and what they can't tell you", shkSrc)}
+    <p class="small mut" style="margin:14px 4px"><a href="https://www.sharksmart.nsw.gov.au/shark-activity" target="_blank" rel="noopener">SharkSmart</a> shows tagged sharks near NSW beaches as they're picked up. Check it before you swim.</p>`;
+}
+const shkBox = (k, f) => { const b = main.querySelector(`[data-shkbox="${k}"]`); if (b) b.innerHTML = f(); };
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("[data-shkpl],[data-shksonar],[data-shkm],[data-shksp],[data-shktura],[data-shkplot]"); if (!t) return;
+  const d = t.dataset, K = state.shk;
+  if (d.shkpl) { if (K.place !== d.shkpl) { K.place = d.shkpl; K.spot = null; const y = window.scrollY; render(); window.scrollTo(0, y); const b = main.querySelector(`[data-shkpl="${d.shkpl}"]`); if (b) b.focus({ preventScroll: true }); } return; }
+  if (d.shksonar != null) { // nearest dot to the finger wins, so close neighbours don't steal taps
+    const b = t.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 340, y = (e.clientY - b.top) / b.height * 340; let bi = -1, bd = 34;
+    (state.shkXY || []).forEach((g, i) => { const dd = Math.hypot(g[0] - x, g[1] - y); if (dd < bd) { bd = dd; bi = i; } }); if (bi < 0) return;
+    K.spot = bi; t.querySelectorAll(".shkdot").forEach(g => g.classList.toggle("on", +g.dataset.shkg === bi)); t.parentElement.querySelector(".shkread").innerHTML = shkSpotRead(bi); return; }
+  if (d.shkm != null) { K.m = +d.shkm; shkBox("months", shkMonths); return; }
+  if (d.shksp) { K.sp = d.shksp; K.pick = null; shkBox("chart", shkChart); const b = main.querySelector(`[data-shksp="${d.shksp}"]`); if (b) b.focus({ preventScroll: true }); return; }
+  if (d.shktura != null) { K.tura = !K.tura; K.pick = null; shkBox("chart", shkChart); const b = main.querySelector("[data-shktura]"); if (b) b.focus({ preventScroll: true }); return; }
+  shkPick(t, e);
+});
+// the nearest dot to the finger (or mouse) wins
+function shkPick(svg, e) {
+  const b = svg.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 340, y = (e.clientY - b.top) / b.height * 222, K = state.shk;
+  let best = null, bd = 26; for (const r of shk().cat) { if (!r.l || !shkIn(r, K.sp) || (K.tura && r.b !== "T")) continue; const dd = Math.hypot(SHKX(r) - x, SHKY(r.l) - y); if (dd < bd) { bd = dd; best = r; } }
+  if (best && best.k !== K.pick) { K.pick = best.k; shkBox("chart", shkChart); }
+}
+document.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const s = e.target.closest && e.target.closest("[data-shkplot]"); if (s) shkPick(s, e); });
+// a link ending in #sharks opens straight here
+function shkHash() { if (location.hash !== "#sharks") return false; state.gsec = "sharks"; state.gq = ""; state.tab = "guide"; history.replaceState(null, "", "#guide"); return true; }
+shkHash(); window.addEventListener("hashchange", () => { if (shkHash()) { window.scrollTo(0, 0); render(); } });
+// what the chat knows when someone asks about sharks
+function shkContext() {
+  const c = shk().cat, now = +todayYmd.slice(5, 7) - 1, m = c.filter(r => r.m === now), cn = L => { const o = {}; L.forEach(r => o[r.s] = (o[r.s] || 0) + 1); return Object.entries(o).sort((a, b) => b[1] - a[1]).map(([s, n]) => `${SHK[s] ? SHK[s].n : s} ${n}`).join(", "); }, ne = shkNear("eden"), nt = shkNear("tura");
+  return `SHARK RECORDS (in the app under Guide > Sharks): NSW SMART drumlines Pambula to Tura Head, Feb 2022 to Jun 2025, ${c.length} sharks in ${SHKDAYS} fishing days: ${cn(c)}. At Tura Beach: ${cn(c.filter(r => r.b === "T"))}. In ${MONL[now]}: ${cn(m)}. Public sightings within 15 km of Eden Wharf: ${ne.length} (${cn(ne)}), newest ${shkName(ne[0].s)} at ${ne[0].w} ${shkDate(ne[0])}. Within 12 km of Tura Beach: ${nt.length}. Nobody has counted sharks at a single wharf or beach. Eastern white sharks about 5,460 in total (2,909 to 12,802); grey nurse about 1,420 adults. Rules: 5 sharks and rays in total, only 1 tiger, mako, smooth hammerhead, whaler or blue; white, grey nurse, great and scalloped hammerhead protected; wobbegongs release only.`;
+}
+// the built-in answer when the AI isn't switched on
+function shkAnswer(ql) {
+  const one = [["whi", /white|great white/], ["brw", /bronze|whaler/], ["tig", /tiger/], ["mak", /mako/], ["ham", /hammer/], ["gns", /nurse/], ["wob", /wobbeg/], ["gum", /gummy/]].find(x => x[1].test(ql)), near = shkNear("eden"), c = shk().cat;
+  if (one) { const s = one[0], S = SHK[s], L = shkLen(s); return `**${S.n}:** ${L ? `${L.n} hooked on the government lines from Pambula to Tura in under four years, up to ${shkM(L.max)}. ` : ""}${S.here} ${SHKST[S.st][1]}`; }
+  return `**${near.length} public shark sightings** within 15 km of Eden Wharf since 2009, the newest a ${shkLow(near[0].s)} at ${near[0].w} ${shkAgo(near[0])}. The government lines from Pambula to Tura hook about one shark every ${Math.round(SHKDAYS / c.length)} days. Nobody has counted the sharks at the wharf itself.`;
+}
 
 
 
